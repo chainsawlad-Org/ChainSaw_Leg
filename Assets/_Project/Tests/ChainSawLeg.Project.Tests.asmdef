@@ -2,7 +2,8 @@
     "name": "ChainSawLeg.Project.Tests",
     "rootNamespace": "",
     "references": [
-        "ChainSawLeg.Project",
+        "ChainSawLeg.Core.Runtime",
+        "ChainSawLeg.Features.Exploration.Runtime",
         "UniTask"
     ],
     "includePlatforms": [

@@ -1,0 +1,20 @@
+{
+    "name": "ChainSawLeg.UI.Runtime",
+    "rootNamespace": "ChainSawLeg.UI",
+    "references": [
+        "ChainSawLeg.Core.Runtime",
+        "ChainSawLeg.Features.Exploration.Runtime",
+        "Zenject",
+        "UniTask",
+        "UnityEngine.UI"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}
