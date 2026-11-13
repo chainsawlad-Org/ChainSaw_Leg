@@ -838,6 +838,7 @@ namespace ChainSawLeg.Features.Minigames
             CheckVictory();
         }
 
+
         private void CheckVictory()
         {
             if (isPhaseCompleted)
@@ -845,37 +846,59 @@ namespace ChainSawLeg.Features.Minigames
 
             int totalVoltage = 0;
 
+            // Проверяем каждую клетку на доске.
             foreach (CircuitBlock block in navigationOrder)
             {
+                // 1. Проверяем, что клетка существует.
                 if (block == null)
-                    continue;
-
-                // Нельзя завершить фазу с незаполненными клетками.
-                if (block.IsEmpty)
                 {
-                    Debug.Log(
-                        "[CameraFix] На доске остались пустые клетки.",
-                        this);
+                    Debug.LogError("[CameraFix] В NavigationOrder обнаружена пустая ссылка на блок!");
                     return;
                 }
 
+                // 2. Проверяем, что клетка заполнена.
+                if (block.IsEmpty)
+                {
+                    Debug.Log("[CameraFix] На доске остались пустые клетки.");
+                    return;
+                }
+
+                // 3. Проверяем правильность ориентации.
+                if (!block.IsCorrectlyRotated())
+                {
+                    Debug.Log(
+                        $"[CameraFix] Неправильная ориентация блока {block.name}. " +
+                        $"Текущий угол: {block.transform.localEulerAngles.z}",
+                        block
+                    );
+
+                    return;
+                }
+
+                // 4. Суммируем напряжение блока.
                 totalVoltage += block.Voltage;
             }
 
+            // 5. Проверяем итоговое напряжение.
             int targetVoltage = phases[currentPhaseIndex].TargetVoltage;
 
-            Debug.Log(
-                $"[CameraFix] Напряжение: {totalVoltage}/{targetVoltage}",
-                this);
-
             if (totalVoltage != targetVoltage)
-                return;
+            {
+                Debug.Log(
+                    $"[CameraFix] Неправильное напряжение. " +
+                    $"Получено: {totalVoltage}, требуется: {targetVoltage}."
+                );
 
+                return;
+            }
+
+            // Все условия выполнены — фаза пройдена.
             isPhaseCompleted = true;
 
             Debug.Log(
-                $"[CameraFix] Фаза {currentPhaseIndex + 1} пройдена!",
-                this);
+                $"[CameraFix] Фаза {currentPhaseIndex + 1} успешно пройдена! " +
+                $"Напряжение: {totalVoltage}."
+            );
 
             if (currentPhaseIndex < phases.Count - 1)
             {
@@ -883,11 +906,10 @@ namespace ChainSawLeg.Features.Minigames
             }
             else
             {
-                Debug.Log(
-                    "[CameraFix] Все три фазы пройдены! Мини-игра завершена.",
-                    this);
+                Debug.Log("[CameraFix] Все фазы успешно завершены!");
             }
         }
+
 
         private IEnumerator TransitionToNextPhase()
         {
