@@ -18,6 +18,9 @@ namespace ChainSawLeg.Features.Minigames
         [Header("Selection Frame")]
         [SerializeField] private GameObject selectionFramePrefab;
 
+        [Header("Block Visuals")]
+        [SerializeField] private Sprite emptySlotSprite;
+
         private readonly List<CircuitBlock> navigationOrder = new();
         private readonly List<CircuitBlock> availableBlockPrefabs = new();
         private readonly List<CircuitBlock> inventoryDisplayBlocks = new();
@@ -31,7 +34,35 @@ namespace ChainSawLeg.Features.Minigames
         private int selectedIndex = -1;
         private int selectedInventoryIndex;
 
-        private bool isChoosingBlock;
+        // Placement preview
+        private CircuitBlock previewTarget;
+        private CircuitBlock previewPrefab;
+
+        private Sprite previewOriginalSprite;
+        private Quaternion previewOriginalRotation;
+
+        private int previewRotationSteps;
+
+        // Block editing
+        private CircuitBlock editingTarget;
+        private Quaternion editingOriginalRotation;
+
+        // Inventory
+        private InteractionState inventoryReturnState =
+            InteractionState.Navigation;
+
+        private enum InteractionState
+        {
+            Navigation,
+            InventorySelection,
+            PlacementPreview,
+            BlockEditing,
+            RotationPreview
+        }
+
+        private InteractionState currentState =
+            InteractionState.Navigation;
+
         private bool isTransitioning;
         private bool isPhaseCompleted;
 
@@ -59,7 +90,7 @@ namespace ChainSawLeg.Features.Minigames
             if (selectionFrameInstance == null)
                 return;
 
-            // При запуске включаем первую фазу и выключаем остальные.
+            // Включаем первую фазу и выключаем остальные.
             for (int i = 0; i < phases.Count; i++)
             {
                 phases[i].SetPhaseActive(i == 0);
@@ -88,24 +119,41 @@ namespace ChainSawLeg.Features.Minigames
             if (navigationOrder.Count == 0)
                 return;
 
-            if (isChoosingBlock)
+            switch (currentState)
             {
-                HandleInventoryInput();
-                return;
-            }
+                case InteractionState.Navigation:
+                    HandleNavigation();
 
-            HandleNavigation();
+                    if (IsEnterPressed())
+                        HandleEnter();
 
-            if (Keyboard.current.enterKey.wasPressedThisFrame ||
-                Keyboard.current.numpadEnterKey.wasPressedThisFrame)
-            {
-                HandleEnter();
-            }
+                    if (Keyboard.current.backspaceKey.wasPressedThisFrame)
+                        RemoveSelectedBlock();
 
-            if (Keyboard.current.backspaceKey.wasPressedThisFrame)
-            {
-                RemoveSelectedBlock();
+                    break;
+
+                case InteractionState.InventorySelection:
+                    HandleInventoryInput();
+                    break;
+
+                case InteractionState.PlacementPreview:
+                    HandlePlacementPreviewInput();
+                    break;
+
+                case InteractionState.BlockEditing:
+                    HandleBlockEditingInput();
+                    break;
+
+                case InteractionState.RotationPreview:
+                    HandleRotationPreviewInput();
+                    break;
             }
+        }
+
+        private bool IsEnterPressed()
+        {
+            return Keyboard.current.enterKey.wasPressedThisFrame ||
+                   Keyboard.current.numpadEnterKey.wasPressedThisFrame;
         }
 
         private void InitializeCurrentPhase()
@@ -119,7 +167,15 @@ namespace ChainSawLeg.Features.Minigames
 
             selectedIndex = -1;
             selectedInventoryIndex = 0;
-            isChoosingBlock = false;
+
+            currentState = InteractionState.Navigation;
+            inventoryReturnState = InteractionState.Navigation;
+
+            editingTarget = null;
+            previewTarget = null;
+            previewPrefab = null;
+            previewRotationSteps = 0;
+
             isPhaseCompleted = false;
 
             navigationOrder.AddRange(setup.NavigationOrder);
@@ -153,7 +209,8 @@ namespace ChainSawLeg.Features.Minigames
                     continue;
                 }
 
-                SpriteRenderer renderer = block.GetComponent<SpriteRenderer>();
+                SpriteRenderer renderer =
+                    block.GetComponent<SpriteRenderer>();
 
                 if (renderer == null)
                 {
@@ -287,6 +344,25 @@ namespace ChainSawLeg.Features.Minigames
                 return;
             }
 
+            // Занятая клетка переходит в режим редактирования.
+            if (!target.IsEmpty)
+            {
+                editingTarget = target;
+
+                currentState = InteractionState.BlockEditing;
+
+                Debug.Log(
+                    $"[CameraFix] Режим редактирования блока {target.name}.",
+                    target);
+
+                return;
+            }
+
+            OpenInventory(InteractionState.Navigation);
+        }
+
+        private void OpenInventory(InteractionState returnState)
+        {
             if (availableBlockPrefabs.Count == 0 ||
                 inventoryDisplayBlocks.Count != availableBlockPrefabs.Count)
             {
@@ -296,8 +372,11 @@ namespace ChainSawLeg.Features.Minigames
                 return;
             }
 
-            isChoosingBlock = true;
+            inventoryReturnState = returnState;
+
             selectedInventoryIndex = 0;
+
+            currentState = InteractionState.InventorySelection;
 
             SelectInventoryBlock(selectedInventoryIndex);
         }
@@ -306,26 +385,44 @@ namespace ChainSawLeg.Features.Minigames
         {
             if (Keyboard.current.escapeKey.wasPressedThisFrame)
             {
-                isChoosingBlock = false;
-                SelectBlock(selectedIndex);
+                ReturnFromInventory();
                 return;
             }
 
             if (Keyboard.current.upArrowKey.wasPressedThisFrame)
             {
                 if (selectedInventoryIndex > 0)
+                {
                     SelectInventoryBlock(selectedInventoryIndex - 1);
+                }
             }
             else if (Keyboard.current.downArrowKey.wasPressedThisFrame)
             {
                 if (selectedInventoryIndex < inventoryDisplayBlocks.Count - 1)
+                {
                     SelectInventoryBlock(selectedInventoryIndex + 1);
+                }
             }
 
-            if (Keyboard.current.enterKey.wasPressedThisFrame ||
-                Keyboard.current.numpadEnterKey.wasPressedThisFrame)
+            if (IsEnterPressed())
             {
                 InstallSelectedBlock();
+            }
+        }
+
+        private void ReturnFromInventory()
+        {
+            currentState = inventoryReturnState;
+
+            if (currentState == InteractionState.BlockEditing &&
+                editingTarget != null)
+            {
+                SelectBlock(selectedIndex);
+            }
+            else
+            {
+                currentState = InteractionState.Navigation;
+                SelectBlock(selectedIndex);
             }
         }
 
@@ -345,6 +442,7 @@ namespace ChainSawLeg.Features.Minigames
             }
 
             selectedInventoryIndex = index;
+
             MoveSelectionFrameTo(displayBlock);
         }
 
@@ -365,8 +463,14 @@ namespace ChainSawLeg.Features.Minigames
             if (target.IsFixed && !target.IsEmpty)
                 return;
 
-            SpriteRenderer targetRenderer = target.GetComponent<SpriteRenderer>();
-            SpriteRenderer prefabRenderer = prefab.GetComponent<SpriteRenderer>();
+            if (!target.IsEmpty && !target.CanBeRemoved)
+                return;
+
+            SpriteRenderer targetRenderer =
+                target.GetComponent<SpriteRenderer>();
+
+            SpriteRenderer prefabRenderer =
+                prefab.GetComponent<SpriteRenderer>();
 
             if (targetRenderer == null || prefabRenderer == null)
             {
@@ -376,7 +480,69 @@ namespace ChainSawLeg.Features.Minigames
                 return;
             }
 
+            previewTarget = target;
+            previewPrefab = prefab;
+
+            previewOriginalSprite = targetRenderer.sprite;
+            previewOriginalRotation = target.transform.localRotation;
+
+            previewRotationSteps = 0;
+
+            // Показываем новый спрайт, не меняя параметры клетки.
             targetRenderer.sprite = prefabRenderer.sprite;
+
+            currentState = InteractionState.PlacementPreview;
+
+            SelectBlock(selectedIndex);
+
+            Debug.Log(
+                $"[CameraFix] Предпросмотр блока {prefab.name}. " +
+                "Enter — установить, Q/E — повернуть, Esc — вернуться в инвентарь.",
+                target);
+        }
+
+        private void HandlePlacementPreviewInput()
+        {
+            if (Keyboard.current.qKey.wasPressedThisFrame)
+            {
+                RotatePlacementPreview(-1);
+            }
+            else if (Keyboard.current.eKey.wasPressedThisFrame)
+            {
+                RotatePlacementPreview(1);
+            }
+            else if (IsEnterPressed())
+            {
+                ConfirmPlacementPreview();
+            }
+            else if (Keyboard.current.escapeKey.wasPressedThisFrame)
+            {
+                CancelPlacementPreview();
+            }
+        }
+
+        private void RotatePlacementPreview(int direction)
+        {
+            if (previewTarget == null)
+                return;
+
+            previewRotationSteps += direction;
+
+            previewTarget.transform.localRotation =
+                previewOriginalRotation *
+                Quaternion.Euler(
+                    0f,
+                    0f,
+                    previewRotationSteps * 90f);
+        }
+
+        private void ConfirmPlacementPreview()
+        {
+            if (previewTarget == null || previewPrefab == null)
+                return;
+
+            CircuitBlock target = previewTarget;
+            CircuitBlock prefab = previewPrefab;
 
             target.SetBlock(
                 prefab.Type,
@@ -384,15 +550,237 @@ namespace ChainSawLeg.Features.Minigames
                 prefab.IsFixed,
                 prefab.CanBeRemoved);
 
-            isChoosingBlock = false;
-            SelectBlock(selectedIndex);
-
             Debug.Log(
-                $"[CameraFix] Установлен блок {prefab.name}. " +
+                $"[CameraFix] Блок {prefab.name} установлен. " +
                 $"Напряжение: {target.Voltage}",
                 target);
 
+            ClearPlacementPreview();
+
+            editingTarget = null;
+
+            currentState = InteractionState.Navigation;
+
+            SelectBlock(selectedIndex);
+
             CheckVictory();
+        }
+
+        private void CancelPlacementPreview()
+        {
+            if (previewTarget == null)
+                return;
+
+            SpriteRenderer renderer =
+                previewTarget.GetComponent<SpriteRenderer>();
+
+            if (renderer != null)
+                renderer.sprite = previewOriginalSprite;
+
+            previewTarget.transform.localRotation =
+                previewOriginalRotation;
+
+            ClearPlacementPreview();
+
+            // Возвращаемся к выбору блока в инвентаре.
+            currentState = InteractionState.InventorySelection;
+
+            SelectInventoryBlock(selectedInventoryIndex);
+
+            Debug.Log(
+                "[CameraFix] Предпросмотр отменён. Возврат в инвентарь.");
+        }
+
+        private void ClearPlacementPreview()
+        {
+            previewTarget = null;
+            previewPrefab = null;
+            previewOriginalSprite = null;
+
+            previewRotationSteps = 0;
+        }
+
+        private void HandleBlockEditingInput()
+        {
+            if (editingTarget == null)
+            {
+                currentState = InteractionState.Navigation;
+                return;
+            }
+
+            if (IsEnterPressed())
+            {
+                OpenInventory(InteractionState.BlockEditing);
+            }
+            else if (Keyboard.current.backspaceKey.wasPressedThisFrame)
+            {
+                RemoveEditingBlock();
+            }
+            else if (Keyboard.current.qKey.wasPressedThisFrame)
+            {
+                StartRotationPreview(-1);
+            }
+            else if (Keyboard.current.eKey.wasPressedThisFrame)
+            {
+                StartRotationPreview(1);
+            }
+            else if (Keyboard.current.escapeKey.wasPressedThisFrame)
+            {
+                editingTarget = null;
+
+                currentState = InteractionState.Navigation;
+
+                SelectBlock(selectedIndex);
+            }
+        }
+
+        private void StartRotationPreview(int direction)
+        {
+            if (editingTarget == null)
+                return;
+
+            editingOriginalRotation =
+                editingTarget.transform.localRotation;
+
+            previewRotationSteps = 0;
+
+            currentState = InteractionState.RotationPreview;
+
+            RotateEditingBlock(direction);
+
+            Debug.Log(
+                $"[CameraFix] Предпросмотр вращения блока {editingTarget.name}.",
+                editingTarget);
+        }
+
+        private void HandleRotationPreviewInput()
+        {
+            if (editingTarget == null)
+            {
+                currentState = InteractionState.Navigation;
+                return;
+            }
+
+            if (Keyboard.current.qKey.wasPressedThisFrame)
+            {
+                RotateEditingBlock(-1);
+            }
+            else if (Keyboard.current.eKey.wasPressedThisFrame)
+            {
+                RotateEditingBlock(1);
+            }
+            else if (IsEnterPressed())
+            {
+                ConfirmRotationPreview();
+            }
+            else if (Keyboard.current.escapeKey.wasPressedThisFrame)
+            {
+                CancelRotationPreview();
+            }
+        }
+
+        private void RotateEditingBlock(int direction)
+        {
+            if (editingTarget == null)
+                return;
+
+            previewRotationSteps += direction;
+
+            editingTarget.transform.localRotation =
+                editingOriginalRotation *
+                Quaternion.Euler(
+                    0f,
+                    0f,
+                    previewRotationSteps * 90f);
+        }
+
+        private void ConfirmRotationPreview()
+        {
+            if (editingTarget == null)
+                return;
+
+            Debug.Log(
+                $"[CameraFix] Поворот блока {editingTarget.name} подтверждён.",
+                editingTarget);
+
+            // Сохраняем новый поворот и остаёмся в редактировании.
+            currentState = InteractionState.BlockEditing;
+
+            previewRotationSteps = 0;
+        }
+
+        private void CancelRotationPreview()
+        {
+            if (editingTarget == null)
+                return;
+
+            editingTarget.transform.localRotation =
+                editingOriginalRotation;
+
+            Debug.Log(
+                $"[CameraFix] Поворот блока {editingTarget.name} отменён.",
+                editingTarget);
+
+            currentState = InteractionState.BlockEditing;
+
+            previewRotationSteps = 0;
+        }
+
+        private void RemoveEditingBlock()
+        {
+            if (editingTarget == null)
+                return;
+
+            CircuitBlock target = editingTarget;
+
+            if (target.IsFixed || !target.CanBeRemoved)
+            {
+                Debug.Log(
+                    $"[CameraFix] Блок {target.name} нельзя удалить.",
+                    target);
+                return;
+            }
+
+            if (emptySlotSprite == null)
+            {
+                Debug.LogError(
+                    "[CameraFix] Не назначен Empty Slot Sprite!",
+                    this);
+                return;
+            }
+
+            SpriteRenderer renderer =
+                target.GetComponent<SpriteRenderer>();
+
+            if (renderer == null)
+            {
+                Debug.LogError(
+                    $"[CameraFix] У блока {target.name} отсутствует SpriteRenderer!",
+                    target);
+                return;
+            }
+
+            renderer.sprite = emptySlotSprite;
+
+            target.SetBlock(
+                CircuitBlockType.Empty,
+                0,
+                false,
+                false);
+
+            editingTarget = null;
+
+            Debug.Log(
+                $"[CameraFix] Блок снят. Клетка {target.name} теперь пустая.",
+                target);
+
+            CheckVictory();
+
+            if (isPhaseCompleted)
+                return;
+
+            // После удаления открываем инвентарь.
+            OpenInventory(InteractionState.Navigation);
         }
 
         private void RemoveSelectedBlock()
@@ -414,13 +802,26 @@ namespace ChainSawLeg.Features.Minigames
                 return;
             }
 
-            SpriteRenderer renderer = block.GetComponent<SpriteRenderer>();
-
-            if (renderer == null ||
-                !originalSprites.TryGetValue(block, out Sprite originalSprite))
+            if (emptySlotSprite == null)
+            {
+                Debug.LogError(
+                    "[CameraFix] Не назначен Empty Slot Sprite!",
+                    this);
                 return;
+            }
 
-            renderer.sprite = originalSprite;
+            SpriteRenderer renderer =
+                block.GetComponent<SpriteRenderer>();
+
+            if (renderer == null)
+            {
+                Debug.LogError(
+                    $"[CameraFix] У блока {block.name} отсутствует SpriteRenderer!",
+                    block);
+                return;
+            }
+
+            renderer.sprite = emptySlotSprite;
 
             block.SetBlock(
                 CircuitBlockType.Empty,
@@ -430,7 +831,9 @@ namespace ChainSawLeg.Features.Minigames
 
             SelectBlock(selectedIndex);
 
-            Debug.Log($"[CameraFix] Блок {block.name} удалён.", block);
+            Debug.Log(
+                $"[CameraFix] Блок снят. Клетка {block.name} теперь пустая.",
+                block);
 
             CheckVictory();
         }
@@ -444,8 +847,19 @@ namespace ChainSawLeg.Features.Minigames
 
             foreach (CircuitBlock block in navigationOrder)
             {
-                if (block != null)
-                    totalVoltage += block.Voltage;
+                if (block == null)
+                    continue;
+
+                // Нельзя завершить фазу с незаполненными клетками.
+                if (block.IsEmpty)
+                {
+                    Debug.Log(
+                        "[CameraFix] На доске остались пустые клетки.",
+                        this);
+                    return;
+                }
+
+                totalVoltage += block.Voltage;
             }
 
             int targetVoltage = phases[currentPhaseIndex].TargetVoltage;
@@ -478,7 +892,7 @@ namespace ChainSawLeg.Features.Minigames
         private IEnumerator TransitionToNextPhase()
         {
             isTransitioning = true;
-            isChoosingBlock = false;
+            currentState = InteractionState.Navigation;
 
             if (transitionCanvasGroup == null)
             {
@@ -487,6 +901,7 @@ namespace ChainSawLeg.Features.Minigames
                     this);
 
                 SwitchToNextPhase();
+
                 isTransitioning = false;
                 yield break;
             }
@@ -540,7 +955,8 @@ namespace ChainSawLeg.Features.Minigames
             {
                 elapsed += Time.unscaledDeltaTime;
 
-                float progress = Mathf.Clamp01(elapsed / fadeDuration);
+                float progress =
+                    Mathf.Clamp01(elapsed / fadeDuration);
 
                 transitionCanvasGroup.alpha =
                     Mathf.Lerp(startAlpha, targetAlpha, progress);
@@ -558,7 +974,8 @@ namespace ChainSawLeg.Features.Minigames
                 selectionFrameRenderer == null)
                 return;
 
-            SpriteRenderer blockRenderer = block.GetComponent<SpriteRenderer>();
+            SpriteRenderer blockRenderer =
+                block.GetComponent<SpriteRenderer>();
 
             if (blockRenderer == null)
                 return;
