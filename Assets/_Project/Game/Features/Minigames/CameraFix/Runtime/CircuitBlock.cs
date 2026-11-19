@@ -26,6 +26,9 @@ namespace ChainSawLeg.Features.Minigames
         [SerializeField] private bool checkRotation = true;
         [SerializeField] private List<int> allowedRotations = new List<int>();
 
+        [Header("Electricity")]
+        [SerializeField] private GameObject electricityVisual;
+
         public CircuitBlockType Type => blockType;
         public int Voltage => voltage;
         public bool IsFixed => isFixed;
@@ -34,12 +37,9 @@ namespace ChainSawLeg.Features.Minigames
 
         public bool IsCorrectlyRotated()
         {
-            // Если проверка поворота отключена,
-            // считаем любой угол правильным.
             if (!checkRotation)
                 return true;
 
-            // Если список пустой, правильных углов нет.
             if (allowedRotations == null || allowedRotations.Count == 0)
                 return false;
 
@@ -69,6 +69,32 @@ namespace ChainSawLeg.Features.Minigames
             voltage = newVoltage;
             isFixed = newIsFixed;
             canBeRemoved = newCanBeRemoved;
+        }
+
+        private void Awake()
+        {
+            if (electricityVisual == null)
+            {
+                Transform visualTransform = transform.Find("ElectricityVisual");
+
+                if (visualTransform != null)
+                    electricityVisual = visualTransform.gameObject;
+            }
+
+            SetElectricityActive(false);
+
+            if (electricityVisual == null)
+            {
+                Debug.LogWarning(
+                    $"[CircuitBlock] У блока {name} отсутствует ElectricityVisual.",
+                    this);
+            }
+        }
+
+        public void SetElectricityActive(bool active)
+        {
+            if (electricityVisual != null)
+                electricityVisual.SetActive(active);
         }
     }
 }

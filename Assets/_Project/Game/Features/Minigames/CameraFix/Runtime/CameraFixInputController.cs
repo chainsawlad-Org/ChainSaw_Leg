@@ -1,4 +1,3 @@
-
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
@@ -20,6 +19,9 @@ namespace ChainSawLeg.Features.Minigames
 
         [Header("Block Visuals")]
         [SerializeField] private Sprite emptySlotSprite;
+
+        [Header("HUD")]
+        [SerializeField] private CameraFixHUD hud;
 
         private readonly List<CircuitBlock> navigationOrder = new();
         private readonly List<CircuitBlock> availableBlockPrefabs = new();
@@ -90,7 +92,6 @@ namespace ChainSawLeg.Features.Minigames
             if (selectionFrameInstance == null)
                 return;
 
-            // Включаем первую фазу и выключаем остальные.
             for (int i = 0; i < phases.Count; i++)
             {
                 phases[i].SetPhaseActive(i == 0);
@@ -112,6 +113,8 @@ namespace ChainSawLeg.Features.Minigames
         {
             if (isTransitioning || isPhaseCompleted)
                 return;
+
+            UpdateHUD();
 
             if (Keyboard.current == null)
                 return;
@@ -156,6 +159,78 @@ namespace ChainSawLeg.Features.Minigames
                    Keyboard.current.numpadEnterKey.wasPressedThisFrame;
         }
 
+        #region HUD
+
+        private void UpdateHUD()
+        {
+            if (hud == null || currentPhaseIndex >= phases.Count)
+                return;
+
+            int currentVoltage = 0;
+
+            foreach (CircuitBlock block in navigationOrder)
+            {
+                if (block != null && !block.IsEmpty)
+                    currentVoltage += block.Voltage;
+            }
+
+            int targetVoltage = phases[currentPhaseIndex].TargetVoltage;
+
+            hud.UpdateVoltage(currentVoltage, targetVoltage);
+
+            switch (currentState)
+            {
+                case InteractionState.Navigation:
+                    hud.SetControls(
+                        "↑ ↓ ← → — Выбрать клетку\n" +
+                        "Enter — Выбрать / изменить блок\n" +
+                        "Backspace — Удалить блок"
+                    );
+                    break;
+
+                case InteractionState.InventorySelection:
+                    hud.SetControls(
+                        "↑ ↓ — Выбрать блок\n" +
+                        "Enter — Подтвердить выбор\n" +
+                        "Esc — Назад"
+                    );
+                    break;
+
+                case InteractionState.PlacementPreview:
+                    hud.SetControls(
+                        "Q / E — Повернуть блок\n" +
+                        "Enter — Установить\n" +
+                        "Esc — Отмена"
+                    );
+                    break;
+
+                case InteractionState.BlockEditing:
+                    hud.SetControls(
+                        "Enter — Заменить блок\n" +
+                        "Q / E — Повернуть блок\n" +
+                        "Backspace — Удалить блок\n" +
+                        "Esc — Назад"
+                    );
+                    break;
+
+                case InteractionState.RotationPreview:
+                    hud.SetControls(
+                        "Q / E — Повернуть блок\n" +
+                        "Enter — Подтвердить поворот\n" +
+                        "Esc — Отменить поворот"
+                    );
+                    break;
+            }
+        }
+
+        private void ShowHUDMessage(string message)
+        {
+            if (hud != null)
+                hud.ShowMessage(message);
+        }
+
+        #endregion
+
         private void InitializeCurrentPhase()
         {
             CameraFixPhaseSetup setup = phases[currentPhaseIndex];
@@ -181,6 +256,8 @@ namespace ChainSawLeg.Features.Minigames
             navigationOrder.AddRange(setup.NavigationOrder);
             availableBlockPrefabs.AddRange(setup.AvailableBlockPrefabs);
             inventoryDisplayBlocks.AddRange(setup.InventoryDisplayBlocks);
+
+            UpdateElectricityVisuals();
 
             if (navigationOrder.Count == 0)
             {
@@ -229,6 +306,12 @@ namespace ChainSawLeg.Features.Minigames
                 setup);
 
             SelectFirstEmptySlot();
+
+            ShowHUDMessage(
+                "Соберите цепь, чтобы получить необходимое напряжение."
+            );
+
+            UpdateHUD();
         }
 
         private void CreateSelectionFrame()
@@ -333,6 +416,8 @@ namespace ChainSawLeg.Features.Minigames
                 Debug.Log(
                     $"[CameraFix] Блок {target.name} нельзя менять.",
                     target);
+
+                ShowHUDMessage("Этот блок нельзя изменить.");
                 return;
             }
 
@@ -341,15 +426,18 @@ namespace ChainSawLeg.Features.Minigames
                 Debug.Log(
                     $"[CameraFix] Блок {target.name} нельзя менять.",
                     target);
+
+                ShowHUDMessage("Этот блок нельзя изменить.");
                 return;
             }
 
-            // Занятая клетка переходит в режим редактирования.
             if (!target.IsEmpty)
             {
                 editingTarget = target;
 
                 currentState = InteractionState.BlockEditing;
+
+                ShowHUDMessage("Режим редактирования блока.");
 
                 Debug.Log(
                     $"[CameraFix] Режим редактирования блока {target.name}.",
@@ -377,6 +465,8 @@ namespace ChainSawLeg.Features.Minigames
             selectedInventoryIndex = 0;
 
             currentState = InteractionState.InventorySelection;
+
+            ShowHUDMessage("Выберите блок из инвентаря.");
 
             SelectInventoryBlock(selectedInventoryIndex);
         }
@@ -424,6 +514,8 @@ namespace ChainSawLeg.Features.Minigames
                 currentState = InteractionState.Navigation;
                 SelectBlock(selectedIndex);
             }
+
+            ShowHUDMessage("Вы вернулись к доске.");
         }
 
         private void SelectInventoryBlock(int index)
@@ -488,10 +580,13 @@ namespace ChainSawLeg.Features.Minigames
 
             previewRotationSteps = 0;
 
-            // Показываем новый спрайт, не меняя параметры клетки.
             targetRenderer.sprite = prefabRenderer.sprite;
 
             currentState = InteractionState.PlacementPreview;
+
+            ShowHUDMessage(
+                "Выберите положение блока и подтвердите установку."
+            );
 
             SelectBlock(selectedIndex);
 
@@ -557,9 +652,13 @@ namespace ChainSawLeg.Features.Minigames
 
             ClearPlacementPreview();
 
+            UpdateElectricityVisuals();
+
             editingTarget = null;
 
             currentState = InteractionState.Navigation;
+
+            ShowHUDMessage("Блок установлен.");
 
             SelectBlock(selectedIndex);
 
@@ -582,8 +681,9 @@ namespace ChainSawLeg.Features.Minigames
 
             ClearPlacementPreview();
 
-            // Возвращаемся к выбору блока в инвентаре.
             currentState = InteractionState.InventorySelection;
+
+            ShowHUDMessage("Установка отменена.");
 
             SelectInventoryBlock(selectedInventoryIndex);
 
@@ -630,6 +730,8 @@ namespace ChainSawLeg.Features.Minigames
 
                 currentState = InteractionState.Navigation;
 
+                ShowHUDMessage("Режим редактирования закрыт.");
+
                 SelectBlock(selectedIndex);
             }
         }
@@ -647,6 +749,8 @@ namespace ChainSawLeg.Features.Minigames
             currentState = InteractionState.RotationPreview;
 
             RotateEditingBlock(direction);
+
+            ShowHUDMessage("Предпросмотр поворота блока.");
 
             Debug.Log(
                 $"[CameraFix] Предпросмотр вращения блока {editingTarget.name}.",
@@ -703,10 +807,13 @@ namespace ChainSawLeg.Features.Minigames
                 $"[CameraFix] Поворот блока {editingTarget.name} подтверждён.",
                 editingTarget);
 
-            // Сохраняем новый поворот и остаёмся в редактировании.
             currentState = InteractionState.BlockEditing;
 
             previewRotationSteps = 0;
+
+            ShowHUDMessage("Поворот блока подтверждён.");
+
+            CheckVictory();
         }
 
         private void CancelRotationPreview()
@@ -724,6 +831,8 @@ namespace ChainSawLeg.Features.Minigames
             currentState = InteractionState.BlockEditing;
 
             previewRotationSteps = 0;
+
+            ShowHUDMessage("Поворот отменён.");
         }
 
         private void RemoveEditingBlock()
@@ -738,6 +847,8 @@ namespace ChainSawLeg.Features.Minigames
                 Debug.Log(
                     $"[CameraFix] Блок {target.name} нельзя удалить.",
                     target);
+
+                ShowHUDMessage("Этот блок нельзя удалить.");
                 return;
             }
 
@@ -768,18 +879,21 @@ namespace ChainSawLeg.Features.Minigames
                 false,
                 false);
 
+            UpdateElectricityVisuals();
+
             editingTarget = null;
 
             Debug.Log(
                 $"[CameraFix] Блок снят. Клетка {target.name} теперь пустая.",
                 target);
 
+            ShowHUDMessage("Блок удалён.");
+
             CheckVictory();
 
             if (isPhaseCompleted)
                 return;
 
-            // После удаления открываем инвентарь.
             OpenInventory(InteractionState.Navigation);
         }
 
@@ -799,6 +913,8 @@ namespace ChainSawLeg.Features.Minigames
                 Debug.Log(
                     $"[CameraFix] Блок {block.name} нельзя удалить.",
                     block);
+
+                ShowHUDMessage("Этот блок нельзя удалить.");
                 return;
             }
 
@@ -829,15 +945,18 @@ namespace ChainSawLeg.Features.Minigames
                 false,
                 false);
 
+            UpdateElectricityVisuals();
+
             SelectBlock(selectedIndex);
 
             Debug.Log(
                 $"[CameraFix] Блок снят. Клетка {block.name} теперь пустая.",
                 block);
 
+            ShowHUDMessage("Блок удалён.");
+
             CheckVictory();
         }
-
 
         private void CheckVictory()
         {
@@ -846,40 +965,39 @@ namespace ChainSawLeg.Features.Minigames
 
             int totalVoltage = 0;
 
-            // Проверяем каждую клетку на доске.
             foreach (CircuitBlock block in navigationOrder)
             {
-                // 1. Проверяем, что клетка существует.
                 if (block == null)
                 {
-                    Debug.LogError("[CameraFix] В NavigationOrder обнаружена пустая ссылка на блок!");
+                    Debug.LogError(
+                        "[CameraFix] В NavigationOrder обнаружена пустая ссылка на блок!");
+
+                    ShowHUDMessage("Ошибка конфигурации доски.");
                     return;
                 }
 
-                // 2. Проверяем, что клетка заполнена.
                 if (block.IsEmpty)
                 {
                     Debug.Log("[CameraFix] На доске остались пустые клетки.");
+
+                    ShowHUDMessage("На доске остались пустые клетки.");
                     return;
                 }
 
-                // 3. Проверяем правильность ориентации.
                 if (!block.IsCorrectlyRotated())
                 {
                     Debug.Log(
                         $"[CameraFix] Неправильная ориентация блока {block.name}. " +
                         $"Текущий угол: {block.transform.localEulerAngles.z}",
-                        block
-                    );
+                        block);
 
+                    ShowHUDMessage("Некоторые блоки повёрнуты неправильно.");
                     return;
                 }
 
-                // 4. Суммируем напряжение блока.
                 totalVoltage += block.Voltage;
             }
 
-            // 5. Проверяем итоговое напряжение.
             int targetVoltage = phases[currentPhaseIndex].TargetVoltage;
 
             if (totalVoltage != targetVoltage)
@@ -889,11 +1007,16 @@ namespace ChainSawLeg.Features.Minigames
                     $"Получено: {totalVoltage}, требуется: {targetVoltage}."
                 );
 
+                ShowHUDMessage(
+                    $"Неправильное напряжение: {totalVoltage} / {targetVoltage}."
+                );
+
                 return;
             }
 
-            // Все условия выполнены — фаза пройдена.
             isPhaseCompleted = true;
+
+            ShowHUDMessage("Цепь успешно собрана!");
 
             Debug.Log(
                 $"[CameraFix] Фаза {currentPhaseIndex + 1} успешно пройдена! " +
@@ -909,7 +1032,6 @@ namespace ChainSawLeg.Features.Minigames
                 Debug.Log("[CameraFix] Все фазы успешно завершены!");
             }
         }
-
 
         private IEnumerator TransitionToNextPhase()
         {
@@ -930,13 +1052,10 @@ namespace ChainSawLeg.Features.Minigames
 
             transitionCanvasGroup.blocksRaycasts = true;
 
-            // Затемняем экран.
             yield return FadeTo(1f);
 
-            // Переключаем карту и инвентарь под чёрным экраном.
             SwitchToNextPhase();
 
-            // Показываем новую фазу.
             yield return FadeTo(0f);
 
             transitionCanvasGroup.blocksRaycasts = false;
@@ -1024,6 +1143,26 @@ namespace ChainSawLeg.Features.Minigames
                 1f);
 
             selectionFrameInstance.SetActive(true);
+        }
+
+        private void UpdateElectricityVisuals()
+        {
+            bool electricityFlowing = true;
+
+            foreach (CircuitBlock block in navigationOrder)
+            {
+                if (block == null)
+                    continue;
+
+                if (block.IsEmpty)
+                {
+                    block.SetElectricityActive(false);
+                    electricityFlowing = false;
+                    continue;
+                }
+
+                block.SetElectricityActive(electricityFlowing);
+            }
         }
     }
 }
