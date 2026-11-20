@@ -38,10 +38,10 @@ namespace ChainSawLeg.Features.Minigames
         public void UpdateVoltage(int current, int target)
         {
             if (currentVoltageText != null)
-                currentVoltageText.text = $"Current Voltage: {current}";
+                currentVoltageText.text = $"Текущее напряжение: {current}";
 
             if (targetVoltageText != null)
-                targetVoltageText.text = $"Target Voltage: {target}";
+                targetVoltageText.text = $"Цель: {target}";
         }
 
         public void ShowMessage(string message)
