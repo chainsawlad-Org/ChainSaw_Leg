@@ -1,3 +1,4 @@
+using System;
 using UnityEngine;
 using UnityEngine.EventSystems;
 
@@ -23,6 +24,10 @@ namespace ChainSawLeg.Features.Minigames
         private bool isConnected;
 
         private float initialRotation;
+
+        public event Action<WireDragController> OnConnected;
+
+        public bool IsConnected => isConnected;
 
         private void Awake()
         {
@@ -135,6 +140,8 @@ namespace ChainSawLeg.Features.Minigames
             isDragging = false;
 
             Debug.Log($"{name}: Wire connected!");
+
+            OnConnected?.Invoke(this);
         }
 
         private void ReturnWire()
