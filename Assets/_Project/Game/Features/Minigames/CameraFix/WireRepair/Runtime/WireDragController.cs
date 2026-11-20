@@ -1,6 +1,5 @@
 using UnityEngine;
 using UnityEngine.EventSystems;
-using UnityEngine.UI;
 
 namespace ChainSawLeg.Features.Minigames
 {
@@ -41,7 +40,6 @@ namespace ChainSawLeg.Features.Minigames
 
             initialRotation = wireRoot.localEulerAngles.z;
 
-            // Линия изначально скрыта.
             wireLine.sizeDelta = new Vector2(0f, wireLine.sizeDelta.y);
         }
 
@@ -88,16 +86,13 @@ namespace ChainSawLeg.Features.Minigames
                 return;
             }
 
-            // Направление от точки опоры к курсору.
             Vector2 direction = localPointerPosition - (Vector2)wireRoot.localPosition;
 
             float distance = direction.magnitude;
             float angle = Mathf.Atan2(direction.y, direction.x) * Mathf.Rad2Deg;
 
-            // Поворачиваем родительский объект.
             wireRoot.localRotation = Quaternion.Euler(0f, 0f, angle);
 
-            // Удлиняем линию.
             wireLine.sizeDelta = new Vector2(
                 distance,
                 wireLine.sizeDelta.y
@@ -109,7 +104,6 @@ namespace ChainSawLeg.Features.Minigames
             if (target == null)
                 return;
 
-            // Проверяем, находится ли курсор внутри правильной точки.
             if (!RectTransformUtility.RectangleContainsScreenPoint(
                     target,
                     screenPosition,
@@ -123,16 +117,13 @@ namespace ChainSawLeg.Features.Minigames
 
         private void ConnectWire()
         {
-            // Находим позицию цели относительно Canvas.
             Vector2 targetPosition = parentRect.InverseTransformPoint(target.position);
 
-            // Находим направление от начала провода до цели.
             Vector2 direction = targetPosition - (Vector2)wireRoot.localPosition;
 
             float distance = direction.magnitude;
             float angle = Mathf.Atan2(direction.y, direction.x) * Mathf.Rad2Deg;
 
-            // Фиксируем провод точно на цели.
             wireRoot.localRotation = Quaternion.Euler(0f, 0f, angle);
 
             wireLine.sizeDelta = new Vector2(
