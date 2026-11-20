@@ -98,12 +98,12 @@ namespace ChainSawLeg.Composition
             Container.BindInterfacesTo<WorldInitializer>()
                 .AsSingle()
                 .NonLazy();
-            
-            
+
+
             Container.BindInterfacesTo<DialogueInputRouterInitializer>()
                 .AsSingle()
                 .NonLazy();
-            
+
             if (worldQuestProgressionController == null)
             {
                 throw new InvalidOperationException(
