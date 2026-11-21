@@ -3,14 +3,14 @@ using UnityEngine;
 
 namespace ChainSawLeg.Features.Minigames
 {
-    public class WiresMinigameController : MonoBehaviour
+    public class WiresMinigameController : MonoBehaviour, IMiniGameCompletionSource
     {
         [Header("References")]
         [SerializeField] private WireDragController[] wires;
 
         private bool isCompleted;
 
-        public event Action OnCompleted;
+        public event Action Completed;
 
         private void OnEnable()
         {
@@ -20,9 +20,7 @@ namespace ChainSawLeg.Features.Minigames
             foreach (WireDragController wire in wires)
             {
                 if (wire != null)
-                {
                     wire.OnConnected += HandleWireConnected;
-                }
             }
         }
 
@@ -34,9 +32,7 @@ namespace ChainSawLeg.Features.Minigames
             foreach (WireDragController wire in wires)
             {
                 if (wire != null)
-                {
                     wire.OnConnected -= HandleWireConnected;
-                }
             }
         }
 
@@ -76,7 +72,7 @@ namespace ChainSawLeg.Features.Minigames
 
             Debug.Log("Wires minigame completed!");
 
-            OnCompleted?.Invoke();
+            Completed?.Invoke();
         }
     }
 }
