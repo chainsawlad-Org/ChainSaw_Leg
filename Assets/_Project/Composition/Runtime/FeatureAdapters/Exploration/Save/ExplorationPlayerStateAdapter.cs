@@ -14,7 +14,7 @@ namespace ChainSawLeg.Features.Exploration.Save
         private PlayerDash dash;
         private ExplorationPlayerRegistry registry;
         private InputService inputService;
-        private BattleSessionService battleSessionService;
+
 
         public bool IsPlayerAvailable => body != null && isActiveAndEnabled;
         public float PositionX => body.position.x;
@@ -28,18 +28,11 @@ namespace ChainSawLeg.Features.Exploration.Save
         }
 
         [Inject]
-        public void Construct(
-            ExplorationPlayerRegistry registry,
-            InputService inputService,
-            BattleSessionService battleSessionService)
+        public void Construct(ExplorationPlayerRegistry registry, InputService inputService)
         {
             this.registry = registry;
             this.inputService = inputService;
-            this.battleSessionService = battleSessionService;
             registry.Register(this, this);
-
-            if (battleSessionService.TryConsumeReturnPosition(out float positionX, out float positionY))
-                registry.RestorePosition(positionX, positionY);
         }
 
         public void RestorePosition(float positionX, float positionY)
