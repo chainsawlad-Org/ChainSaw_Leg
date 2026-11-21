@@ -20,7 +20,7 @@ namespace ChainSawLeg.Composition
 
             Container.BindInstance(questDatabaseConfig)
                 .AsSingle();
-            
+
             Container.Bind<GameStateMachine>()
                 .AsSingle();
 
@@ -64,10 +64,10 @@ namespace ChainSawLeg.Composition
                 .NonLazy();
 
             Container.BindExecutionOrder<BootstrapStartup>(100);
-            
+
             Container.Bind<DialogueViewRegistry>()
                 .AsSingle();
-            
+
             Container.Bind<IntroSequenceService>()
                 .AsSingle();
         }
