@@ -39,6 +39,14 @@ namespace ChainSawLeg.Application
             return TransitionMainAsync(typeof(T), null, cancellationToken, forceReload: false);
         }
 
+        public UniTask ReplaceMainAsync<T>(Action<T> configure, CancellationToken cancellationToken) where T : SceneGamePhase
+        {
+            return TransitionMainAsync(typeof(T),
+                phase => configure?.Invoke((T)phase),
+                cancellationToken,
+                forceReload: false);
+        }
+
         public UniTask ReplaceMainAsync(Type phaseType, CancellationToken cancellationToken)
         {
             return TransitionMainAsync(phaseType, null, cancellationToken, forceReload: false);
