@@ -154,6 +154,11 @@ namespace ChainSawLeg.Features.Minigames
             {
                 if (hit.transform.IsChildOf(transform)) continue;
 
+                // Boss triangles are damageable, but the player's attack must not
+                // destroy them: they damage the player in any state and have to
+                // stay a threat (same rule as the FlyEvilMisty strike).
+                if (hit.GetComponentInParent<BossTriangleMissile>() != null) continue;
+
                 IDamageable damageable = hit.GetComponentInParent<IDamageable>();
 
                 if (damageable == null || !damagedTargets.Add(damageable)) continue;

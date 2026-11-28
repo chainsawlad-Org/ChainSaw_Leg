@@ -57,10 +57,11 @@ namespace ChainSawLeg.Features.Minigames
             {
                 PlatformerPlayerHealth playerHealth = hit.GetComponentInParent<PlatformerPlayerHealth>();
 
-                // Invulnerable player: fly on, don't waste the missile.
-                if (playerHealth == null || !playerHealth.IsAlive || playerHealth.IsInvulnerable) continue;
+                // Triangles damage the player in any state — even mid-attack or
+                // during i-frames — so a volley always stays a threat.
+                if (playerHealth == null || !playerHealth.IsAlive) continue;
 
-                playerHealth.TakeDamage(damage, transform.position);
+                playerHealth.TakeDamageFromProjectile(damage, transform.position);
 
                 Destroy(gameObject);
 

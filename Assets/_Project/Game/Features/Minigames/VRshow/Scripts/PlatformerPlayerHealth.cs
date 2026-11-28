@@ -103,17 +103,27 @@ namespace ChainSawLeg.Features.Minigames
 
         public void TakeDamage(int amount)
         {
-            TakeDamageCore(amount, null);
+            TakeDamageCore(amount, null, false);
         }
 
         public void TakeDamage(int amount, Vector2 sourcePosition)
         {
-            TakeDamageCore(amount, sourcePosition);
+            TakeDamageCore(amount, sourcePosition, false);
         }
 
-        private void TakeDamageCore(int amount, Vector2? sourcePosition)
+        /// <summary>
+        /// Projectile damage (boss triangles): lands in any state, ignoring i-frames
+        /// and attack-state invulnerability, so triangles always stay a threat.
+        /// </summary>
+        public void TakeDamageFromProjectile(int amount, Vector2 sourcePosition)
         {
-            if (!IsAlive || amount <= 0 || IsInvulnerable) return;
+            TakeDamageCore(amount, sourcePosition, true);
+        }
+
+        private void TakeDamageCore(int amount, Vector2? sourcePosition, bool ignoreInvulnerability)
+        {
+            if (!IsAlive || amount <= 0) return;
+            if (!ignoreInvulnerability && IsInvulnerable) return;
 
             CurrentHealth = Mathf.Max(0, CurrentHealth - amount);
             HealthChanged?.Invoke(CurrentHealth, maxHealth);
