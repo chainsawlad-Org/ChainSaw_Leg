@@ -11,17 +11,43 @@ namespace ChainSawLeg.Features.Minigames
         public float speed;
         public float radius;
 
-        [SerializeField] private float proximitySpeed = 2f;
+        [SerializeField] private float proximitySpeed = 5f;
+        [SerializeField] private float proximityTime = 4f;
 
         private List<GameObject> squares = new List<GameObject>();
-
+        [SerializeField] private bool isProximity;
+        [SerializeField] private bool isRotation;
+        private float timer = 0f;
         private void Start()
+        {
+            SpawnSquares();
+        }
+
+        private void Update()
+        {
+            if (isRotation)
+            {
+                transform.Rotate(0f, 0f, speed * Time.deltaTime);
+            }
+
+            if (isProximity)
+            {
+                timer += Time.deltaTime; 
+                if (timer >= proximityTime)
+                {
+                    StopProximity();
+                    timer = 0;
+                }
+            }
+        }
+
+        private void SpawnSquares()
         {
             float angleStep = 360f / squareCount;
 
             for (int i = 0; i < squareCount; i++)
             {
-                
+
                 float currentAngle = i * angleStep * Mathf.Deg2Rad;
 
                 float x = Mathf.Cos(currentAngle) * radius;
@@ -30,24 +56,37 @@ namespace ChainSawLeg.Features.Minigames
                 Vector3 spawnPosition = transform.position + new Vector3(x, y, 0);
 
                 GameObject newSquare = Instantiate(square, spawnPosition, Quaternion.identity, transform);
-                newSquare.GetComponent<SquareMove>().vector = new Vector2 (x, y).normalized;
-                newSquare.transform.up = (transform.position - spawnPosition).normalized;
+                newSquare.GetComponent<SquareMove>().vector = new Vector2(x, y).normalized;
+                newSquare.transform.up = (spawnPosition - transform.position).normalized;
                 squares.Add(newSquare);
             }
-        }
 
-        private void Update()
-        {
-            transform.Rotate(0f, 0f, speed * Time.deltaTime);
-            Proximity();
+            isRotation = true;
         }
 
         public void Proximity()
         {
+            isRotation = false;
             foreach (var obj in squares)
             {
-                obj.GetComponent<Rigidbody2D>().linearVelocity = -1 * obj.GetComponent<SquareMove>().vector;
+                obj.GetComponent<Rigidbody2D>().linearVelocity = -proximitySpeed * (obj.GetComponent<SquareMove>().vector);
             }
+
+            isProximity = true;
+
+            Debug.Log("Proximity start");
+        }
+
+        private void StopProximity()
+        {
+            foreach (var obj in squares)
+            {
+                obj.GetComponent<Rigidbody2D>().linearVelocity = new Vector2(0, 0);
+            }
+            isProximity = false;
+            isRotation = true;
+
+            Debug.Log("Proximity end");
         }
     }
 }

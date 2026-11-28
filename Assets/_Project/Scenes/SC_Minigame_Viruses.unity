@@ -992,7 +992,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 10fc9cb00726f504989180f44bf47ff3, type: 3}
   m_Name: 
   m_EditorClassIdentifier: ChainSawLeg.Features.Minigames.Runtime::ChainSawLeg.Features.Minigames.ProximityTrigger
-  rotationSquare: {fileID: 0}
+  rotationSquare: {fileID: 896253940}
 --- !u!68 &140709191
 EdgeCollider2D:
   m_ObjectHideFlags: 0
@@ -5265,7 +5265,10 @@ MonoBehaviour:
   squareCount: 8
   speed: -4
   radius: 20
-  proximitySpeed: 2
+  proximitySpeed: 5
+  proximityTime: 3
+  isProximity: 0
+  isRotation: 0
 --- !u!1 &900193740
 GameObject:
   m_ObjectHideFlags: 0
