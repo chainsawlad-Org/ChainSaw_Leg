@@ -16,6 +16,14 @@ namespace ChainSawLeg.Features.Minigames
             currentSword = Instantiate(sword, spawnPosition, Quaternion.identity, gameObject.transform);
         }
 
+        public void SwordDelete()
+        {
+            if (currentSword != null)
+            {
+                Destroy(currentSword);
+            }
+        }
+
         private void Update()
         {
             transform.Rotate(0f, 0f, speedRotation * Time.deltaTime);

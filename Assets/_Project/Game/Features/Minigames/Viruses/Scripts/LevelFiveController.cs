@@ -17,6 +17,11 @@ namespace ChainSawLeg.Features.Minigames
         [SerializeField] private GameObject bigSquare;
         [SerializeField] private GameObject bigSquareSpawn;
         private GameObject currentBigSquare;
+
+        [SerializeField] private GameObject bonus;
+        [SerializeField] private GameObject squaerSpawn;
+        [SerializeField] private SwordSpawn swordSpawn;
+        [SerializeField] private GameObject triggerSquaer;
         public void Initialize(GameObject curosr, GameObject mainCamera, VirusesGameManager gameManager)
         {
             this.cursor = curosr;
@@ -35,6 +40,19 @@ namespace ChainSawLeg.Features.Minigames
         public void RevertLevel()
         {
             cursor.transform.position = spawn.transform.position;
+            bonus.SetActive(true);
+
+            for (int i = 0; i <squaerSpawn.transform.childCount; i++)
+            {
+                SquareSpawn spawner = squaerSpawn.transform.GetChild(i).GetComponent<SquareSpawn>();
+                spawner.isActive = false;
+                spawner.DeleteSquares();
+            }
+
+            swordSpawn.SwordDelete();
+
+            currentBigSquare.transform.position = bigSquareSpawn.transform.position;
+            triggerSquaer.SetActive(true);
         }
 
         public void CompleteLevel()

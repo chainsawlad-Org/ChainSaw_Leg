@@ -11,6 +11,7 @@ GameObject:
   - component: {fileID: 8378351872565985624}
   - component: {fileID: 4328182601504608847}
   - component: {fileID: -2468504376215017958}
+  - component: {fileID: 1751629299445113871}
   m_Layer: 0
   m_Name: Sword
   m_TagString: Untagged
@@ -138,3 +139,15 @@ BoxCollider2D:
   m_AutoTiling: 0
   m_Size: {x: 1, y: 1}
   m_EdgeRadius: 0
+--- !u!114 &1751629299445113871
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3086434780468230795}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 79dbcfd776e444b44b996480fc98d0c6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: ChainSawLeg.Features.Minigames.Runtime::ChainSawLeg.Features.Minigames.Sword
