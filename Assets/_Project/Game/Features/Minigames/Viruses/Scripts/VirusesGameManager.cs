@@ -12,6 +12,7 @@ namespace ChainSawLeg.Features.Minigames
         public LevelTwoController twoController;
         public LevelThreeController threeController;
         public LevelFourController fourController;
+        public LevelFiveController fiveController;
 
         //Уровни
         public GameObject spawnOne;
@@ -58,6 +59,14 @@ namespace ChainSawLeg.Features.Minigames
                     {
                         currentLevel = fourController.gameObject;
                         currentLevel.GetComponent<ILevel>().StartLevel();
+                        levelIsStarted = true;
+                    }
+                    break;
+                case 5:
+                    if (!levelIsStarted)
+                    {
+                        currentLevel = fiveController.gameObject;
+                        currentLevel.GetComponent <ILevel>().StartLevel();
                         levelIsStarted = true;
                     }
                     break;
