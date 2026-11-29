@@ -611,7 +611,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: ChainSawLeg.Features.Minigames.Runtime::ChainSawLeg.Features.Minigames.HalfEvilMisty
   firstAttackDelay: 2
-  attackInterval: 2
+  attackInterval: 4
   telegraphDuration: 0.5
   telegraphShakeStrength: 0.3
   telegraphShakeVibrato: 40
@@ -685,7 +685,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 148392815}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: da24367165e3cd842b3a3fa7754a95c4, type: 3}
   m_Name: 
@@ -1001,11 +1001,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 301987157969225532, guid: 6b2851c8cf39b7f40ac7c95494c97fa6, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 220.32
+      value: 230.2
       objectReference: {fileID: 0}
     - target: {fileID: 301987157969225532, guid: 6b2851c8cf39b7f40ac7c95494c97fa6, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 94.76
+      value: 99.61
       objectReference: {fileID: 0}
     - target: {fileID: 301987157969225532, guid: 6b2851c8cf39b7f40ac7c95494c97fa6, type: 3}
       propertyPath: m_LocalPosition.z
@@ -1412,8 +1412,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: cc81f2d04cfa026478b72da4dca676c7, type: 3}
   m_Name: 
   m_EditorClassIdentifier: ChainSawLeg.Features.Minigames.Runtime::ChainSawLeg.Features.Minigames.FlyEvilMistyPlayerController
-  moveSpeed: 30
-  moveSmoothTime: 0.5
+  moveSpeed: 25
+  moveSmoothTime: 0.25
   padding: {x: 0.2, y: 0.2}
   startPosition: {x: 500, y: 6}
   resetToStartOnEnable: 0
@@ -1443,7 +1443,7 @@ MonoBehaviour:
   damageableMask:
     serializedVersion: 2
     m_Bits: 4294967295
-  hitScanDuration: 0.25
+  hitScanDuration: 0.5
   airborneSkin: {fileID: 0}
   airborneSkinSpinSpeed: 360
   cameraFlow: {fileID: 878292290}
@@ -3708,11 +3708,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 301987157969225532, guid: 6b2851c8cf39b7f40ac7c95494c97fa6, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 249.87
+      value: 241.5
       objectReference: {fileID: 0}
     - target: {fileID: 301987157969225532, guid: 6b2851c8cf39b7f40ac7c95494c97fa6, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 94.76
+      value: 99.41
       objectReference: {fileID: 0}
     - target: {fileID: 301987157969225532, guid: 6b2851c8cf39b7f40ac7c95494c97fa6, type: 3}
       propertyPath: m_LocalPosition.z
@@ -8852,11 +8852,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 301987157969225532, guid: 6b2851c8cf39b7f40ac7c95494c97fa6, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 245.59
+      value: 250.9
       objectReference: {fileID: 0}
     - target: {fileID: 301987157969225532, guid: 6b2851c8cf39b7f40ac7c95494c97fa6, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 66.97
+      value: 74.03
       objectReference: {fileID: 0}
     - target: {fileID: 301987157969225532, guid: 6b2851c8cf39b7f40ac7c95494c97fa6, type: 3}
       propertyPath: m_LocalPosition.z
