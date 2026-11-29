@@ -12,6 +12,9 @@ namespace ChainSawLeg.Features.Minigames
         [SerializeField] private GameObject spawnCamera;
         [SerializeField] private float scaleCamera;
 
+        [SerializeField] private GameObject trigger;
+        [SerializeField] private RotationSquare rotationSquare;
+
         public void Initialize(GameObject curosr, GameObject mainCamera, VirusesGameManager gameManager)
         {
             this.cursor = curosr;
@@ -28,12 +31,24 @@ namespace ChainSawLeg.Features.Minigames
 
         public void RevertLevel()
         {
+            rotationSquare.DeleteSquares();
+            ResetTrigger();
+            rotationSquare.SpawnSquares();
             cursor.transform.position = spawn.transform.position;
         }
 
         public void CompleteLevel()
         {
+            gameManager.NextLevel();
+        }
 
+        private void ResetTrigger()
+        {
+            for (int i = 0; i < trigger.transform.childCount; i++)
+            {
+                Transform child = trigger.transform.GetChild(i);
+                child.GetComponent<ProximityTrigger>().isActive = false;
+            }
         }
     }
 }

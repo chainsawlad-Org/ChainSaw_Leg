@@ -14,7 +14,7 @@ namespace ChainSawLeg.Features.Minigames
         [SerializeField] private float proximitySpeed = 5f;
         [SerializeField] private float proximityTime = 4f;
 
-        private List<GameObject> squares = new List<GameObject>();
+        [SerializeField] private List<GameObject> squares = new List<GameObject>();
         [SerializeField] private bool isProximity;
         [SerializeField] private bool isRotation;
         private float timer = 0f;
@@ -41,7 +41,7 @@ namespace ChainSawLeg.Features.Minigames
             }
         }
 
-        private void SpawnSquares()
+        public void SpawnSquares()
         {
             float angleStep = 360f / squareCount;
 
@@ -56,12 +56,21 @@ namespace ChainSawLeg.Features.Minigames
                 Vector3 spawnPosition = transform.position + new Vector3(x, y, 0);
 
                 GameObject newSquare = Instantiate(square, spawnPosition, Quaternion.identity, transform);
-                newSquare.GetComponent<SquareMove>().vector = new Vector2(x, y).normalized;
-                newSquare.transform.up = (spawnPosition - transform.position).normalized;
+                //newSquare.GetComponent<SquareMove>().vector = new Vector2(x, y).normalized;
+                newSquare.transform.up = (transform.position - spawnPosition).normalized;
                 squares.Add(newSquare);
             }
 
             isRotation = true;
+        }
+
+        public void DeleteSquares()
+        {
+            foreach (var obj in squares)
+            {
+                Destroy(obj);
+            }
+            squares.Clear();
         }
 
         public void Proximity()
@@ -69,7 +78,8 @@ namespace ChainSawLeg.Features.Minigames
             isRotation = false;
             foreach (var obj in squares)
             {
-                obj.GetComponent<Rigidbody2D>().linearVelocity = -proximitySpeed * (obj.GetComponent<SquareMove>().vector);
+                Vector2 toCenter = ((Vector2)transform.position - (Vector2)obj.transform.position).normalized;
+                obj.GetComponent<Rigidbody2D>().linearVelocity = toCenter * proximitySpeed;
             }
 
             isProximity = true;

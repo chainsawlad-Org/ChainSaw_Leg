@@ -9,6 +9,7 @@ public class VirusesInstaller : MonoInstaller
     [SerializeField] private LevelTwoController levelTwoController;
     [SerializeField] private LevelThreeController levelThreeController;
     [SerializeField] private LevelFourController levelFourController;
+    [SerializeField] private LevelFiveController levelFiveController;
 
     [SerializeField] private CursorContoll cursorContoll;
     [SerializeField] private GameObject cursor;
@@ -29,6 +30,10 @@ public class VirusesInstaller : MonoInstaller
 
         Container.Bind<LevelFourController>()
                 .FromInstance(levelFourController)
+                .AsSingle();
+
+        Container.Bind<LevelFiveController>()
+                .FromInstance(levelFiveController)
                 .AsSingle();
 
         Container.Bind<CursorContoll>()
