@@ -6,6 +6,7 @@ using Zenject;
 public class VirusesInstaller : MonoInstaller
 {
     [SerializeField] private VirusesGameManager gameManager;
+    [SerializeField] private LevelOneController levelOneController;
     [SerializeField] private LevelTwoController levelTwoController;
     [SerializeField] private LevelThreeController levelThreeController;
     [SerializeField] private LevelFourController levelFourController;
@@ -18,6 +19,10 @@ public class VirusesInstaller : MonoInstaller
     {
         Container.Bind<VirusesGameManager>()
                 .FromInstance(gameManager)
+                .AsSingle();
+
+        Container.Bind<LevelOneController>()
+                .FromInstance(levelOneController)
                 .AsSingle();
 
         Container.Bind<LevelTwoController>()

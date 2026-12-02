@@ -7,6 +7,7 @@ namespace ChainSawLeg.Composition
     public class VirusesComposition : IInitializable
     {
         private readonly VirusesGameManager gameManager;
+        private readonly LevelOneController levelOneController;
         private readonly LevelTwoController levelTwoController;
         private readonly LevelThreeController levelThreeController;
         private readonly LevelFourController levelFourController;
@@ -18,6 +19,7 @@ namespace ChainSawLeg.Composition
 
         public VirusesComposition(
             VirusesGameManager gameManager,
+            LevelOneController levelOneController,
             LevelTwoController levelTwoController,
             LevelThreeController levelThreeController,
             LevelFourController levelFourController,
@@ -27,6 +29,7 @@ namespace ChainSawLeg.Composition
             CursorContoll cursorContoll)
         {
             this.gameManager = gameManager;
+            this.levelOneController = levelOneController;
             this.levelTwoController = levelTwoController;
             this.levelThreeController = levelThreeController;
             this.levelFourController = levelFourController;
@@ -39,6 +42,7 @@ namespace ChainSawLeg.Composition
         public void Initialize()
         {
             gameManager.Initialize(cursor);
+            levelOneController.Initialize(cursor, gameManager);
             levelTwoController.Initialize(cursor, mainCamera, gameManager);
             levelThreeController.Initialize(cursor, mainCamera, gameManager);
             levelFourController.Initialize(cursor, mainCamera, gameManager);

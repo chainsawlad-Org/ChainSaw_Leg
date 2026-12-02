@@ -3,36 +3,39 @@ using System.Collections;
 
 namespace ChainSawLeg.Features.Minigames
 {
-    public class LevelOneController : MonoBehaviour
+    public class LevelOneController : MonoBehaviour, ILevel
     {
-        [SerializeField]
-        private GameObject viruses;
-        [SerializeField]
-        private int maxViruses;
+        [SerializeField] private VirusesGameManager gameManager;
+        [SerializeField] private GameObject cursor;
+
+        [SerializeField] private GameObject viruses;
+        [SerializeField] private int maxViruses;
+        [SerializeField] private GameObject virusesList;
+        [SerializeField] private BoxCollider2D area;
 
         private Coroutine coroutine;
-        private int count;
-        public BoxCollider2D area;
-        public GameObject virusesList;
-        //Временно
-        public VirusesGameManager gameManager;
-        //Временно
-        public GameObject cursor;
+
+        public void Initialize(GameObject curosr, VirusesGameManager gameManager)
+        {
+            this.cursor = curosr;
+            this.gameManager = gameManager;
+        }
 
         public void StartLevel()
         {
-            cursor.transform.position = gameManager.spawnOne.transform.position;
             coroutine = StartCoroutine(SpawnViruses());
+        }
+
+        public void RevertLevel()
+        {
+
         }
 
         public void CompleteLevel()
         {
             StopCoroutine(coroutine);
             DeleteViruses();
-            //Временно
             gameManager.NextLevel();
-
-            Debug.Log("Level 1 is complete");
         }
 
         private Vector2 GetPosition()
@@ -64,10 +67,9 @@ namespace ChainSawLeg.Features.Minigames
         {
             while (true)
             {
-                if (CheckVirusesList() != maxViruses)
+                if (CheckVirusesList() >= maxViruses)
                 {
                     Instantiate(viruses, GetPosition(), Quaternion.identity, virusesList.transform);
-                    count++;
                 }
                 else
                 {
