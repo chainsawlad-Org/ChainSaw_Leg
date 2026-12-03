@@ -4,13 +4,27 @@ using Zenject;
 
 namespace ChainSawLeg.Composition
 {
-    [RequireComponent(typeof(RoomManager))]
     public sealed class RoomManagerInputBlockAdapter : MonoBehaviour
     {
+        [SerializeField] private RoomManager roomManager;
+
         [Inject]
-        public void Construct(IGameplayInputBlockService inputBlockService, CameraFlow cameraFlow)
+        public void Construct(
+            IGameplayInputBlockService inputBlockService,
+            CameraFlow cameraFlow)
         {
-            GetComponent<RoomManager>().ConfigureInputBlocking(inputBlockService, cameraFlow);
+            if (roomManager == null)
+            {
+                Debug.LogError(
+                    "[RoomManagerInputBlockAdapter] RoomManager is not assigned.",
+                    this);
+                enabled = false;
+                return;
+            }
+
+            roomManager.ConfigureInputBlocking(
+                inputBlockService,
+                cameraFlow);
         }
     }
 }

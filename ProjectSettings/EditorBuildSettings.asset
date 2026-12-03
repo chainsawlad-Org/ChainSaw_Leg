@@ -29,6 +29,12 @@ EditorBuildSettings:
   - enabled: 0
     path: Assets/_Project/Scenes/SC_Battle.unity
     guid: f0c6d13d6dcbd4574a70ad8a3206668b
+  - enabled: 1
+    path: Assets/_Project/Scenes/MiniGames/CameraFix/CameraFix.unity
+    guid: d234dd629605342ac9530b1cf80acbb2
+  - enabled: 1
+    path: Assets/_Project/Scenes/MiniGames/CameraFix/SC_CameraFix_Signal.unity
+    guid: 2a4158fb978bd481484d21623c8dcecb
   m_configObjects:
     com.unity.addressableassets: {fileID: 11400000, guid: 4c4ee10778b72d6498562761b6de7bc8, type: 2}
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}

@@ -1,3 +1,4 @@
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
@@ -5,7 +6,7 @@ using UnityEngine.InputSystem;
 
 namespace ChainSawLeg.Features.Minigames
 {
-    public class CameraFixInputController : MonoBehaviour
+    public class CameraFixInputController : MonoBehaviour, IMiniGameCompletionSource
     {
         [Header("Phases")]
         [SerializeField] private List<CameraFixPhaseSetup> phases = new();
@@ -67,6 +68,8 @@ namespace ChainSawLeg.Features.Minigames
 
         private bool isTransitioning;
         private bool isPhaseCompleted;
+
+        public event Action Completed;
 
         private void Start()
         {
@@ -1030,6 +1033,7 @@ namespace ChainSawLeg.Features.Minigames
             else
             {
                 Debug.Log("[CameraFix] Все фазы успешно завершены!");
+                Completed?.Invoke();
             }
         }
 

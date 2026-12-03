@@ -1,25 +1,27 @@
 
+using System;
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.InputSystem.Controls;
 
 namespace ChainSawLeg.Features.Minigames
 {
-    public class SignalInputController : MonoBehaviour
+    public class SignalInputController : MonoBehaviour, IMiniGameCompletionSource
     {
         [Header("References")]
         [SerializeField] private SignalWaveRenderer playerWave;
         [SerializeField] private SignalWaveRenderer referenceWave;
 
         [Header("Input Settings")]
-        [SerializeField] private float amplitudeStep = 0.05f;
-        [SerializeField] private float frequencyStep = 0.1f;
+        [SerializeField] private float amplitudeStep = 0.025f;
+        [SerializeField] private float frequencyStep = 0.05f;
 
         [SerializeField] private float initialRepeatDelay = 0.3f;
         [SerializeField] private float repeatInterval = 0.08f;
 
         [Header("Matching Settings")]
-        [SerializeField] private float amplitudeTolerance = 0.025f;
-        [SerializeField] private float frequencyTolerance = 0.05f;
+        [SerializeField] private float amplitudeTolerance = 0.06f;
+        [SerializeField] private float frequencyTolerance = 0.15f;
         [SerializeField] private float successDelay = 2f;
 
         private float leftTimer;
@@ -32,6 +34,8 @@ namespace ChainSawLeg.Features.Minigames
         private bool isMatching;
         private bool isCompleted;
 
+        public event Action Completed;
+
         private void Update()
         {
             if (isCompleted)
@@ -40,8 +44,10 @@ namespace ChainSawLeg.Features.Minigames
             if (Keyboard.current == null)
                 return;
 
-            HandleInput();
+            if (playerWave == null || referenceWave == null)
+                return;
 
+            HandleInput();
             CheckWaveMatch();
         }
 
@@ -50,32 +56,32 @@ namespace ChainSawLeg.Features.Minigames
             HandleKey(
                 Keyboard.current.leftArrowKey,
                 ref leftTimer,
-                () => playerWave.ChangeFrequency(-amplitudeStep)
+                () => playerWave.ChangeFrequency(-frequencyStep)
             );
 
             HandleKey(
                 Keyboard.current.rightArrowKey,
                 ref rightTimer,
-                () => playerWave.ChangeFrequency(amplitudeStep)
+                () => playerWave.ChangeFrequency(frequencyStep)
             );
 
             HandleKey(
                 Keyboard.current.upArrowKey,
                 ref upTimer,
-                () => playerWave.ChangeAmplitude(frequencyStep)
+                () => playerWave.ChangeAmplitude(amplitudeStep)
             );
 
             HandleKey(
                 Keyboard.current.downArrowKey,
                 ref downTimer,
-                () => playerWave.ChangeAmplitude(-frequencyStep)
+                () => playerWave.ChangeAmplitude(-amplitudeStep)
             );
         }
 
         private void HandleKey(
-            UnityEngine.InputSystem.Controls.KeyControl key,
+            KeyControl key,
             ref float timer,
-            System.Action action)
+            Action action)
         {
             if (key.wasPressedThisFrame)
             {
@@ -103,14 +109,14 @@ namespace ChainSawLeg.Features.Minigames
         {
             bool amplitudeMatches =
                 Mathf.Abs(
-                    playerWave.CurrentAmplitude -
-                    referenceWave.CurrentAmplitude
+                    playerWave.TargetAmplitude -
+                    referenceWave.TargetAmplitude
                 ) <= amplitudeTolerance;
 
             bool frequencyMatches =
                 Mathf.Abs(
-                    playerWave.CurrentFrequency -
-                    referenceWave.CurrentFrequency
+                    playerWave.TargetFrequency -
+                    referenceWave.TargetFrequency
                 ) <= frequencyTolerance;
 
             bool wavesMatch = amplitudeMatches && frequencyMatches;
@@ -135,24 +141,27 @@ namespace ChainSawLeg.Features.Minigames
 
                 playerWave.SetSuccessPreview();
 
-                Debug.Log("Signal matched! Confirming...");
+                Debug.Log("[Signal] Волны совпали! Подтверждение...");
             }
 
             successTimer += Time.unscaledDeltaTime;
 
             if (successTimer >= successDelay)
-            {
                 CompleteMinigame();
-            }
         }
 
         private void CompleteMinigame()
         {
+            if (isCompleted)
+                return;
+
             isCompleted = true;
 
             playerWave.SetCompletedAppearance();
 
-            Debug.Log("Signal successfully calibrated!");
+            Debug.Log("[Signal] Сигнал успешно настроен!");
+
+            Completed?.Invoke();
         }
     }
 }

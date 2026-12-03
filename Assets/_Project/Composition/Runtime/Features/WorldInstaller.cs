@@ -113,6 +113,10 @@ namespace ChainSawLeg.Composition
             Container.Bind<WorldQuestProgressionController>()
                 .FromInstance(worldQuestProgressionController)
                 .AsSingle();
+
+            Container.Bind<ColledgeManager>()
+                .FromComponentInHierarchy()
+                .AsSingle();
         }
     }
 }
