@@ -21,24 +21,15 @@ public class VirusesInstaller : MonoInstaller
                 .FromInstance(gameManager)
                 .AsSingle();
 
-        Container.Bind<LevelOneController>()
-                .FromInstance(levelOneController)
-                .AsSingle();
-
-        Container.Bind<LevelTwoController>()
-                .FromInstance(levelTwoController)
-                .AsSingle();
-
-        Container.Bind<LevelThreeController>()
-                .FromInstance(levelThreeController)
-                .AsSingle();
-
-        Container.Bind<LevelFourController>()
-                .FromInstance(levelFourController)
-                .AsSingle();
-
-        Container.Bind<LevelFiveController>()
-                .FromInstance(levelFiveController)
+        Container.Bind<ILevel[]>()
+                .FromMethod(_ => new ILevel[]
+                {
+                        levelOneController,
+                        levelTwoController,
+                        levelThreeController,
+                        levelFourController,
+                        levelFiveController,
+                })
                 .AsSingle();
 
         Container.Bind<CursorContoll>()

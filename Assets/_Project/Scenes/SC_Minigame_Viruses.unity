@@ -2661,13 +2661,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 32173f0bb381bc545a2e3b6dfabc8431, type: 3}
   m_Name: 
   m_EditorClassIdentifier: ChainSawLeg.Features.Minigames.Runtime::ChainSawLeg.Features.Minigames.GameManager
+  indexLevel: 1
   currentLevel: {fileID: 0}
-  oneController: {fileID: 1373062545}
-  twoController: {fileID: 952485090}
-  threeController: {fileID: 1576211159}
-  fourController: {fileID: 1130754212}
-  fiveController: {fileID: 1150232938}
-  cursor: {fileID: 0}
 --- !u!1 &389401377
 GameObject:
   m_ObjectHideFlags: 0

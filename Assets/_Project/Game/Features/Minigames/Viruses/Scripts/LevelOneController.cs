@@ -15,7 +15,7 @@ namespace ChainSawLeg.Features.Minigames
 
         private Coroutine coroutine;
 
-        public void Initialize(GameObject curosr, VirusesGameManager gameManager)
+        public void Initialize(GameObject curosr, GameObject mainCamera, VirusesGameManager gameManager)
         {
             this.cursor = curosr;
             this.gameManager = gameManager;
@@ -67,7 +67,7 @@ namespace ChainSawLeg.Features.Minigames
         {
             while (true)
             {
-                if (CheckVirusesList() >= maxViruses)
+                if (CheckVirusesList() <= maxViruses)
                 {
                     Instantiate(viruses, GetPosition(), Quaternion.identity, virusesList.transform);
                 }

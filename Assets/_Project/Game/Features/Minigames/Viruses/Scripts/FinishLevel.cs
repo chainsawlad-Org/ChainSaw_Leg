@@ -10,7 +10,7 @@ namespace ChainSawLeg.Features.Minigames
         {
             if (collision.gameObject.tag == "Player")
             {
-                gameManager.currentLevel.GetComponent<ILevel>().CompleteLevel();
+                gameManager.GetComponent<VirusesGameManager>().FinishLevel();
             }
         }
     }

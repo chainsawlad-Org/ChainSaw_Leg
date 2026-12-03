@@ -4,79 +4,33 @@ namespace ChainSawLeg.Features.Minigames
 {
     public class VirusesGameManager : MonoBehaviour
     {
-        private int indexLevel = 1;
-        private bool levelIsStarted;
-        public GameObject currentLevel;
+        [SerializeField] private ILevel[] levels;
+        [SerializeField] private int indexLevel = 0;
 
-        public LevelOneController oneController;
-        public LevelTwoController twoController;
-        public LevelThreeController threeController;
-        public LevelFourController fourController;
-        public LevelFiveController fiveController;
-
-        public GameObject cursor;
-
-        public void Initialize(GameObject curosr)
+        private void Start()
         {
-            this.cursor = curosr;
+            levels[indexLevel].StartLevel();
         }
-        private void Update()
+
+        public void Initialize(ILevel[] levels)
         {
-            switch (indexLevel)
-            {
-                case 1:
-                    if (!levelIsStarted)
-                    {
-                        oneController.StartLevel();
-                        currentLevel = oneController.gameObject;
-                        levelIsStarted = true;
-                    }
-                    break;
-                case 2:
-                    if (!levelIsStarted)
-                    {
-                        currentLevel = twoController.gameObject;
-                        currentLevel.GetComponent<ILevel>().StartLevel();
-                        levelIsStarted = true;
-                    }
-                    break;
-                case 3:
-                    if (!levelIsStarted)
-                    {
-                        currentLevel = threeController.gameObject;
-                        currentLevel.GetComponent<ILevel>().StartLevel();
-                        levelIsStarted = true;
-                    }
-                    break;
-                case 4:
-                    if (!levelIsStarted)
-                    {
-                        currentLevel = fourController.gameObject;
-                        currentLevel.GetComponent<ILevel>().StartLevel();
-                        levelIsStarted = true;
-                    }
-                    break;
-                case 5:
-                    if (!levelIsStarted)
-                    {
-                        currentLevel = fiveController.gameObject;
-                        currentLevel.GetComponent <ILevel>().StartLevel();
-                        levelIsStarted = true;
-                    }
-                    break;
-            }
+            this.levels = levels;
         }
 
         public void NextLevel()
         {
             indexLevel++;
-            levelIsStarted = false;
-            Debug.Log("Next level " +  indexLevel);
+            levels[indexLevel].StartLevel();
         }
 
         public void LevelRevert()
         {
-            currentLevel.GetComponent<ILevel>().RevertLevel();
+            levels[indexLevel].RevertLevel();
+        }
+
+        public void FinishLevel()
+        {
+            levels[indexLevel].CompleteLevel();
         }
     }
 }
