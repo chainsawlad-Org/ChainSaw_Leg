@@ -14,7 +14,7 @@ namespace ChainSawLeg.Composition
         private IDialogueRunner dialogueRunner;
         private MissionProgressionService questService;
         private Collider2D wallCollider;
-        
+
         private bool isOpened;
 
         [Inject]
@@ -26,7 +26,7 @@ namespace ChainSawLeg.Composition
             this.questService = questService;
 
             this.dialogueRunner.DialogueEnded += HandleDialogueEnded;
-            
+
             Debug.Log(
                 "[WorldQuestProgressionController] Injected. " +
                 $"Required dialogue: '{requiredDialogueId}', " +
@@ -60,7 +60,7 @@ namespace ChainSawLeg.Composition
             Debug.Log(
                 "[WorldQuestProgressionController] DialogueEnded event received.",
                 this);
-            
+
             if (isOpened || dialogue == null)
             {
                 Debug.LogWarning(
@@ -68,13 +68,13 @@ namespace ChainSawLeg.Composition
                     this);
                 return;
             }
-            
+
             Debug.Log(
                 $"[WorldQuestProgressionController] " +
                 $"Ended dialogue ID: '{dialogue.Id}'. " +
                 $"Expected ID: '{requiredDialogueId}'.",
                 this);
-            
+
             if (isOpened)
             {
                 Debug.Log("[WorldQuestProgressionController] Passage is already open.", this);
@@ -90,7 +90,7 @@ namespace ChainSawLeg.Composition
             }
 
             QuestStatus status = questService.GetStatus(questId);
-            
+
             Debug.Log(
                 $"[WorldQuestProgressionController] Quest '{questId}' status: {status}.",
                 this);
@@ -107,7 +107,7 @@ namespace ChainSawLeg.Composition
             }
 
             bool completed = questService.CompleteQuest(questId);
-            
+
             Debug.Log(
                 $"[WorldQuestProgressionController] CompleteQuest result: {completed}.",
                 this);
