@@ -24,6 +24,9 @@ namespace ChainSawLeg.Composition
             Container.Bind<GameStateMachine>()
                 .AsSingle();
 
+            Container.Bind<MiniGameReturnPositionStore>()
+                .AsSingle();
+
             Container.Bind<ISceneLoader>()
                 .To<SceneLoader>()
                 .AsSingle();
