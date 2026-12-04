@@ -1,3 +1,4 @@
+
 using System;
 using System.Collections.Generic;
 using UnityEngine;
@@ -9,110 +10,276 @@ namespace ChainSawLeg.Features.Exploration
 {
     public class RoomManager : MonoBehaviour
     {
+        [Header("Room Settings")]
         [SerializeField] private SortingGroup sortingGroup;
         [SerializeField] private Color onCloseColor = new Color(0.2f, 0.2f, 0.2f, 1f);
         [SerializeField] private Transform leftUpperBound;
         [SerializeField] private Transform rightLowerBound;
         [SerializeField] private bool isStartRoom;
+
+        [Header("Events")]
         [SerializeField] private UnityEvent onOpen;
         [SerializeField] private UnityEvent onClose;
+
         private IGameplayInputBlockService gameplayInputBlockService;
-        [HideInInspector] public Bounds roomBounds;
         private CameraFlow cameraFlow;
-        private Dictionary<SpriteRenderer, Color> baseSpriteColors = new Dictionary<SpriteRenderer, Color>();
-        private SpriteRenderer[] roomSprites => GetComponentsInChildren<SpriteRenderer>(true);
+
+        private readonly Dictionary<SpriteRenderer, Color> baseSpriteColors = new();
+        private readonly List<Tween> colorTweens = new();
+
+        private SpriteRenderer[] roomSprites;
+        private int initialSortingOrder;
+        private bool visualsInitialized;
+
+        public Bounds roomBounds { get; private set; }
         public readonly float transitionDuration = 1f;
 
-        public void ConfigureInputBlocking(IGameplayInputBlockService inputBlockService, CameraFlow cameraFlow)
+        public bool IsOpen { get; private set; }
+
+        private void Awake()
         {
+            EnsureInitialized();
+        }
+
+        private void EnsureInitialized()
+        {
+            if (visualsInitialized)
+                return;
+
+            if (sortingGroup == null)
+            {
+                throw new InvalidOperationException(
+                    $"SortingGroup is not assigned on RoomManager '{name}'.");
+            }
+
+            roomSprites = GetComponentsInChildren<SpriteRenderer>(true);
+            initialSortingOrder = sortingGroup.sortingOrder;
+
+            baseSpriteColors.Clear();
+
+            foreach (SpriteRenderer sprite in roomSprites)
+            {
+                if (sprite != null)
+                    baseSpriteColors.Add(sprite, sprite.color);
+            }
+
+            visualsInitialized = true;
+        }
+
+        public void ConfigureInputBlocking(
+            IGameplayInputBlockService inputBlockService,
+            CameraFlow cameraFlow)
+        {
+            EnsureInitialized();
+
             gameplayInputBlockService = inputBlockService
                 ?? throw new ArgumentNullException(nameof(inputBlockService));
-            roomBounds = CreateBoundsFromTransforms(leftUpperBound.position, rightLowerBound.position);
-            this.cameraFlow = cameraFlow;
-            foreach (var sprite in roomSprites) baseSpriteColors.Add(sprite, sprite.color);
+
+            this.cameraFlow = cameraFlow
+                ?? throw new ArgumentNullException(nameof(cameraFlow));
+
+            if (leftUpperBound == null || rightLowerBound == null)
+            {
+                throw new InvalidOperationException(
+                    $"Room bounds are not assigned on RoomManager '{name}'.");
+            }
+
+            roomBounds = CreateBoundsFromTransforms(
+                leftUpperBound.position,
+                rightLowerBound.position);
         }
 
         private void Start()
         {
-            if (isStartRoom)
-            {
-                cameraFlow.bounds = roomBounds;
-                sortingGroup.enabled = false;
-            }
-            else
-            {
-                foreach (var sprite in roomSprites) sprite.color = onCloseColor;
-                sortingGroup.sortingOrder--;
-                SetActiveColliders(false);
-            }
+            EnsureInitialized();
+            InitializeRoomState();
         }
 
         public void ChangeLevel(bool state, float duration)
         {
+            EnsureInitialized();
+
             foreach (SpriteRenderer sprite in roomSprites)
             {
-                Color transparentColor = sprite.color;
-                transparentColor.a = 0;
-                
-                if (state) DOVirtual.Color(sprite.color, onCloseColor, duration, (Color color) => sprite.color = color);
-                else DOVirtual.Color(sprite.color, transparentColor, duration, (Color color) => sprite.color = color);
+                if (sprite == null)
+                    continue;
+
+                Color targetColor = sprite.color;
+
+                if (state)
+                {
+                    targetColor = onCloseColor;
+                }
+                else
+                {
+                    targetColor.a = 0f;
+                }
+
+                AnimateColor(sprite, targetColor, duration);
             }
         }
 
         public void OpenRoom()
         {
+            EnsureInitialized();
+
+            IsOpen = true;
+
             SetActiveColliders(true);
+
             foreach (SpriteRenderer sprite in roomSprites)
             {
-                DOVirtual.Color(onCloseColor, baseSpriteColors[sprite], transitionDuration * 0.5f, (Color color) => sprite.color = color);
+                if (sprite == null ||
+                    !baseSpriteColors.TryGetValue(sprite, out Color baseColor))
+                    continue;
+
+                AnimateColor(
+                    sprite,
+                    baseColor,
+                    transitionDuration * 0.5f);
             }
-            
-            sortingGroup.sortingOrder++;
-            DOVirtual.DelayedCall(transitionDuration * 0.5f, () => gameplayInputBlockService.ReleaseBlock(InputBlockChannels.Gameplay));
-            cameraFlow.bounds = roomBounds;
+
+            sortingGroup.sortingOrder = initialSortingOrder;
             sortingGroup.enabled = false;
+
+            cameraFlow.bounds = roomBounds;
+
+            DOVirtual.DelayedCall(
+                transitionDuration * 0.5f,
+                () => gameplayInputBlockService.ReleaseBlock(
+                    InputBlockChannels.Gameplay));
+
             onOpen?.Invoke();
         }
 
-        public void CloseRoom(RoomManager nextRoom, Action onClose, Vector2 nextPlayerPosition)
+        public void CloseRoom(
+            RoomManager nextRoom,
+            Action onClose,
+            Vector2 nextPlayerPosition)
         {
-            cameraFlow.TransitToRoom(nextRoom.roomBounds, transitionDuration, nextPlayerPosition);
+            EnsureInitialized();
 
-            gameplayInputBlockService.AcquireBlock(InputBlockChannels.Gameplay);
-            
-            foreach (var sprite in roomSprites)
+            IsOpen = false;
+
+            cameraFlow.TransitToRoom(
+                nextRoom.roomBounds,
+                transitionDuration,
+                nextPlayerPosition);
+
+            gameplayInputBlockService.AcquireBlock(
+                InputBlockChannels.Gameplay);
+
+            foreach (SpriteRenderer sprite in roomSprites)
             {
-                DOVirtual.Color(baseSpriteColors[sprite], onCloseColor, transitionDuration, (Color color) => sprite.color = color);
+                if (sprite == null ||
+                    !baseSpriteColors.TryGetValue(sprite, out Color baseColor))
+                    continue;
+
+                AnimateColor(
+                    sprite,
+                    onCloseColor,
+                    transitionDuration);
             }
+
             DOVirtual.DelayedCall(transitionDuration * 0.5f, () =>
             {
-                sortingGroup.sortingOrder--;
+                sortingGroup.sortingOrder = initialSortingOrder - 1;
+
                 SetActiveColliders(false);
                 sortingGroup.enabled = true;
+
                 onClose?.Invoke();
                 this.onClose?.Invoke();
             });
         }
 
+        public void SetRoomStateImmediately(bool isOpen)
+        {
+            EnsureInitialized();
+            StopColorTweens();
+
+            IsOpen = isOpen;
+
+            SetActiveColliders(isOpen);
+
+            foreach (SpriteRenderer sprite in roomSprites)
+            {
+                if (sprite == null ||
+                    !baseSpriteColors.TryGetValue(sprite, out Color baseColor))
+                    continue;
+
+                sprite.color = isOpen ? baseColor : onCloseColor;
+            }
+
+            sortingGroup.sortingOrder = isOpen
+                ? initialSortingOrder
+                : initialSortingOrder - 1;
+
+            sortingGroup.enabled = !isOpen;
+
+            if (isOpen && cameraFlow != null)
+                cameraFlow.bounds = roomBounds;
+        }
+
+        private void AnimateColor(
+            SpriteRenderer sprite,
+            Color targetColor,
+            float duration)
+        {
+            Tween tween = DOVirtual.Color(
+                sprite.color,
+                targetColor,
+                duration,
+                color => sprite.color = color);
+
+            colorTweens.Add(tween);
+        }
+
+        private void StopColorTweens()
+        {
+            foreach (Tween tween in colorTweens)
+            {
+                if (tween != null && tween.IsActive())
+                    tween.Kill();
+            }
+
+            colorTweens.Clear();
+        }
+
         private void SetActiveColliders(bool active)
         {
-            foreach (var collider in GetComponentsInChildren<Collider2D>())
-            {
+            foreach (Collider2D collider in GetComponentsInChildren<Collider2D>(true))
                 collider.enabled = active;
-            }
         }
-        
-        private Bounds CreateBoundsFromTransforms(Vector3 leftUpperBound, Vector3 rightLowerBound)
+
+        private Bounds CreateBoundsFromTransforms(
+            Vector3 leftUpperBound,
+            Vector3 rightLowerBound)
         {
             Vector3 center = (leftUpperBound + rightLowerBound) * 0.5f;
-    
+
             Vector3 size = new Vector3(
                 Mathf.Abs(rightLowerBound.x - leftUpperBound.x),
                 Mathf.Abs(leftUpperBound.y - rightLowerBound.y),
-                Mathf.Abs(rightLowerBound.z - leftUpperBound.z)
-            );
-    
+                Mathf.Abs(rightLowerBound.z - leftUpperBound.z));
+
             return new Bounds(center, size);
+        }
+
+        private void InitializeRoomState()
+        {
+            IsOpen = isStartRoom;
+
+            SetActiveColliders(isStartRoom);
+
+            sortingGroup.sortingOrder = isStartRoom
+                ? initialSortingOrder
+                : initialSortingOrder - 1;
+
+            sortingGroup.enabled = !isStartRoom;
+
+            if (isStartRoom && cameraFlow != null)
+                cameraFlow.bounds = roomBounds;
         }
     }
 }

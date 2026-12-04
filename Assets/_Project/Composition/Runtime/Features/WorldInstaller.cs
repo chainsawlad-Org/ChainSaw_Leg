@@ -19,6 +19,7 @@ namespace ChainSawLeg.Composition
         [SerializeField] private ExplorationCheckpointTrigger[] checkpointTriggers;
         [SerializeField] private EnemyFlySpawner enemyFlySpawner;
         [SerializeField] private GarbageTrigger garbageTrigger;
+        [SerializeField] private WorldQuestProgressionController worldQuestProgressionController;
 
         public override void InstallBindings()
         {
@@ -51,8 +52,8 @@ namespace ChainSawLeg.Composition
                 .AsSingle();
 
             Container.Bind<PlayerInputHandler>()
-                .FromComponentsInHierarchy()
-                .AsCached();
+                .FromComponentInHierarchy()
+                .AsSingle();
 
             Container.BindInterfacesTo<ExplorationInputAdapterInitializer>()
                 .AsSingle()
@@ -97,11 +98,25 @@ namespace ChainSawLeg.Composition
             Container.BindInterfacesTo<WorldInitializer>()
                 .AsSingle()
                 .NonLazy();
-            
-            
-            // Container.BindInterfacesTo<DialogueInputRouterInitializer>()
-            //     .AsSingle()
-            //     .NonLazy();
+
+
+            Container.BindInterfacesTo<DialogueInputRouterInitializer>()
+                .AsSingle()
+                .NonLazy();
+
+            if (worldQuestProgressionController == null)
+            {
+                throw new InvalidOperationException(
+                    "World quest progression controller is not assigned.");
+            }
+
+            Container.Bind<WorldQuestProgressionController>()
+                .FromInstance(worldQuestProgressionController)
+                .AsSingle();
+
+            Container.Bind<ColledgeManager>()
+                .FromComponentInHierarchy()
+                .AsSingle();
         }
     }
 }
