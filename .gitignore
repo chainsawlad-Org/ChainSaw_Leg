@@ -107,3 +107,7 @@ InitTestScene*.unity*
 
 # Global settings for Rider projects
 *.csproj.DotSettings
+
+# Exclude paid All In 1 Sprite Shader asset
+/Assets/AllIn1SpriteShader/
+/Assets/AllIn1SpriteShader.meta

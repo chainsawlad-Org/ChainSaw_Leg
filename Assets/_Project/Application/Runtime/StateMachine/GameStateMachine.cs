@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Threading;
+using ChainSawLeg.Infrastructure;
 using Cysharp.Threading.Tasks;
 
 namespace ChainSawLeg.Application
@@ -36,6 +37,14 @@ namespace ChainSawLeg.Application
         public UniTask ReplaceMainAsync<T>(CancellationToken cancellationToken) where T : SceneGamePhase
         {
             return TransitionMainAsync(typeof(T), null, cancellationToken, forceReload: false);
+        }
+
+        public UniTask ReplaceMainAsync<T>(Action<T> configure, CancellationToken cancellationToken) where T : SceneGamePhase
+        {
+            return TransitionMainAsync(typeof(T),
+                phase => configure?.Invoke((T)phase),
+                cancellationToken,
+                forceReload: false);
         }
 
         public UniTask ReplaceMainAsync(Type phaseType, CancellationToken cancellationToken)
