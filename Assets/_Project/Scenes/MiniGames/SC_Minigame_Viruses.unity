@@ -883,115 +883,6 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 8109988596398806318, guid: 3434b43e564c9bb4480ca73c3f8b11a1, type: 3}
   m_PrefabInstance: {fileID: 8207548518083767658}
   m_PrefabAsset: {fileID: 0}
---- !u!1 &103507530
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 103507532}
-  - component: {fileID: 103507531}
-  - component: {fileID: 103507535}
-  - component: {fileID: 103507533}
-  - component: {fileID: 103507534}
-  m_Layer: 0
-  m_Name: LevelControllers
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 0
---- !u!114 &103507531
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 103507530}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: bf48ea2d647310c4e8499ad3900798c2, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: ChainSawLeg.Features.Minigames.Runtime::ChainSawLeg.Features.Minigames.LevelOneController
-  gameManager: {fileID: 381143824}
-  cursor: {fileID: 469664818}
-  viruses: {fileID: 4083117689782298306, guid: 40784f63662d2924084f8f771cde9b99, type: 3}
-  maxViruses: 15
-  virusesList: {fileID: 3533118}
-  area: {fileID: 495182421}
---- !u!4 &103507532
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 103507530}
-  serializedVersion: 2
-  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 567757966}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &103507533
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 103507530}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 29105fa2b568f9b41b1d47a4435cbb37, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: ChainSawLeg.Features.Minigames.Runtime::ChainSawLeg.Features.Minigames.LevelTwoController
-  gameManager: {fileID: 381143824}
-  cursor: {fileID: 0}
-  mainCamera: {fileID: 0}
-  spawn: {fileID: 222834179}
-  spawnCamera: {fileID: 0}
-  scaleCamera: 0
---- !u!114 &103507534
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 103507530}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 7a5ea7017a694dd4f9f4ccc237ddd639, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: ChainSawLeg.Features.Minigames.Runtime::ChainSawLeg.Features.Minigames.LevelThreeController
-  gameManager: {fileID: 0}
-  cursor: {fileID: 0}
-  mainCamera: {fileID: 0}
-  spawn: {fileID: 817122131}
-  spawnCamera: {fileID: 0}
-  scaleCamera: 0
-  trigger: {fileID: 0}
-  rotationSquare: {fileID: 0}
---- !u!114 &103507535
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 103507530}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 71e365a1e5c229e4cb89b9f93563d8b8, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: ChainSawLeg.Features.Minigames.Runtime::ChainSawLeg.Features.Minigames.LevelTwoController
-  gameManager: {fileID: 0}
-  cursor: {fileID: 0}
-  mainCamera: {fileID: 0}
-  spawn: {fileID: 1140432231}
-  spawnCamera: {fileID: 1780219896}
-  scaleCamera: 15.35
 --- !u!1 &108260568
 GameObject:
   m_ObjectHideFlags: 0
@@ -1303,7 +1194,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 150771592}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 58472a26709fab64194abec87991ebf5, type: 3}
   m_Name: 
@@ -2661,8 +2552,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 32173f0bb381bc545a2e3b6dfabc8431, type: 3}
   m_Name: 
   m_EditorClassIdentifier: ChainSawLeg.Features.Minigames.Runtime::ChainSawLeg.Features.Minigames.GameManager
-  indexLevel: 1
-  currentLevel: {fileID: 0}
+  indexLevel: 0
 --- !u!1 &389401377
 GameObject:
   m_ObjectHideFlags: 0
@@ -3154,7 +3044,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 363b7b958f3cff044a76cd4a2d372aa7, type: 3}
   m_Name: 
   m_EditorClassIdentifier: ChainSawLeg.Features.Minigames.Runtime::ChainSawLeg.Features.Minigames.CursorMove
-  speed: 4
+  speed: 6
   rb: {fileID: 469664820}
   inputActions: {fileID: -944628639613478452, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}
 --- !u!212 &469664822
@@ -4359,7 +4249,6 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
-  - {fileID: 103507532}
   - {fileID: 381143823}
   - {fileID: 1750828743}
   m_Father: {fileID: 0}
@@ -7961,9 +7850,9 @@ MonoBehaviour:
   bigSquare: {fileID: 6302644025012670520, guid: c47a830c3c817504a8488fd5351cd0d2, type: 3}
   bigSquareSpawn: {fileID: 165467788}
   bonus: {fileID: 1216399981}
-  squaerSpawn: {fileID: 1110338631}
+  squareSpawn: {fileID: 1110338631}
   swordSpawn: {fileID: 1674085596}
-  triggerSquaer: {fileID: 1446458269}
+  triggerSquare: {fileID: 1446458269}
 --- !u!1 &1150340098
 GameObject:
   m_ObjectHideFlags: 0
@@ -10744,7 +10633,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f5c8929091bbccc4d9849560cb1d1e20, type: 3}
   m_Name: 
   m_EditorClassIdentifier: ChainSawLeg.Features.Minigames.Runtime::ChainSawLeg.Features.Minigames.TriggerSquaer
-  squaerSpawn: {fileID: 1110338632}
+  squareSpawn: {fileID: 1110338632}
 --- !u!1 &1463478576
 GameObject:
   m_ObjectHideFlags: 0

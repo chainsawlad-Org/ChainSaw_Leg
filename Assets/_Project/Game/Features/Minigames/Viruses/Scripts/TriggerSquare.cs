@@ -2,16 +2,16 @@ using UnityEngine;
 
 namespace ChainSawLeg.Features.Minigames
 {
-    public class TriggerSquaer : MonoBehaviour
+    public class TriggerSquarå : MonoBehaviour
     {
-        [SerializeField] private Transform squaerSpawn;
+        [SerializeField] private Transform squareSpawn;
         private void OnTriggerEnter2D(Collider2D collision)
         {
             if (collision.gameObject.tag == "Player")
             {
-                for (int i = 0; i < squaerSpawn.childCount; i++)
+                SquareSpawn[] spawners = squareSpawn.GetComponentsInChildren<SquareSpawn>();
+                foreach (SquareSpawn spawn in spawners)
                 {
-                    SquareSpawn spawn = squaerSpawn.GetChild(i).GetComponent<SquareSpawn>();
                     spawn.isActive = true;
                 }
 

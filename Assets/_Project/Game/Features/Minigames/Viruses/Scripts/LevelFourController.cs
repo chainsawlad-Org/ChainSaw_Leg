@@ -15,9 +15,9 @@ namespace ChainSawLeg.Features.Minigames
         [SerializeField] private GameObject trigger;
         [SerializeField] private RotationSquare rotationSquare;
 
-        public void Initialize(GameObject curosr, GameObject mainCamera, VirusesGameManager gameManager)
+        public void Initialize(GameObject cursîr, GameObject mainCamera, VirusesGameManager gameManager)
         {
-            this.cursor = curosr;
+            this.cursor = cursîr;
             this.gameManager = gameManager;
             this.mainCamera = mainCamera;
         }
@@ -44,10 +44,10 @@ namespace ChainSawLeg.Features.Minigames
 
         private void ResetTrigger()
         {
-            for (int i = 0; i < trigger.transform.childCount; i++)
+            var triggers = trigger.GetComponentsInChildren<ProximityTrigger>();
+            foreach (var t in triggers)
             {
-                Transform child = trigger.transform.GetChild(i);
-                child.GetComponent<ProximityTrigger>().isActive = false;
+                t.isActive = false;
             }
         }
     }

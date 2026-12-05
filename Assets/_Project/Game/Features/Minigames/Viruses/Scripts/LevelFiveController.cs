@@ -1,5 +1,3 @@
-using DG.Tweening.Core.Easing;
-using System;
 using UnityEngine;
 
 namespace ChainSawLeg.Features.Minigames
@@ -19,12 +17,12 @@ namespace ChainSawLeg.Features.Minigames
         private GameObject currentBigSquare;
 
         [SerializeField] private GameObject bonus;
-        [SerializeField] private GameObject squaerSpawn;
+        [SerializeField] private GameObject squareSpawn;
         [SerializeField] private SwordSpawn swordSpawn;
-        [SerializeField] private GameObject triggerSquaer;
-        public void Initialize(GameObject curosr, GameObject mainCamera, VirusesGameManager gameManager)
+        [SerializeField] private GameObject triggerSquare;
+        public void Initialize(GameObject cursor, GameObject mainCamera, VirusesGameManager gameManager)
         {
-            this.cursor = curosr;
+            this.cursor = cursor;
             this.mainCamera = mainCamera;
             this.gameManager = gameManager;
         }
@@ -42,9 +40,8 @@ namespace ChainSawLeg.Features.Minigames
             cursor.transform.position = spawn.transform.position;
             bonus.SetActive(true);
 
-            for (int i = 0; i <squaerSpawn.transform.childCount; i++)
+            foreach (var spawner in squareSpawn.GetComponentsInChildren<SquareSpawn>())
             {
-                SquareSpawn spawner = squaerSpawn.transform.GetChild(i).GetComponent<SquareSpawn>();
                 spawner.isActive = false;
                 spawner.DeleteSquares();
             }
@@ -52,12 +49,12 @@ namespace ChainSawLeg.Features.Minigames
             swordSpawn.SwordDelete();
 
             currentBigSquare.transform.position = bigSquareSpawn.transform.position;
-            triggerSquaer.SetActive(true);
+            triggerSquare.SetActive(true);
         }
 
         public void CompleteLevel()
         {
-            //gameManager.NextLevel();
+
         }
     }
 }

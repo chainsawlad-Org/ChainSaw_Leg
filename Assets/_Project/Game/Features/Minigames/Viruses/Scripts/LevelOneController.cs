@@ -15,9 +15,9 @@ namespace ChainSawLeg.Features.Minigames
 
         private Coroutine coroutine;
 
-        public void Initialize(GameObject curosr, GameObject mainCamera, VirusesGameManager gameManager)
+        public void Initialize(GameObject cursor, GameObject mainCamera, VirusesGameManager gameManager)
         {
-            this.cursor = curosr;
+            this.cursor = cursor;
             this.gameManager = gameManager;
         }
 

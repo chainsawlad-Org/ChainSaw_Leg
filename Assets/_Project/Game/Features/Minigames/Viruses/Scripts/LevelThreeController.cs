@@ -11,9 +11,9 @@ namespace ChainSawLeg.Features.Minigames
         [SerializeField] private GameObject spawn;
         [SerializeField] private GameObject spawnCamera;
         [SerializeField] private float scaleCamera;
-        public void Initialize(GameObject curosr, GameObject mainCamera, VirusesGameManager gameManager)
+        public void Initialize(GameObject cursor, GameObject mainCamera, VirusesGameManager gameManager)
         {
-            this.cursor = curosr;
+            this.cursor = cursor;
             this.mainCamera = mainCamera;
             this.gameManager = gameManager;
         }
