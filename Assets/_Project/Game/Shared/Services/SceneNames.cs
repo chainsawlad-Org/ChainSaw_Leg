@@ -7,5 +7,6 @@ namespace ChainSawLeg.Game.Shared
         public const string Intro = "SC_Intro";
         public const string World = "SC_World";
         public const string Wire = "SC_CameraFix_Wires";
+        public const string Viruses = "SC_Minigame_Viruses";
     }
 }
