@@ -13,6 +13,7 @@ GameObject:
   - component: {fileID: 1506477560629048156}
   - component: {fileID: 8189860454677717049}
   - component: {fileID: 5585330721822285965}
+  - component: {fileID: -453949476809806319}
   m_Layer: 0
   m_Name: BigSquare
   m_TagString: Untagged
@@ -151,7 +152,7 @@ BoxCollider2D:
   m_CallbackLayers:
     serializedVersion: 2
     m_Bits: 4294967295
-  m_IsTrigger: 0
+  m_IsTrigger: 1
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
@@ -179,5 +180,17 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b18e69b86c7172c45842cbe4f5efdae3, type: 3}
   m_Name: 
   m_EditorClassIdentifier: ChainSawLeg.Features.Minigames.Runtime::ChainSawLeg.Features.Minigames.SquareMove
-  startVector: {x: 0, y: 0.5}
+  startVector: {x: 0, y: 1}
   vector: {x: 0, y: 0}
+--- !u!114 &-453949476809806319
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6302644025012670520}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d468527d3f4466547a6c53bcd66cc7a9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: ChainSawLeg.Features.Minigames.Runtime::ChainSawLeg.Features.Minigames.CursorDeath

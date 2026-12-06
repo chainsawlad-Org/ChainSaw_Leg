@@ -15,7 +15,7 @@ GameObject:
   - component: {fileID: 8551612873671528163}
   - component: {fileID: 2269918311506833912}
   m_Layer: 0
-  m_Name: SquareRoatton
+  m_Name: SquareRatation
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0

@@ -20,6 +20,8 @@ namespace ChainSawLeg.Features.Minigames
         [SerializeField] private GameObject squareSpawn;
         [SerializeField] private SwordSpawn swordSpawn;
         [SerializeField] private GameObject triggerSquare;
+
+        [SerializeField] private GameObject img;
         public void Initialize(GameObject cursor, GameObject mainCamera, VirusesGameManager gameManager)
         {
             this.cursor = cursor;
@@ -54,7 +56,7 @@ namespace ChainSawLeg.Features.Minigames
 
         public void CompleteLevel()
         {
-
+            img.SetActive(true);
         }
     }
 }
