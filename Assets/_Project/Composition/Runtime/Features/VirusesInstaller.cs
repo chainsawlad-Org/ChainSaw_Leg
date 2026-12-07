@@ -11,6 +11,7 @@ public class VirusesInstaller : MonoInstaller
     [SerializeField] private LevelThreeController levelThreeController;
     [SerializeField] private LevelFourController levelFourController;
     [SerializeField] private LevelFiveController levelFiveController;
+    [SerializeField] private LevelSixController levelSixController;
 
     [SerializeField] private CursorContoll cursorContoll;
     [SerializeField] private GameObject cursor;
@@ -29,6 +30,7 @@ public class VirusesInstaller : MonoInstaller
                         levelThreeController,
                         levelFourController,
                         levelFiveController,
+                        levelSixController,
                 })
                 .AsSingle();
 

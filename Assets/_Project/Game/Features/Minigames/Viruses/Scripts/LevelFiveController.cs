@@ -1,4 +1,5 @@
 using UnityEngine;
+using System.Collections;
 
 namespace ChainSawLeg.Features.Minigames
 {
@@ -21,7 +22,8 @@ namespace ChainSawLeg.Features.Minigames
         [SerializeField] private SwordSpawn swordSpawn;
         [SerializeField] private GameObject triggerSquare;
 
-        [SerializeField] private GameObject img;
+        [SerializeField] private GameObject screamerImage;
+        [SerializeField] private float screamerDuration;
         public void Initialize(GameObject cursor, GameObject mainCamera, VirusesGameManager gameManager)
         {
             this.cursor = cursor;
@@ -42,6 +44,19 @@ namespace ChainSawLeg.Features.Minigames
             cursor.transform.position = spawn.transform.position;
             bonus.SetActive(true);
 
+            ObjectLevelDelete();
+
+            currentBigSquare = Instantiate(bigSquare, bigSquareSpawn.transform.position, Quaternion.identity);
+            triggerSquare.SetActive(true);
+        }
+
+        public void CompleteLevel()
+        {
+            StartCoroutine(Screamer());
+        }
+
+        private void ObjectLevelDelete()
+        {
             foreach (var spawner in squareSpawn.GetComponentsInChildren<SquareSpawn>())
             {
                 spawner.isActive = false;
@@ -50,13 +65,18 @@ namespace ChainSawLeg.Features.Minigames
 
             swordSpawn.SwordDelete();
 
-            currentBigSquare.transform.position = bigSquareSpawn.transform.position;
-            triggerSquare.SetActive(true);
+            Destroy(currentBigSquare);
         }
 
-        public void CompleteLevel()
+        IEnumerator Screamer()
         {
-            img.SetActive(true);
+            ObjectLevelDelete();
+            screamerImage.SetActive(true);
+
+            yield return new WaitForSeconds(screamerDuration);
+
+            screamerImage.SetActive(false);
+            gameManager.NextLevel();
         }
     }
 }

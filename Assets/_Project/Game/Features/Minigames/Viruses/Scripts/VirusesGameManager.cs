@@ -32,5 +32,11 @@ namespace ChainSawLeg.Features.Minigames
         {
             levels[indexLevel].CompleteLevel();
         }
+
+        public void FinishMinigame()
+        {
+            indexLevel = 0;
+            levels[indexLevel].StartLevel();
+        }
     }
 }
