@@ -13,6 +13,8 @@ namespace ChainSawLeg.Features.Minigames
         [SerializeField] private GameObject virusesList;
         [SerializeField] private BoxCollider2D area;
 
+        [SerializeField] private float spawnInterval;
+
         private Coroutine coroutine;
 
         public void Initialize(GameObject cursor, GameObject mainCamera, VirusesGameManager gameManager)
@@ -75,7 +77,7 @@ namespace ChainSawLeg.Features.Minigames
                 {
                     CompleteLevel();
                 }
-                    yield return new WaitForSeconds(1f);
+                    yield return new WaitForSeconds(spawnInterval);
             }
         }
     }

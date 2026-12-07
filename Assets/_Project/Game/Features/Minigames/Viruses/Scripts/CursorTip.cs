@@ -35,7 +35,7 @@ namespace ChainSawLeg.Features.Minigames
             GameObject hit = CheckObject();
             if (hit != null)
             {
-                hit.GetComponent<IClick>().Click();
+                Destroy(hit);
             }
         }
 
@@ -44,10 +44,8 @@ namespace ChainSawLeg.Features.Minigames
             Collider2D[] hits = Physics2D.OverlapCircleAll(cursorTip.position, radius, LayerMask.GetMask("Interaction"));
             if (hits.Length > 0)
             {
-                Debug.Log("Find " + hits[0].name);
                 return hits[0].gameObject;
             }
-            Debug.Log("Nothing");
             return null;
         }
     }
