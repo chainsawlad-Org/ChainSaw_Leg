@@ -6,7 +6,7 @@ namespace ChainSawLeg.Features.Dialogue
         public string Id { get; }
         public string TextKey { get; }
         public string NextNodeId { get; }
-        public string OutcomeId { get; set; }
+        public string OutcomeId { get; }
 
         public DialogueChoice(string id, string textKey, string nextNodeId, string outcomeId)
         {
