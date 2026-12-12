@@ -2237,7 +2237,7 @@ Transform:
   m_GameObject: {fileID: 1157121958}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 112.73, y: -95.46, z: 0}
+  m_LocalPosition: {x: 75, y: -101, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -5336,7 +5336,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8483994513881824796, guid: 2d3dbb49342be3e42951f8f37cd99efb, type: 3}
       propertyPath: m_IsActive
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 8778161692231941229, guid: 2d3dbb49342be3e42951f8f37cd99efb, type: 3}
       propertyPath: nextRoom
@@ -5417,7 +5417,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1316214340461883340, guid: 7c3ce967a638a3f42a379aa629bb9f37, type: 3}
       propertyPath: m_IsActive
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 5118475021011816557, guid: 7c3ce967a638a3f42a379aa629bb9f37, type: 3}
       propertyPath: roomManager
@@ -5482,10 +5482,7 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents:
-    - targetCorrespondingSourceObject: {fileID: 5443898948135220669, guid: 7c3ce967a638a3f42a379aa629bb9f37, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 0}
+    m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 7c3ce967a638a3f42a379aa629bb9f37, type: 3}
 --- !u!1001 &2734653174527035390
 PrefabInstance:
@@ -5565,7 +5562,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1882539290335015873, guid: 254f738297c2ef24abbcd3c2f473fcce, type: 3}
       propertyPath: m_IsActive
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -5646,7 +5643,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 9038437889087756488, guid: a58f9d037eb165548af37c0e44c576d8, type: 3}
       propertyPath: m_IsActive
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -5723,7 +5720,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7305018664247505513, guid: ecb53b18fd5edb94eb7cbe4e1de2afff, type: 3}
       propertyPath: m_IsActive
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 8263255029238550700, guid: ecb53b18fd5edb94eb7cbe4e1de2afff, type: 3}
       propertyPath: roomManager

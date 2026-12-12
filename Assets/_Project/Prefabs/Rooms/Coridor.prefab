@@ -6956,7 +6956,6 @@ GameObject:
   m_Component:
   - component: {fileID: 7421683805205575195}
   - component: {fileID: 7938595879923301968}
-  - component: {fileID: 8080841300676785832}
   m_Layer: 0
   m_Name: Golo8
   m_TagString: Untagged
@@ -7026,7 +7025,7 @@ SpriteRenderer:
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: -2
+  m_SortingOrder: -7
   m_MaskInteraction: 0
   m_Sprite: {fileID: -1893608797675586884, guid: 5facb39c35e80d34d99fbccbb8700364, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 0.79607844}
@@ -7038,25 +7037,6 @@ SpriteRenderer:
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
---- !u!114 &8080841300676785832
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 695637126900888530}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 6750e69220c661949aa26d14e8a632a0, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: ChainSawLeg.Game.Shared.Runtime::ChainSawLeg.Game.Shared.SpriteSorter
-  precisionMultiplier: 100
-  useSortTransform: 0
-  sortTransform: {fileID: 0}
-  offset: {x: 0, y: -2.3}
-  setAnotherBelowSprite: 0
-  spriteBelow: {fileID: 0}
-  drawGizmos: 0
 --- !u!1 &696837464252679014
 GameObject:
   m_ObjectHideFlags: 0
@@ -7320,7 +7300,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 9998
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 8261668906598932991, guid: 57f3eab070dd1174587a472e72f54c19, type: 3}
+  m_Sprite: {fileID: 4460951213685608970, guid: 1277926fcbfc0c94e855e3add98fa477, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -9008,7 +8988,7 @@ Transform:
   m_GameObject: {fileID: 1169760092154603542}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 39.34, y: -16.56, z: 0}
+  m_LocalPosition: {x: 39.34, y: -15.93, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -32548,7 +32528,7 @@ Transform:
   m_GameObject: {fileID: 3576645896906383050}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -52.14, y: -14.48, z: 0}
+  m_LocalPosition: {x: -52.14, y: -16.12, z: 0}
   m_LocalScale: {x: 5, y: 2, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -39022,7 +39002,6 @@ GameObject:
   m_Component:
   - component: {fileID: 6767161337329795177}
   - component: {fileID: 1721802727667641353}
-  - component: {fileID: 4637799233956874814}
   m_Layer: 0
   m_Name: Golo
   m_TagString: Untagged
@@ -39092,7 +39071,7 @@ SpriteRenderer:
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: 1
+  m_SortingOrder: -7
   m_MaskInteraction: 0
   m_Sprite: {fileID: -6913534816456338810, guid: 502da94a6afe48546b2e2090805a27dc, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 0.8039216}
@@ -39104,25 +39083,6 @@ SpriteRenderer:
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
---- !u!114 &4637799233956874814
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 5140350058059489504}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 6750e69220c661949aa26d14e8a632a0, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: ChainSawLeg.Game.Shared.Runtime::ChainSawLeg.Game.Shared.SpriteSorter
-  precisionMultiplier: 100
-  useSortTransform: 0
-  sortTransform: {fileID: 0}
-  offset: {x: 0, y: -1.45}
-  setAnotherBelowSprite: 0
-  spriteBelow: {fileID: 0}
-  drawGizmos: 1
 --- !u!1 &5160366396962422639
 GameObject:
   m_ObjectHideFlags: 0
@@ -41146,7 +41106,7 @@ MonoBehaviour:
   useSortTransform: 0
   sortTransform: {fileID: 0}
   offset: {x: 0, y: 0}
-  setAnotherBelowSprite: 1
+  setAnotherBelowSprite: 0
   spriteBelow: {fileID: 7077779601371043421}
   drawGizmos: 0
 --- !u!1 &5563320842613918088
@@ -41730,6 +41690,7 @@ GameObject:
   m_Component:
   - component: {fileID: 786849812441410622}
   - component: {fileID: 4689703984076266428}
+  - component: {fileID: 571022197115630106}
   m_Layer: 0
   m_Name: Post
   m_TagString: Untagged
@@ -41811,6 +41772,25 @@ SpriteRenderer:
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
+--- !u!114 &571022197115630106
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5762505426074600121}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6750e69220c661949aa26d14e8a632a0, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: ChainSawLeg.Game.Shared.Runtime::ChainSawLeg.Game.Shared.SpriteSorter
+  precisionMultiplier: 100
+  useSortTransform: 0
+  sortTransform: {fileID: 0}
+  offset: {x: 0, y: 0}
+  setAnotherBelowSprite: 0
+  spriteBelow: {fileID: 0}
+  drawGizmos: 0
 --- !u!1 &5778832121301255714
 GameObject:
   m_ObjectHideFlags: 0
@@ -42967,6 +42947,7 @@ GameObject:
   - component: {fileID: 7005429972316732375}
   - component: {fileID: 1532108012260613180}
   - component: {fileID: 541129071435446178}
+  - component: {fileID: 3594545945615050971}
   m_Layer: 0
   m_Name: Stairs
   m_TagString: Untagged
@@ -43089,7 +43070,7 @@ BoxCollider2D:
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
-  m_Offset: {x: -1.0660315, y: -0.13207054}
+  m_Offset: {x: -1.0660315, y: -6.975727}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.5, y: 0.5}
@@ -43099,8 +43080,27 @@ BoxCollider2D:
     drawMode: 0
     adaptiveTiling: 0
   m_AutoTiling: 0
-  m_Size: {x: 4.6379375, y: 17.914143}
+  m_Size: {x: 4.6379375, y: 4.2268295}
   m_EdgeRadius: 0
+--- !u!114 &3594545945615050971
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6086877800054577872}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6750e69220c661949aa26d14e8a632a0, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: ChainSawLeg.Game.Shared.Runtime::ChainSawLeg.Game.Shared.SpriteSorter
+  precisionMultiplier: 100
+  useSortTransform: 0
+  sortTransform: {fileID: 0}
+  offset: {x: 0, y: -5.5}
+  setAnotherBelowSprite: 0
+  spriteBelow: {fileID: 0}
+  drawGizmos: 0
 --- !u!1 &6108347738892703228
 GameObject:
   m_ObjectHideFlags: 0
@@ -51956,7 +51956,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 9998
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 8261668906598932991, guid: 57f3eab070dd1174587a472e72f54c19, type: 3}
+  m_Sprite: {fileID: 4460951213685608970, guid: 1277926fcbfc0c94e855e3add98fa477, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -54872,7 +54872,7 @@ Transform:
   m_GameObject: {fileID: 7915199382132558149}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -1.77, y: 2.82, z: 0}
+  m_LocalPosition: {x: -1.77, y: 2.78, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -54953,7 +54953,7 @@ MonoBehaviour:
   useSortTransform: 0
   sortTransform: {fileID: 0}
   offset: {x: 0, y: 0}
-  setAnotherBelowSprite: 1
+  setAnotherBelowSprite: 0
   spriteBelow: {fileID: 6028382318945262641}
   drawGizmos: 0
 --- !u!1 &7925608298219357110
@@ -67563,7 +67563,6 @@ GameObject:
   m_Component:
   - component: {fileID: 6934038785417577546}
   - component: {fileID: 1271140428472206397}
-  - component: {fileID: 1696354080079988067}
   m_Layer: 0
   m_Name: Golo (1)
   m_TagString: Untagged
@@ -67633,7 +67632,7 @@ SpriteRenderer:
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: 1
+  m_SortingOrder: -7
   m_MaskInteraction: 0
   m_Sprite: {fileID: 21300000, guid: 3464a70dcf6266a40b030343fa0ce797, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 0.8039216}
@@ -67645,25 +67644,6 @@ SpriteRenderer:
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
---- !u!114 &1696354080079988067
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8673332563041761509}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 6750e69220c661949aa26d14e8a632a0, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: ChainSawLeg.Game.Shared.Runtime::ChainSawLeg.Game.Shared.SpriteSorter
-  precisionMultiplier: 100
-  useSortTransform: 0
-  sortTransform: {fileID: 0}
-  offset: {x: 0, y: -1.65}
-  setAnotherBelowSprite: 0
-  spriteBelow: {fileID: 0}
-  drawGizmos: 1
 --- !u!1 &8714573108530234502
 GameObject:
   m_ObjectHideFlags: 0
