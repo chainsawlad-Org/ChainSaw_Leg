@@ -192,7 +192,7 @@ namespace ChainSawLeg.Features.Exploration
                 sourceIndex,
                 sqrDistance,
                 facingDot,
-                sourceCollider.GetInstanceID());
+                sourceCollider.GetEntityId().GetHashCode());
             detectedTarget = new DetectedInteractionTarget(interactable, sourceCollider);
 
             return true;
