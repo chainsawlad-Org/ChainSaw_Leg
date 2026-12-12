@@ -3784,6 +3784,11 @@ MonoBehaviour:
   secondFloorManager: {fileID: 1426748143}
   floorTransitionDuration: 1
   floorSwitchDelay: 2
+--- !u!212 &1703992989 stripped
+SpriteRenderer:
+  m_CorrespondingSourceObject: {fileID: 351796976529291541, guid: bbd09b1d4a6dbd34784fb564e2aa8203, type: 3}
+  m_PrefabInstance: {fileID: 5220659384777006413}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1729107929
 GameObject:
   m_ObjectHideFlags: 0
@@ -5915,6 +5920,10 @@ PrefabInstance:
       propertyPath: nextRoom
       value: 
       objectReference: {fileID: 1813713043}
+    - target: {fileID: 7911627374448513243, guid: bbd09b1d4a6dbd34784fb564e2aa8203, type: 3}
+      propertyPath: spriteBelow
+      value: 
+      objectReference: {fileID: 1703992989}
     - target: {fileID: 8916591790721657408, guid: bbd09b1d4a6dbd34784fb564e2aa8203, type: 3}
       propertyPath: m_Name
       value: Coridor
