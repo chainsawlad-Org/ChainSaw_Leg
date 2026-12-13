@@ -1,10 +1,16 @@
 fileFormatVersion: 2
-guid: 8ff0f23bf55130746a56658c90259048
+guid: 001fd3f8cc4f1134eae54e295274173c
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: 2507736339218617453
-    second: post_robot_0
+      213: -602183701447175820
+    second: hollway_girls_0
+  - first:
+      213: -7237366267066638955
+    second: hollway_girls_1
+  - first:
+      213: 6723841310735329117
+    second: hollway_girls_2
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -113,23 +119,45 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: post_robot_0
+      name: hollway_girls_0
       rect:
         serializedVersion: 2
         x: 0
-        y: 16
-        width: 543
-        height: 441
+        y: 0
+        width: 195
+        height: 472
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: d64d679f9e44dc220800000000000000
-      internalID: 2507736339218617453
+      spriteID: 47116b13d1d94a7f0800000000000000
+      internalID: -602183701447175820
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hollway_girls_1
+      rect:
+        serializedVersion: 2
+        x: 459
+        y: 192
+        width: 345
+        height: 341
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 59d191ea9b5bf8b90800000000000000
+      internalID: -7237366267066638955
       vertices: []
       indices: 
       edges: []
@@ -138,7 +166,7 @@ TextureImporter:
     customData: 
     physicsShape: []
     bones: []
-    spriteID: 
+    spriteID: 5aefb22d0a1af7a409e06a4a249df6bf
     internalID: 0
     vertices: []
     indices: 
@@ -148,7 +176,9 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      post_robot_0: 2507736339218617453
+      hollway_girls_0: -602183701447175820
+      hollway_girls_1: -7237366267066638955
+      hollway_girls_2: 6723841310735329117
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

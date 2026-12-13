@@ -1,40 +1,49 @@
 fileFormatVersion: 2
-guid: 770cf2f6cc6a7054bac44d6882610f99
+guid: 26dd7a7f76f50dd4da1e84e2b61ea083
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: -2978653956524333172
-    second: icons_0
+      213: -1769508050344936066
+    second: corridor_icons_0
   - first:
-      213: -299690340437171572
-    second: icons_1
+      213: 1921776383050496485
+    second: corridor_icons_1
   - first:
-      213: -1290855366162983238
-    second: icons_2
+      213: -6826319629938241800
+    second: corridor_icons_2
   - first:
-      213: -2248273014285675650
-    second: icons_3
+      213: -301497748555212552
+    second: corridor_icons_3
   - first:
-      213: -2696506250795634678
-    second: icons_4
+      213: 8791608207791270047
+    second: corridor_icons_4
   - first:
-      213: 6621252853494989987
-    second: icons_5
+      213: 8610621119820592511
+    second: corridor_icons_5
   - first:
-      213: 3357360333254942192
-    second: icons_6
+      213: -2734733445948249458
+    second: corridor_icons_6
   - first:
-      213: -4297203505398261690
-    second: icons_7
+      213: 2955276587445067475
+    second: corridor_icons_7
   - first:
-      213: 4202938828118557322
-    second: icons_8
+      213: 7654427987575451389
+    second: corridor_icons_8
   - first:
-      213: 2189712646507832853
-    second: icons_9
+      213: -1394594003399913766
+    second: corridor_icons_9
   - first:
-      213: 3876512272233767631
-    second: icons_10
+      213: 7958309565291779293
+    second: corridor_icons_10
+  - first:
+      213: 7366323346808517727
+    second: corridor_icons_11
+  - first:
+      213: -2876507509036129641
+    second: corridor_icons_12
+  - first:
+      213: -5901715699260980018
+    second: corridor_icons_13
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -143,13 +152,13 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: icons_0
+      name: corridor_icons_0
       rect:
         serializedVersion: 2
-        x: 35
-        y: 385
-        width: 223
-        height: 204
+        x: 0
+        y: 1090
+        width: 169
+        height: 163
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -158,20 +167,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: c872e841202b9a6d0800000000000000
-      internalID: -2978653956524333172
+      spriteID: e7dfeffadc17177e0800000000000000
+      internalID: -1769508050344936066
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: icons_1
+      name: corridor_icons_1
       rect:
         serializedVersion: 2
-        x: 413
-        y: 399
-        width: 225
-        height: 197
+        x: 269
+        y: 1096
+        width: 170
+        height: 162
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -180,20 +189,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: c8260a3293947dbf0800000000000000
-      internalID: -299690340437171572
+      spriteID: 5e9b57930758baa10800000000000000
+      internalID: 1921776383050496485
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: icons_2
+      name: corridor_icons_2
       rect:
         serializedVersion: 2
-        x: 805
-        y: 416
-        width: 196
-        height: 192
+        x: 547
+        y: 1098
+        width: 170
+        height: 160
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -202,20 +211,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: ab6d27b32e5f51ee0800000000000000
-      internalID: -1290855366162983238
+      spriteID: 8fe4146c67a0441a0800000000000000
+      internalID: -6826319629938241800
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: icons_3
+      name: corridor_icons_3
       rect:
         serializedVersion: 2
-        x: 1110
-        y: 385
-        width: 211
-        height: 219
+        x: 800
+        y: 1094
+        width: 170
+        height: 161
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -224,20 +233,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: e73d769fa978cc0e0800000000000000
-      internalID: -2248273014285675650
+      spriteID: 8f859c4256dd0dbf0800000000000000
+      internalID: -301497748555212552
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: icons_4
+      name: corridor_icons_4
       rect:
         serializedVersion: 2
-        x: 1448
-        y: 393
-        width: 220
-        height: 217
+        x: 1189
+        y: 1057
+        width: 161
+        height: 198
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -246,85 +255,19 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: a00b4b20ad5149ad0800000000000000
-      internalID: -2696506250795634678
+      spriteID: f98aec5c511120a70800000000000000
+      internalID: 8791608207791270047
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: icons_5
+      name: corridor_icons_5
       rect:
         serializedVersion: 2
-        x: 108
-        y: 122
-        width: 183
-        height: 190
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 3a44c9ca36a63eb50800000000000000
-      internalID: 6621252853494989987
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: icons_6
-      rect:
-        serializedVersion: 2
-        x: 461
-        y: 104
-        width: 210
-        height: 187
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 0fdd5ae5f6db79e20800000000000000
-      internalID: 3357360333254942192
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: icons_7
-      rect:
-        serializedVersion: 2
-        x: 739
-        y: 250
-        width: 40
-        height: 46
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 6485c2ded244d54c0800000000000000
-      internalID: -4297203505398261690
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: icons_8
-      rect:
-        serializedVersion: 2
-        x: 840
-        y: 92
-        width: 207
+        x: 345
+        y: 711
+        width: 163
         height: 199
       alignment: 0
       pivot: {x: 0, y: 0}
@@ -334,20 +277,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: a8204b69896d35a30800000000000000
-      internalID: 4202938828118557322
+      spriteID: f75f16699421f7770800000000000000
+      internalID: 8610621119820592511
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: icons_9
+      name: corridor_icons_6
       rect:
         serializedVersion: 2
-        x: 1249
-        y: 92
-        width: 193
-        height: 181
+        x: 777
+        y: 734
+        width: 163
+        height: 198
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -356,20 +299,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 516a747ec0c636e10800000000000000
-      internalID: 2189712646507832853
+      spriteID: e8aefde8b664c0ad0800000000000000
+      internalID: -2734733445948249458
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: icons_10
+      name: corridor_icons_7
       rect:
         serializedVersion: 2
-        x: 1483
-        y: 242
-        width: 32
-        height: 16
+        x: 1196
+        y: 732
+        width: 165
+        height: 199
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -378,8 +321,140 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: fc2afe97f532cc530800000000000000
-      internalID: 3876512272233767631
+      spriteID: 3de11b70660430920800000000000000
+      internalID: 2955276587445067475
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: corridor_icons_8
+      rect:
+        serializedVersion: 2
+        x: 336
+        y: 360
+        width: 163
+        height: 199
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dfe2e3623bdf93a60800000000000000
+      internalID: 7654427987575451389
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: corridor_icons_9
+      rect:
+        serializedVersion: 2
+        x: 771
+        y: 346
+        width: 163
+        height: 199
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ade457d842865ace0800000000000000
+      internalID: -1394594003399913766
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: corridor_icons_10
+      rect:
+        serializedVersion: 2
+        x: 1226
+        y: 363
+        width: 162
+        height: 199
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dd45fcb7268917e60800000000000000
+      internalID: 7958309565291779293
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: corridor_icons_11
+      rect:
+        serializedVersion: 2
+        x: 139
+        y: 23
+        width: 170
+        height: 161
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f5430333e007a3660800000000000000
+      internalID: 7366323346808517727
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: corridor_icons_12
+      rect:
+        serializedVersion: 2
+        x: 600
+        y: 0
+        width: 161
+        height: 198
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 792682239a79418d0800000000000000
+      internalID: -2876507509036129641
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: corridor_icons_13
+      rect:
+        serializedVersion: 2
+        x: 1006
+        y: 10
+        width: 161
+        height: 199
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ec4043417d4e81ea0800000000000000
+      internalID: -5901715699260980018
       vertices: []
       indices: 
       edges: []
@@ -398,17 +473,20 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      icons_0: -2978653956524333172
-      icons_1: -299690340437171572
-      icons_10: 3876512272233767631
-      icons_2: -1290855366162983238
-      icons_3: -2248273014285675650
-      icons_4: -2696506250795634678
-      icons_5: 6621252853494989987
-      icons_6: 3357360333254942192
-      icons_7: -4297203505398261690
-      icons_8: 4202938828118557322
-      icons_9: 2189712646507832853
+      corridor_icons_0: -1769508050344936066
+      corridor_icons_1: 1921776383050496485
+      corridor_icons_10: 7958309565291779293
+      corridor_icons_11: 7366323346808517727
+      corridor_icons_12: -2876507509036129641
+      corridor_icons_13: -5901715699260980018
+      corridor_icons_2: -6826319629938241800
+      corridor_icons_3: -301497748555212552
+      corridor_icons_4: 8791608207791270047
+      corridor_icons_5: 8610621119820592511
+      corridor_icons_6: -2734733445948249458
+      corridor_icons_7: 2955276587445067475
+      corridor_icons_8: 7654427987575451389
+      corridor_icons_9: -1394594003399913766
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 
