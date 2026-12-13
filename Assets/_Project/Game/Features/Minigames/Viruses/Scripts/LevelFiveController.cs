@@ -12,6 +12,7 @@ namespace ChainSawLeg.Features.Minigames
         [SerializeField] private GameObject spawn;
         [SerializeField] private GameObject spawnCamera;
         [SerializeField] private float scaleCamera;
+        [SerializeField] private CameraTrigger cameraTrigger;
 
         [SerializeField] private GameObject bigSquare;
         [SerializeField] private GameObject bigSquareSpawn;
@@ -41,7 +42,10 @@ namespace ChainSawLeg.Features.Minigames
 
         public void RevertLevel()
         {
+            cameraTrigger.StopAllCoroutines();
+
             cursor.transform.position = spawn.transform.position;
+            mainCamera.transform.position = spawnCamera.transform.position;
             bonus.SetActive(true);
 
             ObjectLevelDelete();
