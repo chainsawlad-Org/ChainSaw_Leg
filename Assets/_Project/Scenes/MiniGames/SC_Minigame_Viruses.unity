@@ -2950,7 +2950,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 32173f0bb381bc545a2e3b6dfabc8431, type: 3}
   m_Name: 
   m_EditorClassIdentifier: ChainSawLeg.Features.Minigames.Runtime::ChainSawLeg.Features.Minigames.GameManager
-  indexLevel: 4
+  indexLevel: 0
 --- !u!4 &385560216 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 61511681790654339, guid: b28a04e487100a040aedbcccc7aca109, type: 3}
