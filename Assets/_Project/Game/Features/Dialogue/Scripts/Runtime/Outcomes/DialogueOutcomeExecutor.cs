@@ -1,8 +1,10 @@
+using UnityEngine;
+
 namespace ChainSawLeg.Features.Dialogue
 {
     public sealed class DialogueOutcomeExecutor : IDialogueOutcomeExecutor
     {
-        public void Exeute(DialogueOutcome outcome)
+        public void Execute(DialogueOutcome outcome)
         {
             if (outcome == null)
             {
