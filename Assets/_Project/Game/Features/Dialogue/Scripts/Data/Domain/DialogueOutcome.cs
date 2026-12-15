@@ -1,20 +1,16 @@
+using System.Collections.Generic;
 
 namespace ChainSawLeg.Features.Dialogue
 {
     public sealed class DialogueOutcome
     {
         public string Id { get; }
-        public string ActionType { get; }
-        public string TargetId { get; }
+        public IReadOnlyList<DialogueOutcomeAction> Actions { get; }
 
-        public DialogueOutcome(
-            string id,
-            string actionType,
-            string targetId)
+        public DialogueOutcome(string id, IReadOnlyList<DialogueOutcomeAction> actions)
         {
             Id = id;
-            ActionType = actionType;
-            TargetId = targetId;
+            Actions = actions;
         }
     }
 }

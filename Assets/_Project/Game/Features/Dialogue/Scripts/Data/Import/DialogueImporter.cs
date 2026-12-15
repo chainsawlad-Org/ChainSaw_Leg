@@ -1,4 +1,3 @@
-using System.Collections.Generic;
 using UnityEngine;
 
 namespace ChainSawLeg.Features.Dialogue
@@ -18,8 +17,8 @@ namespace ChainSawLeg.Features.Dialogue
             this.validator = validator;
             this.builder = builder;
         }
-        
-        public List<Dialogue> Import(string jsonPath)
+
+        public DialogueBuildResult Import(string jsonPath)
         {
             Debug.Log($"[DialogueImporter] Starting import: {jsonPath}");
 
@@ -38,7 +37,8 @@ namespace ChainSawLeg.Features.Dialogue
                 $"[DialogueImporter] JSON read successfully. " +
                 $"Dialogues: {data.Dialogues?.Count ?? 0}, " +
                 $"Nodes: {data.Nodes?.Count ?? 0}, " +
-                $"Choices: {data.Choices?.Count ?? 0}");
+                $"Choices: {data.Choices?.Count ?? 0}, " +
+                $"Outcomes: {data.Outcomes?.Count ?? 0}");
 
             if (!validator.Validate(data))
             {
@@ -51,9 +51,9 @@ namespace ChainSawLeg.Features.Dialogue
 
             Debug.Log("[DialogueImporter] Validation successful.");
 
-            List<Dialogue> dialogues = builder.Build(data);
+            DialogueBuildResult result = builder.Build(data);
 
-            if (dialogues == null)
+            if (result == null)
             {
                 Debug.LogError(
                     "[DialogueImporter] FAILED: Builder returned null.");
@@ -63,9 +63,10 @@ namespace ChainSawLeg.Features.Dialogue
 
             Debug.Log(
                 $"[DialogueImporter] Import successful. " +
-                $"Built dialogues: {dialogues.Count}");
+                $"Built dialogues: {result.Dialogues.Count}, " +
+                $"Outcomes: {result.Outcomes.Count}");
 
-            return dialogues;
+            return result;
         }
     }
 }
