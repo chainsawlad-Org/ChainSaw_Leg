@@ -6,21 +6,24 @@ namespace ChainSawLeg.Features.Dialogue
     public class DialogueRunner : IDialogueRunner
     {
         private readonly IDialogueDatabase dialogueDatabase;
-        
+        private readonly IDialogueOutcomeExecutor outcomeExecutor;
+
         public DialogueRuntimeState State { get; private set; } = DialogueRuntimeState.Idle;
         public Dialogue CurrentDialogue { get; private set; }
         public DialogueNode CurrentNode { get; private set; }
-        
+
         public event Action<Dialogue> DialogueStarted;
         public event Action<DialogueNode> NodeChanged;
         public event Action<Dialogue> DialogueEnded;
 
-        public DialogueRunner(IDialogueDatabase dialogueDatabase)
+        public DialogueRunner(IDialogueDatabase dialogueDatabase, IDialogueOutcomeExecutor outcomeExecutor)
         {
             this.dialogueDatabase = dialogueDatabase
                 ?? throw new ArgumentNullException(nameof(dialogueDatabase));
+            this.outcomeExecutor = outcomeExecutor
+                ?? throw new ArgumentNullException(nameof(outcomeExecutor));
         }
-        
+
         public void Start(string dialogueId)
         {
             if (string.IsNullOrWhiteSpace(dialogueId))
@@ -48,7 +51,7 @@ namespace ChainSawLeg.Features.Dialogue
             CurrentDialogue = dialogue;
             CurrentNode = null;
             State = DialogueRuntimeState.Idle;
-            
+
             DialogueStarted?.Invoke(CurrentDialogue);
 
             EnterNode(startNode);
@@ -75,59 +78,16 @@ namespace ChainSawLeg.Features.Dialogue
                     $"Cannot continue from node '{CurrentNode.Id}' " +
                     $"of type '{CurrentNode.Type}'.");
             }
-            
+
             if (string.IsNullOrWhiteSpace(CurrentNode.NextNodeId))
             {
                 EndDialogue();
                 return;
             }
-            
+
             EnterNode(ResolveNode(CurrentNode.NextNodeId));
 
-            
-        }
 
-        public void SelectChoice(string choiceId)
-        {
-            if (State != DialogueRuntimeState.AwaitingChoice)
-            {
-                throw new InvalidOperationException(
-                    $"Cannot select a choice while state is '{State}'. " +
-                    "The runner must be awaiting a choice.");
-            }
-
-            if (string.IsNullOrWhiteSpace(choiceId))
-            {
-                throw new ArgumentException(
-                    "Choice ID cannot be null or empty.",
-                    nameof(choiceId));
-            }
-
-            if (CurrentNode == null ||
-                CurrentNode.Type != DialogueNodeType.Choice)
-            {
-                throw new InvalidOperationException(
-                    "Cannot select a choice because the current node " +
-                    "is not a Choice node.");
-            }
-
-            DialogueChoice selectedChoice = CurrentNode.Choices
-                .FirstOrDefault(choice => choice.Id == choiceId);
-
-            if (selectedChoice == null)
-            {
-                throw new InvalidOperationException(
-                    $"Choice '{choiceId}' does not exist in node " +
-                    $"'{CurrentNode.Id}' of dialogue '{CurrentDialogue.Id}'.");
-            }
-
-            if (string.IsNullOrWhiteSpace(selectedChoice.NextNodeId))
-            {
-                EndDialogue();
-                return;
-            }
-
-            EnterNode(ResolveNode(selectedChoice.NextNodeId));
         }
 
         public void Stop()
@@ -140,6 +100,46 @@ namespace ChainSawLeg.Features.Dialogue
             }
 
             EndDialogue();
+        }
+
+        public void SelectChoice(string choiceId)
+        {
+            if (State != DialogueRuntimeState.AwaitingChoice)
+                throw new InvalidOperationException(
+                    "Cannot select a choice when dialogue is not awaiting a choice.");
+
+            if (string.IsNullOrWhiteSpace(choiceId))
+                throw new ArgumentException(
+                    "Choice ID cannot be null or empty.",
+                    nameof(choiceId));
+
+            if (CurrentNode == null || CurrentNode.Type != DialogueNodeType.Choice)
+                throw new InvalidOperationException(
+                    "Current node is not a choice node.");
+
+            DialogueChoice selectedChoice = CurrentNode.Choices
+                .FirstOrDefault(choice => choice.Id == choiceId);
+
+            if (selectedChoice == null)
+                throw new InvalidOperationException(
+                    $"Choice '{choiceId}' was not found in current node.");
+
+            // Execute outcome if one is assigned.
+            if (!string.IsNullOrWhiteSpace(selectedChoice.OutcomeId))
+            {
+                DialogueOutcome outcome = dialogueDatabase.GetOutcome(
+                    selectedChoice.OutcomeId);
+
+                outcomeExecutor.Execute(outcome);
+            }
+
+            if (string.IsNullOrWhiteSpace(selectedChoice.NextNodeId))
+            {
+                EndDialogue();
+                return;
+            }
+
+            EnterNode(ResolveNode(selectedChoice.NextNodeId));
         }
 
         private void EnterNode(DialogueNode node)
