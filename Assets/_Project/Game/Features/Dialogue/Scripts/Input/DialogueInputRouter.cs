@@ -28,7 +28,7 @@ namespace ChainSawLeg.Features.Dialogue
 
             Subscribe();
         }
-        
+
         private void OnEnable()
         {
             Subscribe();
@@ -41,7 +41,7 @@ namespace ChainSawLeg.Features.Dialogue
                 Unsubscribe();
             }
         }
-        
+
         private void Subscribe()
         {
             if (!isInitialized || !isActiveAndEnabled || isSubscribed)
@@ -53,7 +53,7 @@ namespace ChainSawLeg.Features.Dialogue
 
             isSubscribed = true;
         }
-        
+
         private void Unsubscribe()
         {
             if (!isSubscribed)
@@ -105,13 +105,13 @@ namespace ChainSawLeg.Features.Dialogue
                 return;
 
             inputService.ConsumeSubmit();
-            
+
             if (dialogueUI.IsTyping)
             {
                 dialogueUI.CompleteTyping();
                 return;
             }
-            
+
             if (dialogueUI.IsAnimatingBlocks)
                 return;
 
@@ -141,7 +141,7 @@ namespace ChainSawLeg.Features.Dialogue
         {
             dialogueUI.Hide();
         }
-        
+
         private void OnDialogueStarted(Dialogue dialogue)
         {
             dialogueUI.BeginDialogue(dialogue);

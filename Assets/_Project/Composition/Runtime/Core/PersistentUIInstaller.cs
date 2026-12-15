@@ -42,7 +42,7 @@ namespace ChainSawLeg.Composition
             Container.BindInterfacesTo<CheckpointSaveMenuCoordinator>()
                 .AsSingle()
                 .NonLazy();
-            
+
             if (dialogueUI == null)
             {
                 throw new System.InvalidOperationException(
@@ -52,7 +52,7 @@ namespace ChainSawLeg.Composition
             Container.Bind<DialogueUI_RPG>()
                 .FromInstance(dialogueUI)
                 .AsSingle();
-            
+
             Container.Resolve<DialogueViewRegistry>()
                 .Register(dialogueUI);
         }

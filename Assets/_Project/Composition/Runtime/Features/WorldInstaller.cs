@@ -101,8 +101,8 @@ namespace ChainSawLeg.Composition
 
 
             Container.BindInterfacesTo<DialogueInputRouterInitializer>()
-                .AsSingle()
-                .NonLazy();
+            .AsSingle()
+            .NonLazy();
 
             if (worldQuestProgressionController == null)
             {
