@@ -1,3 +1,4 @@
+
 using System.IO;
 using System.Text;
 using ChainSawLeg.Features.Dialogue;
@@ -9,7 +10,7 @@ public static class DialogueImporterTest
     private const string JsonRelativePath =
         "_Project/Game/Features/Dialogue/Scripts/Data/Replicas/University.json";
 
-    [MenuItem("ChainSawLeg/Dialogue/Test Importer")]
+    [MenuItem("ChainSawLeg/Dialogue/Tests/Test Importer")]
     public static void TestImporter()
     {
         string jsonPath = Path.Combine(
@@ -30,9 +31,9 @@ public static class DialogueImporterTest
             new DialogueValidator(),
             new DialogueBuilder());
 
-        var dialogues = importer.Import(jsonPath);
+        DialogueBuildResult result = importer.Import(jsonPath);
 
-        if (dialogues == null)
+        if (result == null)
         {
             Debug.LogError(
                 "[DialogueImporterTest] Import failed. " +
@@ -47,13 +48,15 @@ public static class DialogueImporterTest
         report.AppendLine("DIALOGUE IMPORT TEST: SUCCESS");
         report.AppendLine("==================================");
         report.AppendLine($"File: {jsonPath}");
-        report.AppendLine($"Dialogues: {dialogues.Count}");
+        report.AppendLine($"Dialogues: {result.Dialogues.Count}");
+        report.AppendLine($"Outcomes: {result.Outcomes.Count}");
         report.AppendLine();
 
         int totalNodes = 0;
         int totalChoices = 0;
+        int totalActions = 0;
 
-        foreach (Dialogue dialogue in dialogues)
+        foreach (Dialogue dialogue in result.Dialogues)
         {
             report.AppendLine($"Dialogue: {dialogue.Id}");
             report.AppendLine($"Title: {dialogue.Title}");
@@ -65,8 +68,8 @@ public static class DialogueImporterTest
             foreach (DialogueNode node in dialogue.Nodes.Values)
             {
                 report.AppendLine($"  [{node.Id}] {node.Type}");
-                report.AppendLine($"      Speaker: {node.Speaker}");
-                report.AppendLine($"      Text: {node.Text}");
+                report.AppendLine($"      Speaker: {node.SpeakerId}");
+                report.AppendLine($"      Text key: {node.TextKey}");
 
                 if (!string.IsNullOrWhiteSpace(node.NextNodeId))
                 {
@@ -77,10 +80,13 @@ public static class DialogueImporterTest
                 foreach (DialogueChoice choice in node.Choices)
                 {
                     report.AppendLine(
-                        $"      Choice: [{choice.Id}] {choice.Text}");
+                        $"      Choice: [{choice.Id}] {choice.TextKey}");
 
                     report.AppendLine(
-                        $"          -> {choice.NextNodeId}");
+                        $"          Next node: {choice.NextNodeId}");
+
+                    report.AppendLine(
+                        $"          Outcome: {choice.OutcomeId}");
 
                     totalChoices++;
                 }
@@ -90,9 +96,38 @@ public static class DialogueImporterTest
         }
 
         report.AppendLine("----------------------------------");
-        report.AppendLine($"Total dialogues: {dialogues.Count}");
+        report.AppendLine("OUTCOMES");
+        report.AppendLine("----------------------------------");
+
+        foreach (var pair in result.Outcomes)
+        {
+            DialogueOutcome outcome = pair.Value;
+
+            report.AppendLine($"Outcome: {outcome.Id}");
+            report.AppendLine($"  Actions: {outcome.Actions.Count}");
+
+            foreach (DialogueOutcomeAction action in outcome.Actions)
+            {
+                report.AppendLine(
+                    $"      Action: {action.ActionType}");
+
+                report.AppendLine(
+                    $"      Target: {action.TargetId}");
+
+                totalActions++;
+            }
+
+            report.AppendLine();
+        }
+
+        report.AppendLine("==================================");
+        report.AppendLine("SUMMARY");
+        report.AppendLine("==================================");
+        report.AppendLine($"Total dialogues: {result.Dialogues.Count}");
         report.AppendLine($"Total nodes: {totalNodes}");
         report.AppendLine($"Total choices: {totalChoices}");
+        report.AppendLine($"Total outcomes: {result.Outcomes.Count}");
+        report.AppendLine($"Total outcome actions: {totalActions}");
         report.AppendLine("==================================");
 
         Debug.Log(report.ToString());

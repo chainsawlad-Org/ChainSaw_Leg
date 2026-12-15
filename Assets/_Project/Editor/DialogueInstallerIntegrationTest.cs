@@ -1,3 +1,4 @@
+
 using System;
 using System.IO;
 using System.Text;
@@ -13,12 +14,11 @@ public static class DialogueInstallerIntegrationTest
     private const string JsonRelativePath =
         "_Project/Game/Features/Dialogue/Scripts/Data/Replicas/University.json";
 
-    [MenuItem("ChainSawLeg/Dialogue/Test Installer Integration")]
+    [MenuItem("ChainSawLeg/Dialogue/Tests/Test Installer Integration")]
     public static async void RunTest()
     {
         try
         {
-            // 1. Проверяем наличие исходного JSON.
             string jsonPath = Path.Combine(
                 Application.dataPath,
                 JsonRelativePath);
@@ -27,13 +27,11 @@ public static class DialogueInstallerIntegrationTest
                 File.Exists(jsonPath),
                 $"JSON file not found: {jsonPath}");
 
-            // 2. Создаём изолированный контейнер Zenject.
             var container = new DiContainer();
 
-            // 3. Устанавливаем наш Installer.
             DialogueInstaller.Install(container);
 
-            // 4. Проверяем разрешение зависимостей.
+            // Resolve dependencies.
             DialogueImporter importer =
                 container.Resolve<DialogueImporter>();
 
@@ -45,6 +43,12 @@ public static class DialogueInstallerIntegrationTest
 
             IApplicationService applicationService =
                 container.Resolve<IApplicationService>();
+
+            IDialogueRunner runner =
+                container.Resolve<IDialogueRunner>();
+
+            IDialogueOutcomeExecutor outcomeExecutor =
+                container.Resolve<IDialogueOutcomeExecutor>();
 
             Require(importer != null,
                 "DialogueImporter could not be resolved.");
@@ -58,6 +62,13 @@ public static class DialogueInstallerIntegrationTest
             Require(applicationService != null,
                 "IApplicationService could not be resolved.");
 
+            Require(runner != null,
+                "IDialogueRunner could not be resolved.");
+
+            Require(outcomeExecutor != null,
+                "IDialogueOutcomeExecutor could not be resolved.");
+
+            // Verify that interfaces resolve the same singleton instances.
             Require(
                 ReferenceEquals(service, database),
                 "IDialogueDatabase is not the same instance as DialogueDatabaseService.");
@@ -66,19 +77,36 @@ public static class DialogueInstallerIntegrationTest
                 ReferenceEquals(service, applicationService),
                 "IApplicationService is not the same instance as DialogueDatabaseService.");
 
-            // 5. Инициализируем базу данных.
+            // Initialize database.
             await service.Initialize();
 
             Require(
                 service.IsBuilt,
                 "Dialogue database initialization failed.");
 
-            // 6. Проверяем известные диалоги и их стартовые узлы.
+            // Verify known dialogues.
             string[] expectedDialogueIds =
             {
                 "guard_intro",
                 "toilet_wars_intro",
-                "science_fair"
+                "guard_exitTUR",
+                "guard_exitGUARD",
+                "robotkill_MakandEndy",
+                "robotkill_MakandEndy2",
+                "robotkill_EL",
+                "robotkill_MakandEndy4",
+                "robotkill_EL2",
+                "ksu_stolovaya",
+                "ksu_stolovaya1",
+                "vastupl_1",
+                "vastupl_2",
+                "vastupl_3",
+                "chad_2_floor_post_exam",
+                "Roks_1",
+                "Roks_2",
+                "Roks_3",
+                "Roks_4",
+                "Roks_5"
             };
 
             var report = new StringBuilder();
@@ -115,6 +143,9 @@ public static class DialogueInstallerIntegrationTest
 
             report.AppendLine(
                 $"Total dialogues: {database.GetAll().Count}");
+
+            report.AppendLine(
+                $"Total outcomes: {database.GetAllOutcomes().Count}");
 
             report.AppendLine("========================================");
             report.AppendLine("RESULT: SUCCESS");
