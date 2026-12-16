@@ -12,19 +12,22 @@ namespace ChainSawLeg.Composition
         private readonly IDialogueRunner dialogueRunner;
         private readonly DialogueUI_RPG dialogueUI;
         private readonly ILocalizationService localizationService;
+        private readonly ILanguageService languageService;
 
         public DialogueInputRouterInitializer(
             DialogueInputRouter dialogueInputRouter,
             IGameInputService inputService,
             IDialogueRunner dialogueRunner,
             DialogueUI_RPG dialogueUI,
-            ILocalizationService localizationService)
+            ILocalizationService localizationService,
+            ILanguageService languageService)
         {
             this.dialogueInputRouter = dialogueInputRouter;
             this.inputService = inputService;
             this.dialogueRunner = dialogueRunner;
             this.dialogueUI = dialogueUI;
             this.localizationService = localizationService;
+            this.languageService = languageService;
         }
 
         public void Initialize()
@@ -33,7 +36,8 @@ namespace ChainSawLeg.Composition
                 inputService,
                 dialogueRunner,
                 dialogueUI,
-                localizationService);
+                localizationService,
+                languageService);
         }
     }
 }

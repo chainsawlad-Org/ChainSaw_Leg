@@ -14,7 +14,8 @@ namespace ChainSawLeg.Features.Dialogue
         [SerializeField] private GameObject dialogueBlockPrefab;
 
         [Header("Layout")]
-        [SerializeField] private Vector2 firstBlockPosition =
+        [SerializeField]
+        private Vector2 firstBlockPosition =
             new Vector2(97f, -180f);
 
         [SerializeField, Min(0f)] private float blockSpacing = 45f;
@@ -41,6 +42,7 @@ namespace ChainSawLeg.Features.Dialogue
         private readonly List<BlockEntry> blocks = new();
 
         private Sequence activeMoveSequence;
+        private BlockEntry activeBlock;
         private bool isAnimatingBlocks;
 
         public bool IsTyping
@@ -74,6 +76,8 @@ namespace ChainSawLeg.Features.Dialogue
             if (entry == null)
                 return;
 
+            activeBlock = entry;
+
             StartTyping(entry);
             AnimateBlocksUp();
         }
@@ -102,7 +106,7 @@ namespace ChainSawLeg.Features.Dialogue
             {
                 Debug.LogError(
                     "[DialogueBlockHistoryView] " +
-                    "DialogueChoiceBlock needs DialogueChoiceBlockView.",
+                    "ChoiceBlockPrefab needs DialogueChoiceBlockView.",
                     instance);
 
                 Destroy(instance);
@@ -117,10 +121,28 @@ namespace ChainSawLeg.Features.Dialogue
             if (entry == null)
                 return null;
 
+            activeBlock = entry;
+
             StartTyping(entry);
             AnimateBlocksUp();
 
             return choiceView.ChoicesContainer;
+        }
+
+        public void RestartActiveBlockTyping(string newText)
+        {
+            if (activeBlock == null || activeBlock.Text == null)
+                return;
+
+            activeBlock.TypingTween?.Kill();
+            activeBlock.TypingTween = null;
+            activeBlock.IsTyping = false;
+
+            activeBlock.Text.text = newText ?? string.Empty;
+            activeBlock.Text.maxVisibleCharacters = 0;
+            activeBlock.Text.ForceMeshUpdate();
+
+            StartTyping(activeBlock);
         }
 
         private BlockEntry CreateBlock(GameObject prefab, string text)
@@ -184,20 +206,16 @@ namespace ChainSawLeg.Features.Dialogue
             if (textComponent == null)
             {
                 Debug.LogError(
-                    "[DialogueBlockHistoryView] Question text is not assigned.",
+                    "[DialogueBlockHistoryView] Text component is not assigned.",
                     instance);
 
                 Destroy(instance);
                 return null;
             }
 
-            RectTransform prefabRect =
-                instance.GetComponent<RectTransform>();
-
             rect.anchorMin = new Vector2(0.5f, 0f);
             rect.anchorMax = new Vector2(0.5f, 0f);
             rect.pivot = new Vector2(0.5f, 0f);
-            rect.sizeDelta = prefabRect.sizeDelta;
 
             CanvasGroup canvasGroup = instance.GetComponent<CanvasGroup>();
 
@@ -221,13 +239,6 @@ namespace ChainSawLeg.Features.Dialogue
             rect.anchoredPosition = firstBlockPosition;
             canvasGroup.alpha = 1f;
 
-            Debug.Log(
-                $"[DialogueBlockHistoryView] Block size: " +
-                $"{rect.rect.width} x {rect.rect.height}; " +
-                $"Container size: {blockContainer.rect.width} x " +
-                $"{blockContainer.rect.height}",
-                instance);
-
             return entry;
         }
 
@@ -247,6 +258,7 @@ namespace ChainSawLeg.Features.Dialogue
             activeMoveSequence?.Kill();
             activeMoveSequence = null;
             isAnimatingBlocks = false;
+            activeBlock = null;
 
             foreach (BlockEntry block in blocks)
             {
@@ -266,11 +278,18 @@ namespace ChainSawLeg.Features.Dialogue
 
         private void StartTyping(BlockEntry block)
         {
+            if (block == null || block.Text == null)
+                return;
+
+            block.Text.ForceMeshUpdate();
+
             int characterCount = block.Text.textInfo.characterCount;
 
             if (characterCount == 0)
             {
                 block.Text.maxVisibleCharacters = int.MaxValue;
+                block.IsTyping = false;
+                block.TypingTween = null;
                 return;
             }
 
@@ -294,7 +313,9 @@ namespace ChainSawLeg.Features.Dialogue
                 .SetTarget(block.Text)
                 .OnComplete(() =>
                 {
-                    block.Text.maxVisibleCharacters = int.MaxValue;
+                    if (block.Text != null)
+                        block.Text.maxVisibleCharacters = int.MaxValue;
+
                     block.IsTyping = false;
                     block.TypingTween = null;
                 });
@@ -336,6 +357,9 @@ namespace ChainSawLeg.Features.Dialogue
 
         private void RemoveBlocksAboveView()
         {
+            if (scrollArea == null)
+                return;
+
             float viewHeight = scrollArea.rect.height;
 
             for (int i = blocks.Count - 1; i >= 0; i--)
@@ -344,6 +368,9 @@ namespace ChainSawLeg.Features.Dialogue
 
                 if (block.Rect == null)
                 {
+                    if (activeBlock == block)
+                        activeBlock = null;
+
                     blocks.RemoveAt(i);
                     continue;
                 }
@@ -356,7 +383,11 @@ namespace ChainSawLeg.Features.Dialogue
 
                 blocks.RemoveAt(i);
 
+                if (activeBlock == block)
+                    activeBlock = null;
+
                 block.TypingTween?.Kill();
+                block.IsTyping = false;
 
                 block.FadeTween = block.CanvasGroup
                     .DOFade(0f, fadeDuration)
