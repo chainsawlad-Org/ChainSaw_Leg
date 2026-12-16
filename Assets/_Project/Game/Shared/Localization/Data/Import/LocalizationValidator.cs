@@ -1,5 +1,4 @@
 
-using System;
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -7,44 +6,32 @@ namespace ChainSawLeg.Game.Shared
 {
     public sealed class LocalizationValidator
     {
-        private static readonly HashSet<string> SupportedLanguages =
-            new HashSet<string>(StringComparer.Ordinal)
-            {
-                "ru",
-                "en",
-                "es",
-                "de",
-                "vi"
-            };
-
         public bool Validate(LocalizationJsonData data)
         {
             if (data == null)
             {
-                Debug.LogError("Localization JSON data is null.");
+                Debug.LogError(
+                    "[LocalizationValidator] Localization JSON data is null.");
                 return false;
             }
 
             if (data.Localization == null)
             {
                 Debug.LogError(
-                    "Localization JSON does not contain 'Localization'.");
-
+                    "[LocalizationValidator] JSON does not contain 'Localization'.");
                 return false;
             }
 
             if (data.LocalizationChoices == null)
             {
                 Debug.LogError(
-                    "Localization JSON does not contain 'LocalizationChoices'.");
-
+                    "[LocalizationValidator] JSON does not contain 'LocalizationChoices'.");
                 return false;
             }
 
-            HashSet<string> uniqueEntries =
-                new HashSet<string>(StringComparer.Ordinal);
+            HashSet<string> uniqueEntries = new HashSet<string>();
 
-            if (!ValidateEntries(
+            if (!ValidateCollection(
                     data.Localization,
                     "Localization",
                     uniqueEntries))
@@ -52,7 +39,7 @@ namespace ChainSawLeg.Game.Shared
                 return false;
             }
 
-            if (!ValidateEntries(
+            if (!ValidateCollection(
                     data.LocalizationChoices,
                     "LocalizationChoices",
                     uniqueEntries))
@@ -63,7 +50,7 @@ namespace ChainSawLeg.Game.Shared
             return true;
         }
 
-        private bool ValidateEntries(
+        private bool ValidateCollection(
             List<LocalizationJsonEntry> entries,
             string collectionName,
             HashSet<string> uniqueEntries)
@@ -75,58 +62,53 @@ namespace ChainSawLeg.Game.Shared
                 if (entry == null)
                 {
                     Debug.LogError(
-                        $"{collectionName}: entry at index {i} is null.");
-
+                        $"[LocalizationValidator] {collectionName}: " +
+                        $"entry at index {i} is null.");
                     return false;
                 }
 
                 if (string.IsNullOrWhiteSpace(entry.language))
                 {
                     Debug.LogError(
-                        $"{collectionName}: language is empty at index {i}.");
-
+                        $"[LocalizationValidator] {collectionName}: " +
+                        $"language is empty at index {i}.");
                     return false;
                 }
 
                 string language = entry.language.Trim();
 
-                if (!SupportedLanguages.Contains(language))
+                if (!LocalizationLanguages.IsSupported(language))
                 {
                     Debug.LogError(
-                        $"{collectionName}: unsupported language '{language}' " +
-                        $"at index {i}.");
-
+                        $"[LocalizationValidator] {collectionName}: " +
+                        $"unsupported language '{language}' at index {i}.");
                     return false;
                 }
 
                 if (string.IsNullOrWhiteSpace(entry.key))
                 {
                     Debug.LogError(
-                        $"{collectionName}: key is empty at index {i}.");
-
+                        $"[LocalizationValidator] {collectionName}: " +
+                        $"key is empty at index {i}.");
                     return false;
                 }
 
                 if (string.IsNullOrWhiteSpace(entry.text))
                 {
                     Debug.LogError(
-                        $"{collectionName}: text is empty " +
-                        $"for key '{entry.key}'.");
-
+                        $"[LocalizationValidator] {collectionName}: " +
+                        $"text is empty at index {i}.");
                     return false;
                 }
 
                 string key = entry.key.Trim();
-
                 string uniqueKey = $"{language}:{key}";
 
                 if (!uniqueEntries.Add(uniqueKey))
                 {
                     Debug.LogError(
-                        $"Duplicate localization entry: " +
-                        $"language '{language}', key '{key}'. " +
-                        $"Collection: {collectionName}.");
-
+                        $"[LocalizationValidator] Duplicate localization entry: " +
+                        $"language '{language}', key '{key}'.");
                     return false;
                 }
             }
