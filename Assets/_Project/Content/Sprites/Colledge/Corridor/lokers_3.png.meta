@@ -1,0 +1,559 @@
+fileFormatVersion: 2
+guid: d65c254595f8eb24ea7a099474079bdf
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -8249566529724245068
+    second: lokers_3_0
+  - first:
+      213: 8391139624436232586
+    second: lokers_3_1
+  - first:
+      213: 1867030586956334213
+    second: lokers_3_2
+  - first:
+      213: -8201513842754161638
+    second: lokers_3_3
+  - first:
+      213: -4981866744318894276
+    second: lokers_3_4
+  - first:
+      213: 2531898501743822203
+    second: lokers_3_5
+  - first:
+      213: -8142679393728035833
+    second: lokers_3_6
+  - first:
+      213: 8103869520601616108
+    second: lokers_3_7
+  - first:
+      213: 6445623589271461996
+    second: lokers_3_8
+  - first:
+      213: 5776393487633141216
+    second: lokers_3_9
+  - first:
+      213: 5375090907014530574
+    second: lokers_3_10
+  - first:
+      213: 8179565755298245167
+    second: lokers_3_11
+  - first:
+      213: -3651271051403397345
+    second: lokers_3_12
+  - first:
+      213: -3420667606557208200
+    second: lokers_3_13
+  - first:
+      213: -4842753338435445430
+    second: lokers_3_14
+  - first:
+      213: 2111180037371289163
+    second: lokers_3_15
+  - first:
+      213: -8576913440977359436
+    second: lokers_3_16
+  - first:
+      213: -3527735691044628025
+    second: lokers_3_17
+  - first:
+      213: -8815062659549801248
+    second: lokers_3_18
+  - first:
+      213: -3539175873304430049
+    second: lokers_3_19
+  - first:
+      213: 5155076787230141148
+    second: lokers_3_20
+  - first:
+      213: -8303960920400926628
+    second: lokers_3_21
+  - first:
+      213: 3188408503151645428
+    second: lokers_3_22
+  - first:
+      213: -2966614489212428896
+    second: lokers_3_23
+  - first:
+      213: 3596103408769900022
+    second: lokers_3_24
+  - first:
+      213: -1068916390348487924
+    second: lokers_3_25
+  - first:
+      213: 9187027658052414338
+    second: lokers_3_26
+  - first:
+      213: 8597570496130368619
+    second: lokers_3_27
+  - first:
+      213: -559154249399771253
+    second: lokers_3_28
+  - first:
+      213: -2294634928875784435
+    second: lokers_3_29
+  - first:
+      213: 6750247872680422905
+    second: lokers_3_30
+  - first:
+      213: -6384916426661507988
+    second: lokers_3_31
+  - first:
+      213: -5044976895195195500
+    second: lokers_3_32
+  - first:
+      213: 5585546128008807351
+    second: lokers_3_33
+  - first:
+      213: -4220964399390358001
+    second: lokers_3_34
+  - first:
+      213: -2861305501071330669
+    second: lokers_3_35
+  - first:
+      213: 3784682894161884721
+    second: lokers_3_36
+  - first:
+      213: 8657388431511933309
+    second: lokers_3_37
+  - first:
+      213: -7428261175463293399
+    second: lokers_3_38
+  - first:
+      213: 7518865040500199835
+    second: lokers_3_39
+  - first:
+      213: 2183485263220176160
+    second: lokers_3_40
+  - first:
+      213: 3869907495022850197
+    second: lokers_3_41
+  - first:
+      213: -3647486314260106286
+    second: lokers_3_42
+  - first:
+      213: 8697828532578101593
+    second: lokers_3_43
+  - first:
+      213: 8598504592559338218
+    second: lokers_3_44
+  - first:
+      213: 3732653533171292633
+    second: lokers_3_45
+  - first:
+      213: -6116275718870361447
+    second: lokers_3_46
+  - first:
+      213: 1027886477673182991
+    second: lokers_3_47
+  - first:
+      213: 5534393870128749292
+    second: lokers_3_48
+  - first:
+      213: 1299591272604545212
+    second: lokers_3_49
+  - first:
+      213: -5618803020705184720
+    second: lokers_3_50
+  - first:
+      213: -1133718115715446436
+    second: lokers_3_51
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: lokers_3_2
+      rect:
+        serializedVersion: 2
+        x: 389
+        y: 0
+        width: 161
+        height: 319
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 58442584d6609e910800000000000000
+      internalID: 1867030586956334213
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: lokers_3_3
+      rect:
+        serializedVersion: 2
+        x: 547
+        y: 33
+        width: 166
+        height: 286
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a14703e0d9e5e2e80800000000000000
+      internalID: -8201513842754161638
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: lokers_3_5
+      rect:
+        serializedVersion: 2
+        x: 905
+        y: 27
+        width: 125
+        height: 290
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b75c8c3d54c132320800000000000000
+      internalID: 2531898501743822203
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: lokers_3_6
+      rect:
+        serializedVersion: 2
+        x: 1066
+        y: 151
+        width: 87
+        height: 63
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 70482f0bb346ffe80800000000000000
+      internalID: -8142679393728035833
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: lokers_3_19
+      rect:
+        serializedVersion: 2
+        x: 1315
+        y: 47
+        width: 149
+        height: 315
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f1a7e0a6b4252eec0800000000000000
+      internalID: -3539175873304430049
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: lokers_3_22
+      rect:
+        serializedVersion: 2
+        x: 254
+        y: 43
+        width: 133
+        height: 204
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4f2503504a08f3c20800000000000000
+      internalID: 3188408503151645428
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: lokers_3_24
+      rect:
+        serializedVersion: 2
+        x: 1507
+        y: 113
+        width: 92
+        height: 180
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6fd1d4f4ffce7e130800000000000000
+      internalID: 3596103408769900022
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: lokers_3_26
+      rect:
+        serializedVersion: 2
+        x: 1776
+        y: 32
+        width: 133
+        height: 275
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 28b27e3eaf0ee7f70800000000000000
+      internalID: 9187027658052414338
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: lokers_3_28
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 124
+        width: 86
+        height: 93
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b8f50e53c2c7d38f0800000000000000
+      internalID: -559154249399771253
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: lokers_3_30
+      rect:
+        serializedVersion: 2
+        x: 139
+        y: 119
+        width: 95
+        height: 108
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9fde3f40da2bdad50800000000000000
+      internalID: 6750247872680422905
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: dcd26135066d07b4f823d69a38e1640e
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      lokers_3_0: -8249566529724245068
+      lokers_3_1: 8391139624436232586
+      lokers_3_10: 5375090907014530574
+      lokers_3_11: 8179565755298245167
+      lokers_3_12: -3651271051403397345
+      lokers_3_13: -3420667606557208200
+      lokers_3_14: -4842753338435445430
+      lokers_3_15: 2111180037371289163
+      lokers_3_16: -8576913440977359436
+      lokers_3_17: -3527735691044628025
+      lokers_3_18: -8815062659549801248
+      lokers_3_19: -3539175873304430049
+      lokers_3_2: 1867030586956334213
+      lokers_3_20: 5155076787230141148
+      lokers_3_21: -8303960920400926628
+      lokers_3_22: 3188408503151645428
+      lokers_3_23: -2966614489212428896
+      lokers_3_24: 3596103408769900022
+      lokers_3_25: -1068916390348487924
+      lokers_3_26: 9187027658052414338
+      lokers_3_27: 8597570496130368619
+      lokers_3_28: -559154249399771253
+      lokers_3_29: -2294634928875784435
+      lokers_3_3: -8201513842754161638
+      lokers_3_30: 6750247872680422905
+      lokers_3_31: -6384916426661507988
+      lokers_3_32: -5044976895195195500
+      lokers_3_33: 5585546128008807351
+      lokers_3_34: -4220964399390358001
+      lokers_3_35: -2861305501071330669
+      lokers_3_36: 3784682894161884721
+      lokers_3_37: 8657388431511933309
+      lokers_3_38: -7428261175463293399
+      lokers_3_39: 7518865040500199835
+      lokers_3_4: -4981866744318894276
+      lokers_3_40: 2183485263220176160
+      lokers_3_41: 3869907495022850197
+      lokers_3_42: -3647486314260106286
+      lokers_3_43: 8697828532578101593
+      lokers_3_44: 8598504592559338218
+      lokers_3_45: 3732653533171292633
+      lokers_3_46: -6116275718870361447
+      lokers_3_47: 1027886477673182991
+      lokers_3_48: 5534393870128749292
+      lokers_3_49: 1299591272604545212
+      lokers_3_5: 2531898501743822203
+      lokers_3_50: -5618803020705184720
+      lokers_3_51: -1133718115715446436
+      lokers_3_52: -1332240498
+      lokers_3_6: -8142679393728035833
+      lokers_3_7: 8103869520601616108
+      lokers_3_8: 6445623589271461996
+      lokers_3_9: 5776393487633141216
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
