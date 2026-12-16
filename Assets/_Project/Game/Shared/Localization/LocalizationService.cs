@@ -7,7 +7,7 @@ using UnityEngine;
 
 namespace ChainSawLeg.Game.Shared
 {
-    public sealed class LocalizationService : ApplicationServiceBase
+    public sealed class LocalizationService : ApplicationServiceBase, ILocalizationService
     {
         private const string RelativeJsonPath =
             "_Project/Game/Shared/Localization/Data/Replicas/Localization.json";
