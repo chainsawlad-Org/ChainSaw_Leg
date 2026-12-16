@@ -40,6 +40,7 @@ namespace ChainSawLeg.Composition
                 .AsSingle();
 
             PhaseInstaller.Install(Container);
+            LocalizationInstaller.Install(Container);
             ServiceInstaller.Install(Container);
             DialogueInstaller.Install(Container);
             ExplorationInstaller.Install(Container);
