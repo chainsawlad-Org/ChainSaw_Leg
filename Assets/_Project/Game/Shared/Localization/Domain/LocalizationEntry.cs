@@ -1,4 +1,4 @@
-namespace ChainSawLeg.Game.Features.Dialogue
+namespace ChainSawLeg.Game.Shared
 {
     public sealed class LocalizationEntry
     {
