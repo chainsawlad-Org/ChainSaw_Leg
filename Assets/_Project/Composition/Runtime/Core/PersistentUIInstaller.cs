@@ -53,8 +53,8 @@ namespace ChainSawLeg.Composition
                 .FromInstance(dialogueUI)
                 .AsSingle();
 
-            Container.Resolve<DialogueViewRegistry>()
-                .Register(dialogueUI);
+            Container.BindInterfacesTo<DialogueViewInitializer>()
+                .AsSingle();
         }
     }
 }
