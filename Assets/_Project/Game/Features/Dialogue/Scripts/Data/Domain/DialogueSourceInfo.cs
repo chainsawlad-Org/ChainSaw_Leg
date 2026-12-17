@@ -1,16 +1,18 @@
-using ChainSawLeg.Features.Dialogue;
+// DEPRECATED
 
-namespace ChainSawLeg.Game.Features.Dialogue
-{
-    public sealed class DialogueSourceInfo
-    {
-        public string LocationId { get; }
-        public DialogueType Type { get; }
+// using ChainSawLeg.Features.Dialogue;
 
-        public DialogueSourceInfo(string locationId, DialogueType type)
-        {
-            LocationId = locationId;
-            Type = type;
-        }
-    }
-}
+// namespace ChainSawLeg.Game.Features.Dialogue
+// {
+//     public sealed class DialogueSourceInfo
+//     {
+//         public string LocationId { get; }
+//         public DialogueType Type { get; }
+
+//         public DialogueSourceInfo(string locationId, DialogueType type)
+//         {
+//             LocationId = locationId;
+//             Type = type;
+//         }
+//     }
+// }
