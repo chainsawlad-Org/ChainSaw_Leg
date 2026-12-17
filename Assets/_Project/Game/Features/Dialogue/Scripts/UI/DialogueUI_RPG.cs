@@ -516,13 +516,14 @@ namespace ChainSawLeg.Features.Dialogue
             Hide();
         }
 
-        private void ApplyCharacterVisuals(
-            string characterId,
-            bool isLeftCharacter)
+        private void ApplyCharacterVisuals(string characterId, bool isLeftCharacter)
         {
             CharacterVisualConfig config =
                 characterVisuals.Find(
-                    character => character.characterId == characterId);
+                    character => string.Equals(
+                        character.characterId,
+                        characterId,
+                        System.StringComparison.OrdinalIgnoreCase));
 
             if (config == null)
             {
@@ -665,8 +666,14 @@ namespace ChainSawLeg.Features.Dialogue
                     continue;
                 }
 
-                if (node.SpeakerId == protagonistId)
+                if (string.Equals(
+                    node.SpeakerId,
+                    protagonistId,
+                    System.StringComparison.OrdinalIgnoreCase
+                    ))
+                {
                     continue;
+                }
 
                 return node.SpeakerId;
             }
