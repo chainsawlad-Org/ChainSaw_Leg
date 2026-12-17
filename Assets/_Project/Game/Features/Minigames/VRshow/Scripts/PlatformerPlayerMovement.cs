@@ -88,7 +88,7 @@ namespace ChainSawLeg.Features.Minigames
             bool isGrounded = IsGrounded();
             if (isGrounded) lastGroundedTime = Time.time;
 
-            if (Keyboard.current.wKey.wasPressedThisFrame || Keyboard.current.spaceKey.wasPressedThisFrame)
+            if (Keyboard.current.spaceKey.wasPressedThisFrame)
                 lastJumpPressedTime = Time.time;
             bool coyoteAvailable = Time.time - lastGroundedTime <= coyoteTime;
             bool jumpBuffered = Time.time - lastJumpPressedTime <= jumpBufferTime;
@@ -102,7 +102,7 @@ namespace ChainSawLeg.Features.Minigames
             }
 
             if (!launchedUp
-                && Keyboard.current.wKey.wasReleasedThisFrame
+                && Keyboard.current.spaceKey.wasReleasedThisFrame
                 && rb.linearVelocityY > 0f)
             {
                 rb.linearVelocityY *= jumpCutMultiplier;
