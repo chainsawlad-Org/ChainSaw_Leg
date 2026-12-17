@@ -1183,13 +1183,9 @@ MonoBehaviour:
   exitEase: 8
   root: {fileID: 1040864506}
   dialogueText: {fileID: 0}
-  dialogueScrollArea: {fileID: 781740098}
-  dialogueBlockContainer: {fileID: 1554868474}
-  dialogueBlockPrefab: {fileID: 4918279147895485176, guid: 7b32fe72b117b4fad9dd86c84b66a241, type: 3}
   choiceBlockPrefab: {fileID: 4010884407908684789, guid: 3d95b536bb9a5422b9d95dd54744ceec, type: 3}
   dialogueBlockHistoryView: {fileID: 1665494766}
   continueHint: {fileID: 1851282817}
-  choicesContainer: {fileID: 0}
   choiceButtonPrefab: {fileID: 6776366867795653308, guid: 6efd10195e1cb4a3894af9404204f4c5, type: 3}
   leftCharacterBackdrop: {fileID: 1883378030}
   leftCharacterPortrait: {fileID: 862834686}
@@ -1198,7 +1194,7 @@ MonoBehaviour:
   characterVisuals:
   - characterId: Misty
     backdropSprite: {fileID: -1950347701787535943, guid: 55c43de4335ab4c3abdded4519618bd0, type: 3}
-    defaultPortrait: {fileID: 21300000, guid: 70eff6779823b2944ad615b806c859cb, type: 3}
+    defaultPortrait: {fileID: 4861888979889269997, guid: c2383d205139e76408fef1458dc7df68, type: 3}
   - characterId: Guard
     backdropSprite: {fileID: -6927832087994390139, guid: c58e568ace8ed4fe7bb12849473bd35a, type: 3}
     defaultPortrait: {fileID: -7021977050208556119, guid: 18ea7ff012d854a2e9cb45eb3a697c0a, type: 3}
