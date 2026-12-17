@@ -22,6 +22,12 @@ namespace ChainSawLeg.Features.Minigames
         [SerializeField] private Color hitColor = Color.red;
         [SerializeField] private float hitFlashDuration = 0.1f;
 
+        [Header("Knockback (regular monsters only)")]
+        [Tooltip("Force applied to push the monster away from the player when hit. Bosses (BossRoomProgression) are not affected.")]
+        [SerializeField, Min(0f)] private float knockbackForce = 12f;
+
+        [SerializeField] private MonsterDash monsterDash;
+
         private Color defaultColor;
         private bool isDead;
 
@@ -50,10 +56,20 @@ namespace ChainSawLeg.Features.Minigames
             CurrentHealth = Mathf.Max(0, CurrentHealth - amount);
             HealthChanged?.Invoke(CurrentHealth, maxHealth);
 
+            bool isBoss = GetComponent<BossRoomProgression>() != null;
+
             if (CurrentHealth == 0)
+            {
                 Die();
+            }
             else
+            {
                 PlayHitFlash();
+
+                // Regular monsters (not bosses) cancel their attack and get pushed back.
+                if (!isBoss)
+                    CancelAttackAndKnockback();
+            }
         }
 
         private void PlayHitFlash()
@@ -63,6 +79,24 @@ namespace ChainSawLeg.Features.Minigames
             spriteRenderer.DOKill();
             spriteRenderer.color = hitColor;
             spriteRenderer.DOColor(defaultColor, hitFlashDuration);
+        }
+
+        /// <summary>Cancels the monster's dash attack and pushes it away from the player.</summary>
+        private void CancelAttackAndKnockback()
+        {
+            // Cancel the dash attack if the monster is mid-dash.
+            if (monsterDash == null) monsterDash = GetComponent<MonsterDash>();
+            monsterDash?.CancelDash();
+
+            // Push away from the player.
+            if (body == null) body = GetComponent<Rigidbody2D>();
+
+            var playerHealth = FindFirstObjectByType<PlatformerPlayerHealth>();
+            if (playerHealth != null && body != null)
+            {
+                Vector2 knockbackDirection = ((Vector2)transform.position - (Vector2)playerHealth.transform.position).normalized;
+                body.linearVelocity = knockbackDirection * knockbackForce;
+            }
         }
 
         private void Die()

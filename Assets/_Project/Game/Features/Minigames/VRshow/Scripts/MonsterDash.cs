@@ -141,13 +141,33 @@ namespace ChainSawLeg.Features.Minigames
             dashCoroutine = null;
         }
 
+        /// <summary>Interrupts the current dash attack immediately.</summary>
+        public void CancelDash()
+        {
+            if (dashCoroutine != null)
+            {
+                StopCoroutine(dashCoroutine);
+                dashCoroutine = null;
+            }
+
+            isDashing = false;
+
+            if (body != null)
+                body.linearVelocity = Vector2.zero;
+
+            shakeTween?.Kill();
+            shakeTween = null;
+
+            // Position is intentionally not reset here. The monster stays where it
+            // was hit; knockback is applied by MonsterHealth instead.
+        }
+
         private void OnDisable()
         {
             if (dashCoroutine != null) StopCoroutine(dashCoroutine);
 
             shakeTween?.Kill();
             shakeTween = null;
-            transform.localPosition = originalLocalPosition;
 
             dashCoroutine = null;
             isDashing = false;
