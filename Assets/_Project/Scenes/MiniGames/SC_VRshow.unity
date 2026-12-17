@@ -646,6 +646,8 @@ MonoBehaviour:
   body: {fileID: 0}
   hitColor: {r: 1, g: 0, b: 0, a: 1}
   hitFlashDuration: 0.1
+  knockbackForce: 12
+  monsterDash: {fileID: 0}
 --- !u!114 &148392822
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -3547,6 +3549,8 @@ MonoBehaviour:
   body: {fileID: 0}
   hitColor: {r: 1, g: 0, b: 0, a: 1}
   hitFlashDuration: 0.1
+  knockbackForce: 0
+  monsterDash: {fileID: 0}
 --- !u!114 &656114402
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -6646,6 +6650,8 @@ MonoBehaviour:
   body: {fileID: 0}
   hitColor: {r: 1, g: 0, b: 0, a: 1}
   hitFlashDuration: 0.1
+  knockbackForce: 12
+  monsterDash: {fileID: 0}
 --- !u!114 &1146503905
 MonoBehaviour:
   m_ObjectHideFlags: 0
