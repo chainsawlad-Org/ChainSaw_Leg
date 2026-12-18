@@ -12,6 +12,7 @@ namespace ChainSawLeg.Features.Exploration
 
         private void Update()
         {
+            if (Mathf.Abs(mirrorPoint.transform.position.x - playerSprite.transform.position.x) > 15) return;
             cloneSprite.flipX = playerSprite.flipX;
 
             float x = playerSprite.transform.position.x + offsetX;
