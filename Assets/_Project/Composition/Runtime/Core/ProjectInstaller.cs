@@ -1,6 +1,7 @@
 using ChainSawLeg.Application;
 using ChainSawLeg.Features.Quest;
 using ChainSawLeg.Infrastructure;
+using ChainSawLeg.UI;
 using UnityEngine;
 using Zenject;
 
@@ -70,6 +71,10 @@ namespace ChainSawLeg.Composition
             Container.BindExecutionOrder<BootstrapStartup>(100);
 
             Container.Bind<DialogueViewRegistry>()
+                .AsSingle();
+
+            Container.Bind<IDialogueSpeakerRegistry>()
+                .To<DialogueSpeakerRegistry>()
                 .AsSingle();
 
             Container.Bind<DialogueInputRouterRegistry>()

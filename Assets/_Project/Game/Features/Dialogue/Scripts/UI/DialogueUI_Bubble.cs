@@ -1,70 +1,48 @@
 using TMPro;
 using UnityEngine;
 
-namespace ChainSawLeg.Features.Dialogue
+namespace ChainSawLeg.UI.Features.Dialogue.Bubble
 {
-    public class DialogueUI_Bubble : MonoBehaviour
+    public sealed class DialogueBubbleView : MonoBehaviour
     {
-        [SerializeField] private GameObject root;
-        [SerializeField] private TextMeshProUGUI text;
-        [SerializeField] private Vector3 offset = new Vector3(1f, 1f, 0);
+        [Header("References")]
+        [SerializeField] private RectTransform bubbleBackground;
+        [SerializeField] private TextMeshProUGUI dialogueText;
+        [SerializeField] private RectTransform bubbleTail;
+
+        [Header("Position")]
+        [SerializeField] private Vector3 positionOffset = new Vector3(0f, 2f, 0f);
 
         private Transform target;
 
-        private void Awake()
-        {
-            if (root != null)
-                root.SetActive(false);
-        }
-
-        public void SetTarget(Transform t)
-        {
-            target = t;
-        }
-
-        public void ShowRoot()
-        {
-            if (root != null)
-                root.SetActive(true);
-        }
-
-        public void ShowText(string message)
-        {
-            if (text != null)
-                text.text = message;
-
-            if (root != null)
-                root.SetActive(true);
-
-            // Invoke(nameof(Hide), 3f);
-        }
-
         private void LateUpdate()
         {
-            if (target != null && root != null && root.activeSelf)
-            {
-                root.transform.position = target.position + offset;
+            if (target == null)
+                return;
 
-            }
+            transform.position = target.position + positionOffset;
         }
 
-        public void Show(string message, Transform targetTransform)
+        public void Show(string text)
         {
-            target = targetTransform;
-
-            if (text != null)
-                text.text = message;
-
-            if (root != null)
-                root.SetActive(true);
+            dialogueText.text = text;
+            gameObject.SetActive(true);
         }
 
         public void Hide()
         {
-            if (root != null)
-                root.SetActive(false);
-
             target = null;
+            gameObject.SetActive(false);
+        }
+
+        public void SetTarget(Transform target)
+        {
+            this.target = target;
+        }
+
+        public void SetPosition(Vector3 worldPosition)
+        {
+            transform.position = worldPosition;
         }
     }
 }
