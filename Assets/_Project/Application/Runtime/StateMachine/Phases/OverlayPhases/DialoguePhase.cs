@@ -1,3 +1,4 @@
+
 using System;
 using ChainSawLeg.Features.Dialogue;
 using Cysharp.Threading.Tasks;
@@ -6,34 +7,38 @@ namespace ChainSawLeg.Application
 {
     public class DialoguePhase : OverlayPhase
     {
-        private IDialogueRunner dialogueRunner;
-        private GameStateMachine gameStateMachine;
+        private readonly IDialogueManager dialogueManager;
+        private readonly GameStateMachine gameStateMachine;
+        private readonly DialogueViewRegistry dialogueViewRegistry;
+        private readonly DialogueInputRouterRegistry routerRegistry;
+
+        private DialogueSession activeSession;
 
         private string dialogueId;
         private bool isActive;
-        
-        private readonly DialogueViewRegistry dialogueViewRegistry;
 
         public override bool CanStack => false;
 
         public override InputBlockChannels BlockedInputChannels =>
-            InputBlockChannels.Move |
-            InputBlockChannels.Dash |
-            InputBlockChannels.Interact;
+            InputBlockChannels.None;
 
         public DialoguePhase(
-            IDialogueRunner dialogueRunner,
+            IDialogueManager dialogueManager,
             GameStateMachine gameStateMachine,
-            DialogueViewRegistry dialogueViewRegistry)
+            DialogueViewRegistry dialogueViewRegistry,
+            DialogueInputRouterRegistry routerRegistry)
         {
-            this.dialogueRunner = dialogueRunner
-                                  ?? throw new ArgumentNullException(nameof(dialogueRunner));
+            this.dialogueManager = dialogueManager
+                ?? throw new ArgumentNullException(nameof(dialogueManager));
 
             this.gameStateMachine = gameStateMachine
-                                    ?? throw new ArgumentNullException(nameof(gameStateMachine));
-            
+                ?? throw new ArgumentNullException(nameof(gameStateMachine));
+
             this.dialogueViewRegistry = dialogueViewRegistry
-                                        ?? throw new ArgumentNullException(nameof(dialogueViewRegistry));
+                ?? throw new ArgumentNullException(nameof(dialogueViewRegistry));
+
+            this.routerRegistry = routerRegistry
+                ?? throw new ArgumentNullException(nameof(routerRegistry));
         }
 
         public void Configure(string id)
@@ -55,24 +60,55 @@ namespace ChainSawLeg.Application
                 throw new InvalidOperationException(
                     "DialoguePhase was entered without a dialogue ID.");
             }
-            
-            if (dialogueRunner.CurrentDialogue != null)
+
+            if (isActive)
             {
                 throw new InvalidOperationException(
-                    "Cannot start a dialogue because another dialogue is active.");
+                    "DialoguePhase is already active.");
             }
 
-            dialogueRunner.DialogueEnded += OnDialogueEnded;
             isActive = true;
+
+            dialogueManager.SessionEnded += OnSessionEnded;
 
             try
             {
-                dialogueRunner.Start(dialogueId);
+                DialogueInputRouter inputRouter =
+                    routerRegistry.GetRequired();
+
+                DialogueStartResult result = dialogueManager.TryStart(
+                    new DialogueSessionRequest(
+                        dialogueId,
+                        DialogueFormat.UI,
+                        DialoguePriority.Story));
+
+                if (!result.Success)
+                {
+                    throw new InvalidOperationException(
+                        $"Failed to start dialogue '{dialogueId}'. " +
+                        $"Reason: {result.Failure}.");
+                }
+
+                activeSession = result.Session;
+
+                inputRouter.BindRunner(activeSession.Runner);
             }
             catch
             {
                 isActive = false;
-                dialogueRunner.DialogueEnded -= OnDialogueEnded;
+
+                dialogueManager.SessionEnded -= OnSessionEnded;
+
+                if (activeSession != null &&
+                    activeSession.State != DialogueSessionState.Ended)
+                {
+                    dialogueManager.EndSession(
+                        activeSession,
+                        DialogueEndReason.Cancelled);
+                }
+
+                activeSession = null;
+
                 throw;
             }
 
@@ -83,21 +119,31 @@ namespace ChainSawLeg.Application
         {
             isActive = false;
 
-            dialogueRunner.DialogueEnded -= OnDialogueEnded;
+            dialogueManager.SessionEnded -= OnSessionEnded;
 
-            if (dialogueRunner.CurrentDialogue == null)
+            if (routerRegistry.HasRouter)
+                routerRegistry.GetRequired().UnbindRunner();
+
+            if (activeSession != null &&
+                activeSession.State != DialogueSessionState.Ended)
             {
-                dialogueRunner.Stop();
+                dialogueManager.EndSession(
+                    activeSession,
+                    DialogueEndReason.Cancelled);
             }
 
+            activeSession = null;
             dialogueId = null;
 
             return UniTask.CompletedTask;
         }
 
-        private void OnDialogueEnded(Dialogue dialogue)
+        private void OnSessionEnded(DialogueSession session)
         {
             if (!isActive)
+                return;
+
+            if (session != activeSession)
                 return;
 
             ClosePhaseAsync().Forget();
@@ -107,13 +153,16 @@ namespace ChainSawLeg.Application
         {
             if (!isActive)
                 return;
-            
+
             if (!gameStateMachine.IsTopOverlay<DialoguePhase>())
                 return;
-            
+
             await dialogueViewRegistry.Get().HideAnimatedAsync();
-            
+
             if (!isActive)
+                return;
+
+            if (!gameStateMachine.IsTopOverlay<DialoguePhase>())
                 return;
 
             await gameStateMachine.PopOverlay();

@@ -72,6 +72,9 @@ namespace ChainSawLeg.Composition
             Container.Bind<DialogueViewRegistry>()
                 .AsSingle();
 
+            Container.Bind<DialogueInputRouterRegistry>()
+                .AsSingle();
+
             Container.Bind<IntroSequenceService>()
                 .AsSingle();
         }

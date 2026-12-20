@@ -1,4 +1,5 @@
 
+using System;
 using System.Collections.Generic;
 using ChainSawLeg.Game.Shared;
 using UnityEngine;
@@ -16,11 +17,11 @@ namespace ChainSawLeg.Features.Dialogue
         private DialogueNode currentNode;
 
         private bool isInitialized;
-        private bool isSubscribed;
+        private bool isRunnerSubscribed;
+        private bool isLanguageSubscribed;
 
         public void Initialize(
             IGameInputService inputService,
-            IDialogueRunner dialogueRunner,
             DialogueUI_RPG dialogueUI,
             ILocalizationService localizationService,
             ILanguageService languageService)
@@ -28,15 +29,53 @@ namespace ChainSawLeg.Features.Dialogue
             if (isInitialized)
                 return;
 
-            this.inputService = inputService;
-            this.dialogueRunner = dialogueRunner;
-            this.dialogueUI = dialogueUI;
-            this.localizationService = localizationService;
-            this.languageService = languageService;
+            this.inputService = inputService
+                ?? throw new ArgumentNullException(nameof(inputService));
+
+            this.dialogueUI = dialogueUI
+                ?? throw new ArgumentNullException(nameof(dialogueUI));
+
+            this.localizationService = localizationService
+                ?? throw new ArgumentNullException(nameof(localizationService));
+
+            this.languageService = languageService
+                ?? throw new ArgumentNullException(nameof(languageService));
 
             isInitialized = true;
 
             Subscribe();
+        }
+
+        public void BindRunner(IDialogueRunner runner)
+        {
+            if (!isInitialized)
+            {
+                throw new InvalidOperationException(
+                    "DialogueInputRouter must be initialized before binding a runner.");
+            }
+
+            if (runner == null)
+                throw new ArgumentNullException(nameof(runner));
+
+            if (dialogueRunner == runner)
+                return;
+
+            UnsubscribeRunner();
+
+            dialogueRunner = runner;
+
+            if (isActiveAndEnabled)
+                SubscribeRunner();
+
+            SynchronizeWithRunner();
+        }
+
+        public void UnbindRunner()
+        {
+            UnsubscribeRunner();
+
+            dialogueRunner = null;
+            currentNode = null;
         }
 
         private void OnEnable()
@@ -51,35 +90,82 @@ namespace ChainSawLeg.Features.Dialogue
 
         private void Subscribe()
         {
-            if (!isInitialized || !isActiveAndEnabled || isSubscribed)
+            if (!isInitialized || !isActiveAndEnabled)
                 return;
+
+            if (!isLanguageSubscribed)
+            {
+                languageService.LanguageChanged += OnLanguageChanged;
+                isLanguageSubscribed = true;
+            }
+
+            if (dialogueRunner != null)
+            {
+                SubscribeRunner();
+                SynchronizeWithRunner();
+            }
+        }
+
+        private void Unsubscribe()
+        {
+            UnsubscribeRunner();
+
+            if (isLanguageSubscribed)
+            {
+                languageService.LanguageChanged -= OnLanguageChanged;
+                isLanguageSubscribed = false;
+            }
+        }
+
+        private void SubscribeRunner()
+        {
+            if (dialogueRunner == null ||
+                !isActiveAndEnabled ||
+                isRunnerSubscribed)
+            {
+                return;
+            }
 
             dialogueRunner.NodeChanged += OnNodeChanged;
             dialogueRunner.DialogueEnded += OnDialogueEnded;
             dialogueRunner.DialogueStarted += OnDialogueStarted;
 
-            languageService.LanguageChanged += OnLanguageChanged;
-
-            isSubscribed = true;
+            isRunnerSubscribed = true;
         }
 
-        private void Unsubscribe()
+        private void UnsubscribeRunner()
         {
-            if (!isSubscribed)
+            if (!isRunnerSubscribed || dialogueRunner == null)
                 return;
 
             dialogueRunner.NodeChanged -= OnNodeChanged;
             dialogueRunner.DialogueEnded -= OnDialogueEnded;
             dialogueRunner.DialogueStarted -= OnDialogueStarted;
 
-            languageService.LanguageChanged -= OnLanguageChanged;
+            isRunnerSubscribed = false;
+        }
 
-            isSubscribed = false;
+        private void SynchronizeWithRunner()
+        {
+            if (dialogueRunner == null)
+                return;
+
+            Dialogue dialogue = dialogueRunner.CurrentDialogue;
+
+            if (dialogue == null)
+                return;
+
+            dialogueUI.BeginDialogue(dialogue);
+
+            currentNode = dialogueRunner.CurrentNode;
+
+            if (currentNode != null)
+                DisplayCurrentNode();
         }
 
         private void Update()
         {
-            if (!isInitialized)
+            if (!isInitialized || dialogueRunner == null)
                 return;
 
             switch (dialogueRunner.State)
@@ -152,19 +238,20 @@ namespace ChainSawLeg.Features.Dialogue
         private void OnNodeChanged(DialogueNode node)
         {
             currentNode = node;
-
             DisplayCurrentNode();
         }
 
         private void OnDialogueEnded(Dialogue dialogue)
         {
             currentNode = null;
-            dialogueUI.Hide();
+
+            // Не вызываем dialogueUI.Hide() здесь.
+            // Закрытием UI и его анимацией теперь управляет DialoguePhase.
         }
 
         private void OnLanguageChanged(string language)
         {
-            if (currentNode == null)
+            if (currentNode == null || dialogueRunner == null)
                 return;
 
             if (dialogueRunner.State != DialogueRuntimeState.AwaitingInput &&

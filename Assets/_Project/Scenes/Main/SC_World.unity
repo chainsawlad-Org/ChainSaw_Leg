@@ -1230,7 +1230,7 @@ Transform:
   m_GameObject: {fileID: 912595020}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 79.13119, y: -5.4956207, z: 0}
+  m_LocalPosition: {x: 79.27, y: -5.14, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -2481,7 +2481,7 @@ Transform:
   m_GameObject: {fileID: 1219964089}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 7.99, y: -3.22, z: 0}
+  m_LocalPosition: {x: 11.2, y: -1.71, z: 0}
   m_LocalScale: {x: 2.1940908, y: 2.0548406, z: 1.3841971}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -4865,7 +4865,7 @@ Transform:
   m_GameObject: {fileID: 2105037962}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalPosition: {x: 0.08, y: 0.07, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 1
   m_Children: []
@@ -5688,6 +5688,14 @@ PrefabInstance:
       propertyPath: nextRoom
       value: 
       objectReference: {fileID: 1114578763}
+    - target: {fileID: 3218112703080191973, guid: ecb53b18fd5edb94eb7cbe4e1de2afff, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -4.1
+      objectReference: {fileID: 0}
+    - target: {fileID: 3218112703080191973, guid: ecb53b18fd5edb94eb7cbe4e1de2afff, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: -10.33
+      objectReference: {fileID: 0}
     - target: {fileID: 7305018664247505513, guid: ecb53b18fd5edb94eb7cbe4e1de2afff, type: 3}
       propertyPath: m_Name
       value: DiningRoom
@@ -5882,6 +5890,14 @@ PrefabInstance:
       propertyPath: nextRoom
       value: 
       objectReference: {fileID: 1345156035}
+    - target: {fileID: 6232626032550791270, guid: bbd09b1d4a6dbd34784fb564e2aa8203, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 30.9
+      objectReference: {fileID: 0}
+    - target: {fileID: 6232626032550791270, guid: bbd09b1d4a6dbd34784fb564e2aa8203, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 9.02
+      objectReference: {fileID: 0}
     - target: {fileID: 7541690221953005154, guid: bbd09b1d4a6dbd34784fb564e2aa8203, type: 3}
       propertyPath: nextRoom
       value: 

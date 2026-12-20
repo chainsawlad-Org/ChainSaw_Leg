@@ -25,7 +25,10 @@ namespace ChainSawLeg.Composition
             Container.BindInterfacesAndSelfTo<DialogueOutcomeExecutor>()
                 .AsSingle();
 
-            Container.BindInterfacesAndSelfTo<DialogueRunner>()
+            Container.BindInterfacesAndSelfTo<DialogueRunnerFactory>()
+                .AsSingle();
+
+            Container.BindInterfacesAndSelfTo<DialogueManager>()
                 .AsSingle();
         }
     }
