@@ -261,6 +261,7 @@ MonoBehaviour:
   dialogueText: {fileID: 8473193002531783137}
   bubbleTail: {fileID: 3735793881462448046}
   positionOffset: {x: 0, y: 2, z: 0}
+  charactersPerSecond: 1
 --- !u!1 &6395498976748642174
 GameObject:
   m_ObjectHideFlags: 0

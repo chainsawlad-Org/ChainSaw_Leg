@@ -16,6 +16,7 @@ namespace ChainSawLeg.Composition
         [SerializeField] private ExplorationPlayerStateAdapter playerStateAdapter;
         [SerializeField] private PlayerMovement playerMovement;
         [SerializeField] private DialogueInputRouter dialogueInputRouter;
+        [SerializeField] private DialogueBubbleInputRouter dialogueBubbleInputRouter;
         [SerializeField] private ExplorationCheckpointTrigger[] checkpointTriggers;
         [SerializeField] private EnemyFlySpawner enemyFlySpawner;
         [SerializeField] private GarbageTrigger garbageTrigger;
@@ -42,6 +43,16 @@ namespace ChainSawLeg.Composition
 
             Container.Bind<DialogueInputRouter>()
                 .FromInstance(dialogueInputRouter)
+                .AsSingle();
+
+            if (dialogueBubbleInputRouter == null)
+            {
+                throw new InvalidOperationException(
+                    "World dialogue bubble input router is not assigned.");
+            }
+
+            Container.Bind<DialogueBubbleInputRouter>()
+                .FromInstance(dialogueBubbleInputRouter)
                 .AsSingle();
 
             if (playerMovement == null)
@@ -101,6 +112,10 @@ namespace ChainSawLeg.Composition
 
 
             Container.BindInterfacesTo<DialogueInputRouterInitializer>()
+                .AsSingle()
+                .NonLazy();
+
+            Container.BindInterfacesTo<DialogueBubbleInputRouterInitializer>()
                 .AsSingle()
                 .NonLazy();
 

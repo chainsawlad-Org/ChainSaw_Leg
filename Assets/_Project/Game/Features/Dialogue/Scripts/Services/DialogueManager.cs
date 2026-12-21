@@ -291,9 +291,17 @@ namespace ChainSawLeg.Features.Dialogue
             IDialogueRunner runner = runnerFactory.Create();
 
             InputBlockChannels blockedChannels =
-                request.Priority == DialoguePriority.Story
-                    ? InputBlockChannels.Gameplay
-                    : InputBlockChannels.None;
+                request.Priority switch
+                {
+                    DialoguePriority.Story =>
+                        InputBlockChannels.Gameplay,
+
+                    DialoguePriority.Player
+                        when request.Format == DialogueFormat.Bubble =>
+                        InputBlockChannels.Interact,
+
+                    _ => InputBlockChannels.None
+                };
 
             DialogueSession session = new DialogueSession(
                 Guid.NewGuid().ToString("N"),

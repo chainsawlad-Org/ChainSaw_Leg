@@ -7,7 +7,7 @@ using Zenject;
 
 namespace ChainSawLeg.Composition
 {
-    public sealed class BubbleDialoguePresenter : MonoBehaviour
+    public sealed class BubbleDialoguePresenter : MonoBehaviour, IBubbleDialogueTextProgress
     {
         [Header("References")]
         [SerializeField]
@@ -22,6 +22,9 @@ namespace ChainSawLeg.Composition
 
         private bool isInitialized;
         private bool isSubscribed;
+
+        public bool IsTyping =>
+    currentBubble != null && currentBubble.IsTyping;
 
         [Inject]
         public void Construct(
@@ -111,6 +114,12 @@ namespace ChainSawLeg.Composition
             currentSession = null;
 
             HideBubble();
+        }
+
+        public void CompleteTyping()
+        {
+            if (currentBubble != null)
+                currentBubble.CompleteTyping();
         }
 
         private void OnNodeChanged(DialogueNode node)

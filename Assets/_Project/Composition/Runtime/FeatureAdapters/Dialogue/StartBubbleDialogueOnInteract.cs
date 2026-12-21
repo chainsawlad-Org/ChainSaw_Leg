@@ -12,14 +12,17 @@ namespace ChainSawLeg.Application
 
         private IDialogueManager dialogueManager;
         private BubbleDialoguePresenter bubbleDialoguePresenter;
+        private DialogueBubbleInputRouterRegistry routerRegistry;
 
         [Inject]
         public void Construct(
             IDialogueManager dialogueManager,
-            BubbleDialoguePresenter bubbleDialoguePresenter)
+            BubbleDialoguePresenter bubbleDialoguePresenter,
+            DialogueBubbleInputRouterRegistry routerRegistry)
         {
             this.dialogueManager = dialogueManager;
             this.bubbleDialoguePresenter = bubbleDialoguePresenter;
+            this.routerRegistry = routerRegistry;
         }
 
         public void StartDialogue()
@@ -50,6 +53,10 @@ namespace ChainSawLeg.Application
             }
 
             bubbleDialoguePresenter.BindSession(result.Session);
+
+            routerRegistry
+                .GetRequired()
+                .BindRunner(result.Session.Runner);
         }
     }
 }

@@ -80,6 +80,9 @@ namespace ChainSawLeg.Composition
             Container.Bind<DialogueInputRouterRegistry>()
                 .AsSingle();
 
+            Container.Bind<DialogueBubbleInputRouterRegistry>()
+                .AsSingle();
+
             Container.Bind<IntroSequenceService>()
                 .AsSingle();
         }
