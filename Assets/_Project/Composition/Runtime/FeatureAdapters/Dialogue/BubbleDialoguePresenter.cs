@@ -1,7 +1,7 @@
 using ChainSawLeg.Features.Dialogue;
 using ChainSawLeg.Game.Shared;
 using ChainSawLeg.UI;
-using ChainSawLeg.UI.Features.Dialogue.Bubble;
+using ChainSawLeg.UI.Features.Dialogue;
 using UnityEngine;
 using Zenject;
 

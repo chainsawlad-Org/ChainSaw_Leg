@@ -1,7 +1,7 @@
 using TMPro;
 using UnityEngine;
 
-namespace ChainSawLeg.UI.Features.Dialogue.Bubble
+namespace ChainSawLeg.UI.Features.Dialogue
 {
     public sealed class DialogueUI_Bubble : MonoBehaviour
     {
