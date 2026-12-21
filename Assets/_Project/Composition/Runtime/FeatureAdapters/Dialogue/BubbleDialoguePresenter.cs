@@ -94,8 +94,6 @@ namespace ChainSawLeg.Composition
             currentSession.Runner.NodeChanged += OnNodeChanged;
             currentSession.Runner.DialogueEnded += OnDialogueEnded;
 
-            // DialogueManager запускает Runner до возврата сессии.
-            // Поэтому первая реплика могла появиться до подписки.
             if (currentSession.Runner.CurrentNode != null)
             {
                 ShowNode(currentSession.Runner.CurrentNode);
@@ -128,8 +126,8 @@ namespace ChainSawLeg.Composition
                 return;
             }
 
-            // Пока отображаем только обычные реплики.
-            // Choices и остальные типы добавим отдельно.
+            // Only displaying regular dialogue lines for now.
+            // Choices and other types will be added separately.
             if (node.Type != DialogueNodeType.Line)
             {
                 HideBubble();
@@ -137,8 +135,8 @@ namespace ChainSawLeg.Composition
             }
 
             if (!speakerRegistry.TryGetSpeaker(
-                    node.SpeakerId,
-                    out Transform speaker))
+                node.SpeakerId,
+                out Transform speaker))
             {
                 Debug.LogError(
                     $"[BubbleDialoguePresenter] Speaker '{node.SpeakerId}' was not found.",
@@ -147,6 +145,22 @@ namespace ChainSawLeg.Composition
                 HideBubble();
                 return;
             }
+
+            DialogueSpeaker dialogueSpeaker =
+                speaker.GetComponent<DialogueSpeaker>();
+
+            if (dialogueSpeaker == null)
+            {
+                Debug.LogError(
+                    $"[BubbleDialoguePresenter] DialogueSpeaker component not found on '{speaker.name}'.",
+                    speaker);
+
+                HideBubble();
+                return;
+            }
+
+            Transform dialogueAnchor = dialogueSpeaker.DialogueAnchor;
+
 
             if (!localizationService.TryGetText(
                     node.TextKey,
@@ -171,10 +185,10 @@ namespace ChainSawLeg.Composition
                     return;
                 }
 
-                currentBubble = Instantiate(bubblePrefab);
+                currentBubble = Instantiate(bubblePrefab, dialogueAnchor, false);
             }
 
-            currentBubble.SetTarget(speaker);
+            currentBubble.SetTarget(dialogueAnchor);
             currentBubble.Show(localizedText);
         }
 

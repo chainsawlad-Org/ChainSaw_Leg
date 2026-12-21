@@ -7,6 +7,11 @@ namespace ChainSawLeg.Features.Dialogue
         [SerializeField]
         private string speakerId;
 
+        [SerializeField]
+        private Transform dialogueAnchor;
+
         public string SpeakerId => speakerId;
+
+        public Transform DialogueAnchor => dialogueAnchor != null ? dialogueAnchor : transform;
     }
 }

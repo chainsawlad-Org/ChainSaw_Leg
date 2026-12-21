@@ -15,12 +15,22 @@ namespace ChainSawLeg.UI.Features.Dialogue.Bubble
 
         private Transform target;
 
+        private Vector3 tailInitialPosition;
+
+        private void Awake()
+        {
+            if (bubbleTail != null)
+                tailInitialPosition = bubbleTail.localPosition;
+        }
+
         private void LateUpdate()
         {
-            if (target == null)
+            if (target == null || bubbleTail == null)
                 return;
 
-            transform.position = target.position + positionOffset;
+            Vector3 offset = target.position - bubbleTail.position;
+
+            transform.position += offset;
         }
 
         public void Show(string text)
