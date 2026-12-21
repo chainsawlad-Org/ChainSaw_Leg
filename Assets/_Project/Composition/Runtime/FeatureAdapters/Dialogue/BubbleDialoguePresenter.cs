@@ -1,13 +1,15 @@
+
 using ChainSawLeg.Features.Dialogue;
 using ChainSawLeg.Game.Shared;
 using ChainSawLeg.UI;
-using ChainSawLeg.UI.Features.Dialogue;
 using UnityEngine;
 using Zenject;
 
 namespace ChainSawLeg.Composition
 {
-    public sealed class BubbleDialoguePresenter : MonoBehaviour, IBubbleDialogueTextProgress
+    public sealed class BubbleDialoguePresenter :
+        MonoBehaviour,
+        IBubbleDialogueTextProgress
     {
         [Header("References")]
         [SerializeField]
@@ -24,7 +26,10 @@ namespace ChainSawLeg.Composition
         private bool isSubscribed;
 
         public bool IsTyping =>
-    currentBubble != null && currentBubble.IsTyping;
+            currentBubble != null && currentBubble.IsTyping;
+
+        public bool HasNextPage =>
+            currentBubble != null && currentBubble.HasNextPage;
 
         [Inject]
         public void Construct(
@@ -122,6 +127,12 @@ namespace ChainSawLeg.Composition
                 currentBubble.CompleteTyping();
         }
 
+        public void ShowNextPage()
+        {
+            if (currentBubble != null)
+                currentBubble.ShowNextPage();
+        }
+
         private void OnNodeChanged(DialogueNode node)
         {
             ShowNode(node);
@@ -136,7 +147,6 @@ namespace ChainSawLeg.Composition
             }
 
             // Only displaying regular dialogue lines for now.
-            // Choices and other types will be added separately.
             if (node.Type != DialogueNodeType.Line)
             {
                 HideBubble();
@@ -170,10 +180,9 @@ namespace ChainSawLeg.Composition
 
             Transform dialogueAnchor = dialogueSpeaker.DialogueAnchor;
 
-
             if (!localizationService.TryGetText(
-                    node.TextKey,
-                    out string localizedText))
+                node.TextKey,
+                out string localizedText))
             {
                 Debug.LogError(
                     $"[BubbleDialoguePresenter] Localization key '{node.TextKey}' was not found.",
@@ -194,7 +203,8 @@ namespace ChainSawLeg.Composition
                     return;
                 }
 
-                currentBubble = Instantiate(bubblePrefab, dialogueAnchor, false);
+                currentBubble =
+                    Instantiate(bubblePrefab, dialogueAnchor, false);
             }
 
             currentBubble.SetTarget(dialogueAnchor);
@@ -210,9 +220,7 @@ namespace ChainSawLeg.Composition
                 currentSession.Runner.CurrentNode;
 
             if (currentNode != null)
-            {
                 ShowNode(currentNode);
-            }
         }
 
         private void OnDialogueEnded(Dialogue dialogue)

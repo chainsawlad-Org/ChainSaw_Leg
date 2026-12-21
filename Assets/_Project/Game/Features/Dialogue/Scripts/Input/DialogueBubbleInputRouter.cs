@@ -101,6 +101,8 @@ namespace ChainSawLeg.Features.Dialogue
             HandleConfirmation();
         }
 
+
+
         private void HandleConfirmation()
         {
             if (!inputService.UiSubmitPressed)
@@ -114,8 +116,16 @@ namespace ChainSawLeg.Features.Dialogue
                 return;
             }
 
+            if (bubbleTextProgress.HasNextPage)
+            {
+                bubbleTextProgress.ShowNextPage();
+                return;
+            }
+
             dialogueRunner.Continue();
         }
+
+
 
         private void OnDialogueEnded(Dialogue dialogue)
         {

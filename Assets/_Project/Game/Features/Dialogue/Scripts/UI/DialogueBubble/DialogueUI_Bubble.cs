@@ -1,8 +1,10 @@
+
 using System.Collections;
+using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
 
-namespace ChainSawLeg.UI.Features.Dialogue
+namespace ChainSawLeg.Features.Dialogue
 {
     public sealed class DialogueUI_Bubble : MonoBehaviour
     {
@@ -12,7 +14,9 @@ namespace ChainSawLeg.UI.Features.Dialogue
         [SerializeField] private RectTransform bubbleTail;
 
         [Header("Position")]
-        [SerializeField] private Vector3 positionOffset = new Vector3(0f, 2f, 0f);
+        [SerializeField]
+        private Vector3 positionOffset =
+            new Vector3(0f, 2f, 0f);
 
         [Header("Typewriter")]
         [SerializeField] private float charactersPerSecond = 40f;
@@ -20,15 +24,14 @@ namespace ChainSawLeg.UI.Features.Dialogue
         private Transform target;
         private Coroutine typingCoroutine;
 
-        private Vector3 tailInitialPosition;
+        private readonly List<string> pages = new List<string>();
+
+        private int currentPageIndex;
 
         public bool IsTyping { get; private set; }
 
-        private void Awake()
-        {
-            if (bubbleTail != null)
-                tailInitialPosition = bubbleTail.localPosition;
-        }
+        public bool HasNextPage =>
+            currentPageIndex < pages.Count - 1;
 
         private void LateUpdate()
         {
@@ -46,10 +49,26 @@ namespace ChainSawLeg.UI.Features.Dialogue
 
             StopTyping();
 
-            dialogueText.text = text;
-            dialogueText.maxVisibleCharacters = 0;
+            pages.Clear();
 
-            typingCoroutine = StartCoroutine(TypeText());
+            pages.AddRange(
+                BubbleDialogueTextPaginator.CreatePages(
+                    dialogueText,
+                    text));
+
+            currentPageIndex = 0;
+
+            ShowPage();
+        }
+
+        public void ShowNextPage()
+        {
+            if (!HasNextPage || IsTyping)
+                return;
+
+            currentPageIndex++;
+
+            ShowPage();
         }
 
         public void CompleteTyping()
@@ -59,14 +78,21 @@ namespace ChainSawLeg.UI.Features.Dialogue
 
             StopTyping();
 
-            dialogueText.maxVisibleCharacters = dialogueText.textInfo.characterCount;
+            dialogueText.ForceMeshUpdate();
+
+            dialogueText.maxVisibleCharacters =
+                dialogueText.textInfo.characterCount;
         }
 
         public void Hide()
         {
             StopTyping();
 
+            pages.Clear();
+            currentPageIndex = 0;
+
             target = null;
+
             gameObject.SetActive(false);
         }
 
@@ -80,11 +106,28 @@ namespace ChainSawLeg.UI.Features.Dialogue
             transform.position = worldPosition;
         }
 
+        private void ShowPage()
+        {
+            if (pages.Count == 0)
+                return;
+
+            StopTyping();
+
+            dialogueText.text = pages[currentPageIndex];
+
+            dialogueText.maxVisibleCharacters = 0;
+
+            dialogueText.ForceMeshUpdate();
+
+            typingCoroutine = StartCoroutine(TypeText());
+        }
+
         private IEnumerator TypeText()
         {
             dialogueText.ForceMeshUpdate();
 
-            int characterCount = dialogueText.textInfo.characterCount;
+            int characterCount =
+                dialogueText.textInfo.characterCount;
 
             if (characterCount == 0)
             {
@@ -94,9 +137,11 @@ namespace ChainSawLeg.UI.Features.Dialogue
             }
 
             IsTyping = true;
+
             dialogueText.maxVisibleCharacters = 0;
 
-            float delay = 1f / Mathf.Max(1f, charactersPerSecond);
+            float delay =
+                1f / Mathf.Max(1f, charactersPerSecond);
 
             for (int i = 1; i <= characterCount; i++)
             {
