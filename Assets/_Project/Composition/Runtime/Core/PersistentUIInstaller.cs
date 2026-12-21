@@ -12,6 +12,9 @@ namespace ChainSawLeg.Composition
         [SerializeField] private Transform uiRoot;
         [SerializeField] private DialogueUI_RPG dialogueUI;
 
+        [SerializeField]
+        private BubbleDialoguePresenter bubbleDialoguePresenter;
+
         public override void InstallBindings()
         {
             Container.Bind<PersistentUIViewRegistry>()
@@ -52,6 +55,18 @@ namespace ChainSawLeg.Composition
             Container.Bind<DialogueUI_RPG>()
                 .FromInstance(dialogueUI)
                 .AsSingle();
+
+            if (bubbleDialoguePresenter == null)
+            {
+                throw new System.InvalidOperationException(
+                    "Bubble dialogue presenter is not assigned.");
+            }
+
+            Container.Bind<BubbleDialoguePresenter>()
+                .FromInstance(bubbleDialoguePresenter)
+                .AsSingle();
+
+            Container.QueueForInject(bubbleDialoguePresenter);
 
             Container.BindInterfacesTo<DialogueViewInitializer>()
                 .AsSingle();

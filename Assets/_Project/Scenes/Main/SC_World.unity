@@ -2054,6 +2054,7 @@ GameObject:
   - component: {fileID: 1157121971}
   - component: {fileID: 1157121974}
   - component: {fileID: 1157121975}
+  - component: {fileID: 1157121976}
   m_Layer: 0
   m_Name: Player
   m_TagString: Player
@@ -2279,6 +2280,19 @@ CapsuleCollider2D:
   m_Offset: {x: 0, y: -1.25}
   m_Size: {x: 1, y: 0.5}
   m_Direction: 1
+--- !u!114 &1157121976
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1157121958}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bc698f04284fe4951973b7839278702c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: ChainSawLeg.Features.Dialogue.Runtime::ChainSawLeg.Features.Dialogue.DialogueSpeaker
+  speakerId: misty
 --- !u!1 &1195533870
 GameObject:
   m_ObjectHideFlags: 0
@@ -2406,6 +2420,7 @@ GameObject:
   - component: {fileID: 1219964093}
   - component: {fileID: 1219964092}
   - component: {fileID: 1219964095}
+  - component: {fileID: 1219964096}
   m_Layer: 6
   m_Name: Guard
   m_TagString: Untagged
@@ -2591,6 +2606,19 @@ MonoBehaviour:
   m_EditorClassIdentifier: ChainSawLeg.Composition.Runtime::ChainSawLeg.Composition.WorldQuestProgressionController
   requiredDialogueId: guard_intro
   questId: world_unlock_second_floor
+--- !u!114 &1219964096
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1219964089}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bc698f04284fe4951973b7839278702c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: ChainSawLeg.Features.Dialogue.Runtime::ChainSawLeg.Features.Dialogue.DialogueSpeaker
+  speakerId: guard
 --- !u!1 &1231605596
 GameObject:
   m_ObjectHideFlags: 0
@@ -4137,9 +4165,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c7c10e29d56f24ca89129b5f15096e57, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DialogueUI_Bubble
-  root: {fileID: 1903723578}
-  text: {fileID: 715908402}
-  offset: {x: 1, y: 1.5, z: 0}
+  bubbleBackground: {fileID: 0}
+  dialogueText: {fileID: 0}
+  bubbleTail: {fileID: 0}
+  positionOffset: {x: 0, y: 2, z: 0}
 --- !u!1 &1916708957
 GameObject:
   m_ObjectHideFlags: 0

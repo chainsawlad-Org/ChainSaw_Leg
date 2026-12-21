@@ -3,7 +3,7 @@ using UnityEngine;
 
 namespace ChainSawLeg.UI.Features.Dialogue.Bubble
 {
-    public sealed class DialogueBubbleView : MonoBehaviour
+    public sealed class DialogueUI_Bubble : MonoBehaviour
     {
         [Header("References")]
         [SerializeField] private RectTransform bubbleBackground;
