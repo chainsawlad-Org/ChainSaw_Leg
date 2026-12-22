@@ -206,7 +206,7 @@ MonoBehaviour:
   m_VertexBufferAutoSizeReduction: 0
   m_useMaxVisibleDescender: 1
   m_pageToDisplay: 1
-  m_margin: {x: -0.000076296106, y: 0.58006287, z: 0, w: 0.86990356}
+  m_margin: {x: -1.18927, y: -0.42617798, z: -2.0124054, w: -0.50216675}
   m_isUsingLegacyAnimationComponent: 0
   m_isVolumetricText: 0
   m_hasFontAssetChanged: 0
@@ -260,7 +260,11 @@ MonoBehaviour:
   bubbleBackground: {fileID: 6876138143749487948}
   dialogueText: {fileID: 8473193002531783137}
   bubbleTail: {fileID: 3735793881462448046}
-  positionOffset: {x: 0, y: 2, z: 0}
+  positionOffset: {x: 0, y: 0.1, z: 0}
+  minBubbleSize: {x: 20, y: 12}
+  maxBubbleSize: {x: 72, y: 26}
+  horizontalPadding: 4
+  verticalPadding: 2.5
   charactersPerSecond: 15
 --- !u!1 &6395498976748642174
 GameObject:
@@ -299,7 +303,7 @@ RectTransform:
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 0, y: 0}
   m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 50, y: 15}
+  m_SizeDelta: {x: 55, y: 20}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!223 &7723958413714944182
 Canvas:
@@ -432,7 +436,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   m_Sprite: {fileID: -5712959122012955994, guid: 59c6676cf5c5a4a3198a7cb8715e7a0a, type: 3}
-  m_Type: 0
+  m_Type: 1
   m_PreserveAspect: 0
   m_FillCenter: 1
   m_FillMethod: 4
@@ -440,4 +444,4 @@ MonoBehaviour:
   m_FillClockwise: 1
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
-  m_PixelsPerUnitMultiplier: 1
+  m_PixelsPerUnitMultiplier: 10

@@ -18,10 +18,24 @@ namespace ChainSawLeg.Features.Dialogue
         private Vector3 positionOffset =
             new Vector3(0f, 2f, 0f);
 
+        [Header("Bubble Size")]
+        [SerializeField]
+        private Vector2 minBubbleSize =
+            new Vector2(16f, 10f);
+
+        [SerializeField]
+        private Vector2 maxBubbleSize =
+            new Vector2(66f, 24f);
+
+        [SerializeField] private float horizontalPadding = 3f;
+        [SerializeField] private float verticalPadding = 2f;
+
         [Header("Typewriter")]
         [SerializeField] private float charactersPerSecond = 40f;
 
         private Transform target;
+        private RectTransform canvasRect;
+
         private Coroutine typingCoroutine;
 
         private readonly List<string> pages = new List<string>();
@@ -33,12 +47,21 @@ namespace ChainSawLeg.Features.Dialogue
         public bool HasNextPage =>
             currentPageIndex < pages.Count - 1;
 
+        private void Awake()
+        {
+            canvasRect = bubbleBackground.parent as RectTransform;
+        }
+
         private void LateUpdate()
         {
             if (target == null || bubbleTail == null)
                 return;
 
-            Vector3 offset = target.position - bubbleTail.position;
+            Vector3 targetPosition =
+                target.position + positionOffset;
+
+            Vector3 offset =
+                targetPosition - bubbleTail.position;
 
             transform.position += offset;
         }
@@ -50,6 +73,8 @@ namespace ChainSawLeg.Features.Dialogue
             StopTyping();
 
             pages.Clear();
+
+            SetMaximumLayout();
 
             pages.AddRange(
                 BubbleDialogueTextPaginator.CreatePages(
@@ -106,6 +131,92 @@ namespace ChainSawLeg.Features.Dialogue
             transform.position = worldPosition;
         }
 
+        private void SetMaximumLayout()
+        {
+            if (canvasRect == null)
+                return;
+
+            ApplyBubbleSize(maxBubbleSize);
+        }
+
+        private void ResizeBubbleForText()
+        {
+            if (canvasRect == null)
+                return;
+
+            float maxTextWidth =
+                maxBubbleSize.x - horizontalPadding * 2f;
+
+            float maxTextHeight =
+                maxBubbleSize.y - verticalPadding * 2f;
+
+            Vector2 unconstrainedSize =
+                dialogueText.GetPreferredValues(
+                    Mathf.Infinity,
+                    Mathf.Infinity);
+
+            float textWidth = Mathf.Clamp(
+                unconstrainedSize.x,
+                minBubbleSize.x - horizontalPadding * 2f,
+                maxTextWidth);
+
+            Vector2 preferredSize =
+                dialogueText.GetPreferredValues(
+                    textWidth,
+                    Mathf.Infinity);
+
+            float textHeight = Mathf.Clamp(
+                preferredSize.y,
+                0f,
+                maxTextHeight);
+
+            float bubbleWidth = Mathf.Clamp(
+                textWidth + horizontalPadding * 2f,
+                minBubbleSize.x,
+                maxBubbleSize.x);
+
+            float bubbleHeight = Mathf.Clamp(
+                textHeight + verticalPadding * 2f,
+                minBubbleSize.y,
+                maxBubbleSize.y);
+
+            ApplyBubbleSize(
+                new Vector2(bubbleWidth, bubbleHeight));
+
+            Debug.Log(
+                $"[Bubble] Text: {dialogueText.text}\n" +
+                $"Preferred: {preferredSize}\n" +
+                $"Lines: {dialogueText.textInfo.lineCount}\n" +
+                $"Canvas: {canvasRect.rect.size}\n" +
+                $"Background: {bubbleBackground.rect.size}\n" +
+                $"Text Rect: {dialogueText.rectTransform.rect.size}");
+        }
+
+        private void ApplyBubbleSize(Vector2 size)
+        {
+            canvasRect.sizeDelta = size;
+
+            bubbleBackground.anchorMin = Vector2.zero;
+            bubbleBackground.anchorMax = Vector2.one;
+            bubbleBackground.offsetMin = Vector2.zero;
+            bubbleBackground.offsetMax = Vector2.zero;
+
+            RectTransform textRect = dialogueText.rectTransform;
+
+            textRect.anchorMin = new Vector2(0.5f, 0.5f);
+            textRect.anchorMax = new Vector2(0.5f, 0.5f);
+            textRect.pivot = new Vector2(0.5f, 0.5f);
+
+            textRect.sizeDelta = new Vector2(
+                size.x - horizontalPadding * 2f,
+                size.y - verticalPadding * 2f);
+
+            textRect.anchoredPosition = Vector2.zero;
+
+            Canvas.ForceUpdateCanvases();
+            dialogueText.ForceMeshUpdate();
+        }
+
         private void ShowPage()
         {
             if (pages.Count == 0)
@@ -113,7 +224,14 @@ namespace ChainSawLeg.Features.Dialogue
 
             StopTyping();
 
-            dialogueText.text = pages[currentPageIndex];
+            string pageText = pages[currentPageIndex];
+
+            dialogueText.text = pageText;
+            dialogueText.maxVisibleCharacters = int.MaxValue;
+
+            dialogueText.ForceMeshUpdate();
+
+            ResizeBubbleForText();
 
             dialogueText.maxVisibleCharacters = 0;
 

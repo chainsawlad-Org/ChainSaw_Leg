@@ -7,6 +7,8 @@ namespace ChainSawLeg.Features.Dialogue
 {
     public static class BubbleDialogueTextPaginator
     {
+        private const int MaxLinesPerPage = 4;
+
         public static List<string> CreatePages(
             TMP_Text textComponent,
             string text)
@@ -30,100 +32,73 @@ namespace ChainSawLeg.Features.Dialogue
 
                 TMP_TextInfo textInfo = textComponent.textInfo;
 
-                if (textInfo.lineCount == 0)
+                if (textInfo.lineCount <= MaxLinesPerPage)
                 {
                     pages.Add(text);
                     return pages;
                 }
 
-                RectTransform rectTransform =
-                    textComponent.rectTransform;
-
-                Vector4 margins = textComponent.margin;
-
-                float availableHeight =
-                    rectTransform.rect.height -
-                    margins.y -
-                    margins.w;
-
-                if (availableHeight <= 0f)
-                {
-                    pages.Add(text);
-                    return pages;
-                }
-
+                int lineIndex = 0;
                 int pageStartIndex = 0;
-                int pageEndIndex = 0;
 
-                float pageTop = 0f;
-                float pageBottom = 0f;
-
-                bool hasPageContent = false;
-
-                for (int i = 0; i < textInfo.lineCount; i++)
+                while (lineIndex < textInfo.lineCount)
                 {
-                    TMP_LineInfo line = textInfo.lineInfo[i];
+                    int lastLineIndex = Mathf.Min(
+                        lineIndex + MaxLinesPerPage - 1,
+                        textInfo.lineCount - 1);
 
-                    if (line.characterCount == 0)
-                        continue;
+                    TMP_LineInfo lastLine =
+                        textInfo.lineInfo[lastLineIndex];
 
-                    TMP_CharacterInfo firstCharacter =
-                        textInfo.characterInfo[line.firstCharacterIndex];
+                    int maxEndIndex = GetLineEndIndex(
+                        textInfo,
+                        lastLine);
 
-                    TMP_CharacterInfo lastCharacter =
-                        textInfo.characterInfo[line.lastCharacterIndex];
+                    if (maxEndIndex <= pageStartIndex)
+                        break;
 
-                    int lineEndIndex =
-                        lastCharacter.index + lastCharacter.stringLength;
+                    int pageEndIndex = FindSentenceBoundary(
+                        text,
+                        pageStartIndex,
+                        maxEndIndex);
 
-                    float lineTop = line.ascender;
-                    float lineBottom = line.descender;
-
-                    if (!hasPageContent)
+                    if (pageEndIndex <= pageStartIndex)
                     {
-                        pageTop = lineTop;
-                        pageBottom = lineBottom;
-
-                        pageEndIndex = lineEndIndex;
-
-                        hasPageContent = true;
-                        continue;
-                    }
-
-                    float newPageHeight =
-                        pageTop - Mathf.Min(pageBottom, lineBottom);
-
-                    if (newPageHeight > availableHeight)
-                    {
-                        AddPage(
-                            pages,
+                        pageEndIndex = FindWordBoundary(
                             text,
                             pageStartIndex,
-                            pageEndIndex);
-
-                        pageStartIndex = firstCharacter.index;
-
-                        pageTop = lineTop;
-                        pageBottom = lineBottom;
-                        pageEndIndex = lineEndIndex;
+                            maxEndIndex);
                     }
-                    else
-                    {
-                        pageBottom = Mathf.Min(
-                            pageBottom,
-                            lineBottom);
 
-                        pageEndIndex = lineEndIndex;
-                    }
-                }
+                    if (pageEndIndex <= pageStartIndex)
+                        pageEndIndex = maxEndIndex;
 
-                if (hasPageContent)
-                {
                     AddPage(
                         pages,
                         text,
                         pageStartIndex,
                         pageEndIndex);
+
+                    pageStartIndex = pageEndIndex;
+
+                    while (pageStartIndex < text.Length &&
+                           char.IsWhiteSpace(text[pageStartIndex]))
+                    {
+                        pageStartIndex++;
+                    }
+
+                    lineIndex = FindNextLineIndex(
+                        textInfo,
+                        pageStartIndex);
+                }
+
+                if (pageStartIndex < text.Length)
+                {
+                    AddPage(
+                        pages,
+                        text,
+                        pageStartIndex,
+                        text.Length);
                 }
 
                 if (pages.Count == 0)
@@ -142,6 +117,104 @@ namespace ChainSawLeg.Features.Dialogue
             }
         }
 
+        private static int GetLineEndIndex(
+            TMP_TextInfo textInfo,
+            TMP_LineInfo line)
+        {
+            if (line.characterCount <= 0)
+                return 0;
+
+            TMP_CharacterInfo lastCharacter =
+                textInfo.characterInfo[line.lastCharacterIndex];
+
+            return lastCharacter.index +
+                   lastCharacter.stringLength;
+        }
+
+        private static int FindSentenceBoundary(
+            string text,
+            int startIndex,
+            int endIndex)
+        {
+            int result = -1;
+
+            for (int i = startIndex; i < endIndex; i++)
+            {
+                char character = text[i];
+
+                if (character != '.' &&
+                    character != '!' &&
+                    character != '?' &&
+                    character != '…')
+                {
+                    continue;
+                }
+
+                int nextIndex = i + 1;
+
+                while (nextIndex < endIndex &&
+                       IsClosingPunctuation(text[nextIndex]))
+                {
+                    nextIndex++;
+                }
+
+                if (nextIndex >= text.Length ||
+                    char.IsWhiteSpace(text[nextIndex]))
+                {
+                    result = nextIndex;
+                }
+            }
+
+            return result;
+        }
+
+        private static bool IsClosingPunctuation(char character)
+        {
+            return character == '"' ||
+                   character == '\'' ||
+                   character == '»' ||
+                   character == ')' ||
+                   character == ']' ||
+                   character == '}';
+        }
+
+        private static int FindWordBoundary(
+            string text,
+            int startIndex,
+            int endIndex)
+        {
+            int result = -1;
+
+            for (int i = startIndex; i < endIndex; i++)
+            {
+                if (char.IsWhiteSpace(text[i]))
+                    result = i;
+            }
+
+            return result;
+        }
+
+        private static int FindNextLineIndex(
+            TMP_TextInfo textInfo,
+            int pageStartIndex)
+        {
+            for (int i = 0; i < textInfo.lineCount; i++)
+            {
+                TMP_LineInfo line = textInfo.lineInfo[i];
+
+                if (line.characterCount <= 0)
+                    continue;
+
+                TMP_CharacterInfo firstCharacter =
+                    textInfo.characterInfo[line.firstCharacterIndex];
+
+                if (firstCharacter.index >= pageStartIndex)
+                    return i;
+            }
+
+            return textInfo.lineCount;
+        }
+
         private static void AddPage(
             List<string> pages,
             string source,
@@ -154,7 +227,7 @@ namespace ChainSawLeg.Features.Dialogue
             pages.Add(
                 source.Substring(
                     startIndex,
-                    endIndex - startIndex));
+                    endIndex - startIndex).Trim());
         }
     }
 }
