@@ -25,7 +25,7 @@ namespace ChainSawLeg.Features.Minigames
 
         public void StartLevel()
         {
-            coroutine = StartCoroutine(SpawnViruses());
+            //coroutine = StartCoroutine(SpawnViruses());
         }
 
         public void RevertLevel()

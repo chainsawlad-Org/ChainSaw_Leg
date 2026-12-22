@@ -1,0 +1,494 @@
+fileFormatVersion: 2
+guid: e7c5e5c635d6ab54bb483d1af5bd621f
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 8814227837199675316
+    second: antivurus_clean_icon_2__0
+  - first:
+      213: 2477912483370886964
+    second: antivurus_clean_icon_2__1
+  - first:
+      213: -515411688923425926
+    second: antivurus_clean_icon_2__2
+  - first:
+      213: -5946663239366921219
+    second: antivurus_clean_icon_2__3
+  - first:
+      213: -8624484795020259012
+    second: antivurus_clean_icon_2__4
+  - first:
+      213: 2507464716422283795
+    second: antivurus_clean_icon_2__5
+  - first:
+      213: -3880529450491719639
+    second: antivurus_clean_icon_2__6
+  - first:
+      213: 939897506308372393
+    second: antivurus_clean_icon_2__7
+  - first:
+      213: 120189483412364608
+    second: antivurus_clean_icon_2__8
+  - first:
+      213: -3131806943889223717
+    second: antivurus_clean_icon_2__9
+  - first:
+      213: 4068944594894151896
+    second: antivurus_clean_icon_2__10
+  - first:
+      213: -7180864733301869072
+    second: antivurus_clean_icon_2__11
+  - first:
+      213: 3028567089824204054
+    second: antivurus_clean_icon_2__12
+  - first:
+      213: 5730310306846154987
+    second: antivurus_clean_icon_2__13
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 1
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 1
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: antivurus_clean_icon_2__0
+      rect:
+        serializedVersion: 2
+        x: 32
+        y: 279
+        width: 181
+        height: 147
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4bf65a5a48d625a70800000000000000
+      internalID: 8814227837199675316
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: antivurus_clean_icon_2__1
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 424
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 437e3db6640536220800000000000000
+      internalID: 2477912483370886964
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: antivurus_clean_icon_2__2
+      rect:
+        serializedVersion: 2
+        x: 297
+        y: 345
+        width: 75
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a7392a8bcc3e8d8f0800000000000000
+      internalID: -515411688923425926
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: antivurus_clean_icon_2__3
+      rect:
+        serializedVersion: 2
+        x: 439
+        y: 240
+        width: 154
+        height: 183
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: df339a26a45397da0800000000000000
+      internalID: -5946663239366921219
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: antivurus_clean_icon_2__4
+      rect:
+        serializedVersion: 2
+        x: 593
+        y: 357
+        width: 50
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c315f0ef5ccaf4880800000000000000
+      internalID: -8624484795020259012
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: antivurus_clean_icon_2__5
+      rect:
+        serializedVersion: 2
+        x: 269
+        y: 298
+        width: 176
+        height: 50
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3120d2ddfdd4cc220800000000000000
+      internalID: 2507464716422283795
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: antivurus_clean_icon_2__6
+      rect:
+        serializedVersion: 2
+        x: 602
+        y: 321
+        width: 83
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 920dff25607952ac0800000000000000
+      internalID: -3880529450491719639
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: antivurus_clean_icon_2__7
+      rect:
+        serializedVersion: 2
+        x: 85
+        y: 203
+        width: 170
+        height: 111
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9a739cc5dcf2b0d00800000000000000
+      internalID: 939897506308372393
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: antivurus_clean_icon_2__8
+      rect:
+        serializedVersion: 2
+        x: 302
+        y: 268
+        width: 17
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 04d1888c2bffaa100800000000000000
+      internalID: 120189483412364608
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: antivurus_clean_icon_2__9
+      rect:
+        serializedVersion: 2
+        x: 321
+        y: 269
+        width: 22
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bdf81647d269984d0800000000000000
+      internalID: -3131806943889223717
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: antivurus_clean_icon_2__10
+      rect:
+        serializedVersion: 2
+        x: 327
+        y: 244
+        width: 97
+        height: 48
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8d069650d8bc77830800000000000000
+      internalID: 4068944594894151896
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: antivurus_clean_icon_2__11
+      rect:
+        serializedVersion: 2
+        x: 557
+        y: 276
+        width: 80
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0f579672291785c90800000000000000
+      internalID: -7180864733301869072
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: antivurus_clean_icon_2__12
+      rect:
+        serializedVersion: 2
+        x: 264
+        y: 204
+        width: 178
+        height: 27
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 615096fd8b1a70a20800000000000000
+      internalID: 3028567089824204054
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: antivurus_clean_icon_2__13
+      rect:
+        serializedVersion: 2
+        x: 235
+        y: 86
+        width: 202
+        height: 83
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: be023541dd6268f40800000000000000
+      internalID: 5730310306846154987
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      antivurus_clean_icon_2__0: 8814227837199675316
+      antivurus_clean_icon_2__1: 2477912483370886964
+      antivurus_clean_icon_2__10: 4068944594894151896
+      antivurus_clean_icon_2__11: -7180864733301869072
+      antivurus_clean_icon_2__12: 3028567089824204054
+      antivurus_clean_icon_2__13: 5730310306846154987
+      antivurus_clean_icon_2__2: -515411688923425926
+      antivurus_clean_icon_2__3: -5946663239366921219
+      antivurus_clean_icon_2__4: -8624484795020259012
+      antivurus_clean_icon_2__5: 2507464716422283795
+      antivurus_clean_icon_2__6: -3880529450491719639
+      antivurus_clean_icon_2__7: 939897506308372393
+      antivurus_clean_icon_2__8: 120189483412364608
+      antivurus_clean_icon_2__9: -3131806943889223717
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
