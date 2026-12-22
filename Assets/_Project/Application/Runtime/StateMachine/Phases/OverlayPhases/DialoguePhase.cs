@@ -80,7 +80,8 @@ namespace ChainSawLeg.Application
                     new DialogueSessionRequest(
                         dialogueId,
                         DialogueFormat.UI,
-                        DialoguePriority.Story));
+                        DialoguePriority.Story,
+                        InputBlockChannels.None));
 
                 if (!result.Success)
                 {

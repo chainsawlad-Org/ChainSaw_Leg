@@ -145,9 +145,6 @@ namespace ChainSawLeg.Features.Dialogue
             bool hasStorySession = activeSessions.Any(
                 session => session.Priority == DialoguePriority.Story);
 
-            bool hasPlayerSession = activeSessions.Any(
-                session => session.Priority == DialoguePriority.Player);
-
             if (request.Format == DialogueFormat.UI)
             {
                 if (hasUiSession)
@@ -164,10 +161,13 @@ namespace ChainSawLeg.Features.Dialogue
 
             if (request.Priority == DialoguePriority.Background)
             {
-                if (hasStorySession || hasPlayerSession)
+                if (hasStorySession)
                 {
                     return DialogueStartFailure.BackgroundDialogueBlocked;
                 }
+
+                // Background может работать параллельно с Player.
+                return DialogueStartFailure.None;
             }
 
             if (request.Priority == DialoguePriority.Player &&
@@ -211,9 +211,12 @@ namespace ChainSawLeg.Features.Dialogue
             DialogueSessionRequest request,
             IReadOnlyCollection<string> participants)
         {
-            // UI sessions stop all Bubble sessions.
-            // Participant conflicts are therefore not relevant here.
             if (request.Format == DialogueFormat.UI)
+                return DialogueStartFailure.None;
+
+            // Story прерывает все Player и Background.
+            // Поэтому проверка пересечения участников ему не нужна.
+            if (request.Priority == DialoguePriority.Story)
                 return DialogueStartFailure.None;
 
             HashSet<string> participantSet = new HashSet<string>(
@@ -229,9 +232,8 @@ namespace ChainSawLeg.Features.Dialogue
                     continue;
 
                 bool canInterruptBackground =
-                    session.Priority == DialoguePriority.Background &&
-                    (request.Priority == DialoguePriority.Player ||
-                     request.Priority == DialoguePriority.Story);
+                    request.Priority == DialoguePriority.Player &&
+                    session.Priority == DialoguePriority.Background;
 
                 if (canInterruptBackground)
                     continue;
@@ -254,7 +256,15 @@ namespace ChainSawLeg.Features.Dialogue
                     .Where(session => session.Format == DialogueFormat.Bubble)
                     .ToArray();
             }
-            else
+            else if (request.Priority == DialoguePriority.Story)
+            {
+                sessionsToInterrupt = activeSessions
+                    .Where(session =>
+                        session.Priority == DialoguePriority.Player ||
+                        session.Priority == DialoguePriority.Background)
+                    .ToArray();
+            }
+            else if (request.Priority == DialoguePriority.Player)
             {
                 HashSet<string> participantSet = new HashSet<string>(
                     participants,
@@ -262,18 +272,14 @@ namespace ChainSawLeg.Features.Dialogue
 
                 sessionsToInterrupt = activeSessions
                     .Where(session =>
-                    {
-                        if (session.Priority != DialoguePriority.Background)
-                            return false;
-
-                        if (request.Priority == DialoguePriority.Story)
-                            return true;
-
-                        return request.Priority == DialoguePriority.Player &&
-                               session.Participants.Any(
-                                   participant => participantSet.Contains(participant));
-                    })
+                        session.Priority == DialoguePriority.Background &&
+                        session.Participants.Any(
+                            participant => participantSet.Contains(participant)))
                     .ToArray();
+            }
+            else
+            {
+                sessionsToInterrupt = Array.Empty<DialogueSession>();
             }
 
             foreach (DialogueSession session in sessionsToInterrupt)
@@ -291,17 +297,7 @@ namespace ChainSawLeg.Features.Dialogue
             IDialogueRunner runner = runnerFactory.Create();
 
             InputBlockChannels blockedChannels =
-                request.Priority switch
-                {
-                    DialoguePriority.Story =>
-                        InputBlockChannels.Gameplay,
-
-                    DialoguePriority.Player
-                        when request.Format == DialogueFormat.Bubble =>
-                        InputBlockChannels.Interact,
-
-                    _ => InputBlockChannels.None
-                };
+                request.BlockedInputChannels;
 
             DialogueSession session = new DialogueSession(
                 Guid.NewGuid().ToString("N"),

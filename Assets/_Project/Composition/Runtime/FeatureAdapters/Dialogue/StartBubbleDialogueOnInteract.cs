@@ -1,5 +1,7 @@
+
 using ChainSawLeg.Features.Dialogue;
 using ChainSawLeg.Composition;
+using ChainSawLeg.Game.Shared;
 using UnityEngine;
 using Zenject;
 
@@ -40,7 +42,8 @@ namespace ChainSawLeg.Application
                 new DialogueSessionRequest(
                     dialogueId,
                     DialogueFormat.Bubble,
-                    DialoguePriority.Player));
+                    DialoguePriority.Player,
+                    InputBlockChannels.Interact));
 
             if (!result.Success)
             {

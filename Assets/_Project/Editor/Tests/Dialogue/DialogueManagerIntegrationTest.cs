@@ -1,7 +1,9 @@
 
 using System;
+using System.Collections.Generic;
 using ChainSawLeg.Composition;
 using ChainSawLeg.Features.Dialogue;
+using ChainSawLeg.Game.Shared;
 using UnityEditor;
 using UnityEngine;
 using Zenject;
@@ -96,7 +98,8 @@ public static class DialogueManagerIntegrationTest
             new DialogueSessionRequest(
                 "guard_intro",
                 DialogueFormat.Bubble,
-                DialoguePriority.Background));
+                DialoguePriority.Background,
+                InputBlockChannels.None));
 
         Assert(
             backgroundResult.Success,
@@ -112,13 +115,18 @@ public static class DialogueManagerIntegrationTest
             backgroundSession.Participants.Count > 0,
             "Background session has no participants.");
 
+        Assert(
+            backgroundSession.BlockedInputChannels == InputBlockChannels.None,
+            "Background session should not block input.");
+
         Debug.Log("[PASS] Background session started");
 
         DialogueStartResult playerResult = manager.TryStart(
             new DialogueSessionRequest(
                 "guard_intro",
                 DialogueFormat.Bubble,
-                DialoguePriority.Player));
+                DialoguePriority.Player,
+                InputBlockChannels.Interact));
 
         Assert(
             playerResult.Success,
@@ -137,6 +145,10 @@ public static class DialogueManagerIntegrationTest
         Assert(
             playerSession.State == DialogueSessionState.Running,
             "Player session is not Running.");
+
+        Assert(
+            playerSession.BlockedInputChannels == InputBlockChannels.Interact,
+            "Player session has incorrect blocked channels.");
 
         Assert(
             manager.ActiveSessions.Count == 1,
@@ -171,7 +183,8 @@ public static class DialogueManagerIntegrationTest
             new DialogueSessionRequest(
                 "guard_intro",
                 DialogueFormat.UI,
-                DialoguePriority.Story));
+                DialoguePriority.Story,
+                InputBlockChannels.Gameplay));
 
         Assert(
             result.Success,
@@ -216,8 +229,7 @@ public static class DialogueManagerIntegrationTest
     private sealed class FakeGameplayInputBlockService
         : IGameplayInputBlockService
     {
-        private readonly System.Collections.Generic.List<InputBlockChannels>
-            activeBlocks = new();
+        private readonly List<InputBlockChannels> activeBlocks = new();
 
         public event Action BlockStateChanged;
 

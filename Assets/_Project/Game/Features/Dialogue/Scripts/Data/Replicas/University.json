@@ -46,16 +46,6 @@
       "start_node_id": "node_001"
     },
     {
-      "dialogue_id": "ksu_stolovaya",
-      "title": "Разговор с КСЮ в столовой",
-      "start_node_id": "node_001"
-    },
-    {
-      "dialogue_id": "ksu_stolovaya1",
-      "title": "После разговора с Ксю еще раз нажать на Ксю",
-      "start_node_id": "node_001"
-    },
-    {
       "dialogue_id": "vastupl_1",
       "title": "Ксю начинает выступление. До мини игр",
       "start_node_id": "node_001"
@@ -68,11 +58,6 @@
     {
       "dialogue_id": "vastupl_3",
       "title": "После ответов на вопросы. После 2 миниигры",
-      "start_node_id": "node_001"
-    },
-    {
-      "dialogue_id": "chad_2_floor_post_exam",
-      "title": "Чед подходит к Мисти после Экзамена",
       "start_node_id": "node_001"
     },
     {
@@ -440,494 +425,6 @@
     },
     {
       "node_id": "node_001",
-      "dialogue_id": "ksu_stolovaya",
-      "type": "Line",
-      "speaker": "misty",
-      "text_key": "ui.ksu_stolovaya.001",
-      "next_node_id": "node_002"
-    },
-    {
-      "node_id": "node_002",
-      "dialogue_id": "ksu_stolovaya",
-      "type": "Line",
-      "speaker": "ksu",
-      "text_key": "ui.ksu_stolovaya.002",
-      "next_node_id": "node_003"
-    },
-    {
-      "node_id": "node_003",
-      "dialogue_id": "ksu_stolovaya",
-      "type": "Line",
-      "speaker": "misty",
-      "text_key": "ui.ksu_stolovaya.003",
-      "next_node_id": "node_004"
-    },
-    {
-      "node_id": "node_004",
-      "dialogue_id": "ksu_stolovaya",
-      "type": "Line",
-      "speaker": "misty",
-      "text_key": "ui.ksu_stolovaya.004",
-      "next_node_id": "node_005"
-    },
-    {
-      "node_id": "node_005",
-      "dialogue_id": "ksu_stolovaya",
-      "type": "Line",
-      "speaker": "ksu",
-      "text_key": "ui.ksu_stolovaya.005",
-      "next_node_id": "node_006"
-    },
-    {
-      "node_id": "node_006",
-      "dialogue_id": "ksu_stolovaya",
-      "type": "Line",
-      "speaker": "misty",
-      "text_key": "ui.ksu_stolovaya.006",
-      "next_node_id": "node_007"
-    },
-    {
-      "node_id": "node_007",
-      "dialogue_id": "ksu_stolovaya",
-      "type": "Line",
-      "speaker": "ksu",
-      "text_key": "ui.ksu_stolovaya.007",
-      "next_node_id": "node_008"
-    },
-    {
-      "node_id": "node_008",
-      "dialogue_id": "ksu_stolovaya",
-      "type": "Line",
-      "speaker": "ksu",
-      "text_key": "ui.ksu_stolovaya.008",
-      "next_node_id": "node_009"
-    },
-    {
-      "node_id": "node_009",
-      "dialogue_id": "ksu_stolovaya",
-      "type": "Line",
-      "speaker": "misty",
-      "text_key": "ui.ksu_stolovaya.009",
-      "next_node_id": "node_010"
-    },
-    {
-      "node_id": "node_010",
-      "dialogue_id": "ksu_stolovaya",
-      "type": "Line",
-      "speaker": "misty",
-      "text_key": "ui.ksu_stolovaya.010",
-      "next_node_id": "node_011"
-    },
-    {
-      "node_id": "node_011",
-      "dialogue_id": "ksu_stolovaya",
-      "type": "Line",
-      "speaker": "misty",
-      "text_key": "ui.ksu_stolovaya.011",
-      "next_node_id": "node_012"
-    },
-    {
-      "node_id": "node_012",
-      "dialogue_id": "ksu_stolovaya",
-      "type": "Line",
-      "speaker": "ksu",
-      "text_key": "ui.ksu_stolovaya.012",
-      "next_node_id": "node_013"
-    },
-    {
-      "node_id": "node_013",
-      "dialogue_id": "ksu_stolovaya",
-      "type": "Line",
-      "speaker": "ksu",
-      "text_key": "ui.ksu_stolovaya.013",
-      "next_node_id": "node_014"
-    },
-    {
-      "node_id": "node_014",
-      "dialogue_id": "ksu_stolovaya",
-      "type": "Line",
-      "speaker": "misty",
-      "text_key": "ui.ksu_stolovaya.014",
-      "next_node_id": "node_015"
-    },
-    {
-      "node_id": "node_015",
-      "dialogue_id": "ksu_stolovaya",
-      "type": "Line",
-      "speaker": "misty",
-      "text_key": "ui.ksu_stolovaya.015",
-      "next_node_id": "node_016"
-    },
-    {
-      "node_id": "node_016",
-      "dialogue_id": "ksu_stolovaya",
-      "type": "Line",
-      "speaker": "misty",
-      "text_key": "ui.ksu_stolovaya.016",
-      "next_node_id": "node_017"
-    },
-    {
-      "node_id": "node_017",
-      "dialogue_id": "ksu_stolovaya",
-      "type": "Line",
-      "speaker": "ksu",
-      "text_key": "ui.ksu_stolovaya.017",
-      "next_node_id": "node_018"
-    },
-    {
-      "node_id": "node_018",
-      "dialogue_id": "ksu_stolovaya",
-      "type": "Line",
-      "speaker": "misty",
-      "text_key": "ui.ksu_stolovaya.018",
-      "next_node_id": "node_019"
-    },
-    {
-      "node_id": "node_019",
-      "dialogue_id": "ksu_stolovaya",
-      "type": "Line",
-      "speaker": "misty",
-      "text_key": "ui.ksu_stolovaya.019",
-      "next_node_id": "node_020"
-    },
-    {
-      "node_id": "node_020",
-      "dialogue_id": "ksu_stolovaya",
-      "type": "Line",
-      "speaker": "misty",
-      "text_key": "ui.ksu_stolovaya.020",
-      "next_node_id": "node_021"
-    },
-    {
-      "node_id": "node_021",
-      "dialogue_id": "ksu_stolovaya",
-      "type": "Line",
-      "speaker": "ksu",
-      "text_key": "ui.ksu_stolovaya.021",
-      "next_node_id": "node_022"
-    },
-    {
-      "node_id": "node_022",
-      "dialogue_id": "ksu_stolovaya",
-      "type": "Line",
-      "speaker": "ksu",
-      "text_key": "ui.ksu_stolovaya.022",
-      "next_node_id": "node_023"
-    },
-    {
-      "node_id": "node_023",
-      "dialogue_id": "ksu_stolovaya",
-      "type": "Line",
-      "speaker": "ksu",
-      "text_key": "ui.ksu_stolovaya.023",
-      "next_node_id": "node_024"
-    },
-    {
-      "node_id": "node_024",
-      "dialogue_id": "ksu_stolovaya",
-      "type": "Line",
-      "speaker": "misty",
-      "text_key": "ui.ksu_stolovaya.024",
-      "next_node_id": "node_025"
-    },
-    {
-      "node_id": "node_025",
-      "dialogue_id": "ksu_stolovaya",
-      "type": "Line",
-      "speaker": "ksu",
-      "text_key": "ui.ksu_stolovaya.025",
-      "next_node_id": "node_026"
-    },
-    {
-      "node_id": "node_026",
-      "dialogue_id": "ksu_stolovaya",
-      "type": "Line",
-      "speaker": "ksu",
-      "text_key": "ui.ksu_stolovaya.026",
-      "next_node_id": "node_027"
-    },
-    {
-      "node_id": "node_027",
-      "dialogue_id": "ksu_stolovaya",
-      "type": "Line",
-      "speaker": "ksu",
-      "text_key": "ui.ksu_stolovaya.027",
-      "next_node_id": "node_028"
-    },
-    {
-      "node_id": "node_028",
-      "dialogue_id": "ksu_stolovaya",
-      "type": "Line",
-      "speaker": "misty",
-      "text_key": "ui.ksu_stolovaya.028",
-      "next_node_id": "node_029"
-    },
-    {
-      "node_id": "node_029",
-      "dialogue_id": "ksu_stolovaya",
-      "type": "Line",
-      "speaker": "misty",
-      "text_key": "ui.ksu_stolovaya.029",
-      "next_node_id": "node_030"
-    },
-    {
-      "node_id": "node_030",
-      "dialogue_id": "ksu_stolovaya",
-      "type": "Line",
-      "speaker": "ksu",
-      "text_key": "ui.ksu_stolovaya.030",
-      "next_node_id": "node_031"
-    },
-    {
-      "node_id": "node_031",
-      "dialogue_id": "ksu_stolovaya",
-      "type": "Line",
-      "speaker": "ksu",
-      "text_key": "ui.ksu_stolovaya.031",
-      "next_node_id": "node_032"
-    },
-    {
-      "node_id": "node_032",
-      "dialogue_id": "ksu_stolovaya",
-      "type": "Line",
-      "speaker": "ksu",
-      "text_key": "ui.ksu_stolovaya.032",
-      "next_node_id": "node_033"
-    },
-    {
-      "node_id": "node_033",
-      "dialogue_id": "ksu_stolovaya",
-      "type": "Line",
-      "speaker": "misty",
-      "text_key": "ui.ksu_stolovaya.033",
-      "next_node_id": "node_034"
-    },
-    {
-      "node_id": "node_034",
-      "dialogue_id": "ksu_stolovaya",
-      "type": "Line",
-      "speaker": "misty",
-      "text_key": "ui.ksu_stolovaya.034",
-      "next_node_id": "node_035"
-    },
-    {
-      "node_id": "node_035",
-      "dialogue_id": "ksu_stolovaya",
-      "type": "Line",
-      "speaker": "ksu",
-      "text_key": "ui.ksu_stolovaya.035",
-      "next_node_id": "node_036"
-    },
-    {
-      "node_id": "node_036",
-      "dialogue_id": "ksu_stolovaya",
-      "type": "Line",
-      "speaker": "misty",
-      "text_key": "ui.ksu_stolovaya.036",
-      "next_node_id": "node_037"
-    },
-    {
-      "node_id": "node_037",
-      "dialogue_id": "ksu_stolovaya",
-      "type": "Line",
-      "speaker": "misty",
-      "text_key": "ui.ksu_stolovaya.037",
-      "next_node_id": "node_038"
-    },
-    {
-      "node_id": "node_038",
-      "dialogue_id": "ksu_stolovaya",
-      "type": "Line",
-      "speaker": "ksu",
-      "text_key": "ui.ksu_stolovaya.038",
-      "next_node_id": "node_039"
-    },
-    {
-      "node_id": "node_039",
-      "dialogue_id": "ksu_stolovaya",
-      "type": "Line",
-      "speaker": "misty",
-      "text_key": "ui.ksu_stolovaya.039",
-      "next_node_id": "node_040"
-    },
-    {
-      "node_id": "node_040",
-      "dialogue_id": "ksu_stolovaya",
-      "type": "Line",
-      "speaker": "ksu",
-      "text_key": "ui.ksu_stolovaya.040",
-      "next_node_id": "node_041"
-    },
-    {
-      "node_id": "node_041",
-      "dialogue_id": "ksu_stolovaya",
-      "type": "Line",
-      "speaker": "ksu",
-      "text_key": "ui.ksu_stolovaya.041",
-      "next_node_id": "node_042"
-    },
-    {
-      "node_id": "node_042",
-      "dialogue_id": "ksu_stolovaya",
-      "type": "Line",
-      "speaker": "ksu",
-      "text_key": "ui.ksu_stolovaya.042",
-      "next_node_id": "node_043"
-    },
-    {
-      "node_id": "node_043",
-      "dialogue_id": "ksu_stolovaya",
-      "type": "Line",
-      "speaker": "ksu",
-      "text_key": "ui.ksu_stolovaya.043",
-      "next_node_id": "node_044"
-    },
-    {
-      "node_id": "node_044",
-      "dialogue_id": "ksu_stolovaya",
-      "type": "Line",
-      "speaker": "ksu",
-      "text_key": "ui.ksu_stolovaya.044",
-      "next_node_id": "node_045"
-    },
-    {
-      "node_id": "node_045",
-      "dialogue_id": "ksu_stolovaya",
-      "type": "Line",
-      "speaker": "misty",
-      "text_key": "ui.ksu_stolovaya.045",
-      "next_node_id": "node_046"
-    },
-    {
-      "node_id": "node_046",
-      "dialogue_id": "ksu_stolovaya",
-      "type": "Line",
-      "speaker": "ksu",
-      "text_key": "ui.ksu_stolovaya.046",
-      "next_node_id": "node_047"
-    },
-    {
-      "node_id": "node_047",
-      "dialogue_id": "ksu_stolovaya",
-      "type": "Line",
-      "speaker": "ksu",
-      "text_key": "ui.ksu_stolovaya.047",
-      "next_node_id": "node_048"
-    },
-    {
-      "node_id": "node_048",
-      "dialogue_id": "ksu_stolovaya",
-      "type": "Line",
-      "speaker": "misty",
-      "text_key": "ui.ksu_stolovaya.048",
-      "next_node_id": "node_049"
-    },
-    {
-      "node_id": "node_049",
-      "dialogue_id": "ksu_stolovaya",
-      "type": "Line",
-      "speaker": "ksu",
-      "text_key": "ui.ksu_stolovaya.049",
-      "next_node_id": "node_050"
-    },
-    {
-      "node_id": "node_050",
-      "dialogue_id": "ksu_stolovaya",
-      "type": "Line",
-      "speaker": "ksu",
-      "text_key": "ui.ksu_stolovaya.050",
-      "next_node_id": "node_051"
-    },
-    {
-      "node_id": "node_051",
-      "dialogue_id": "ksu_stolovaya",
-      "type": "Line",
-      "speaker": "misty",
-      "text_key": "ui.ksu_stolovaya.051",
-      "next_node_id": "node_052"
-    },
-    {
-      "node_id": "node_052",
-      "dialogue_id": "ksu_stolovaya",
-      "type": "Line",
-      "speaker": "ksu",
-      "text_key": "ui.ksu_stolovaya.052",
-      "next_node_id": "node_053"
-    },
-    {
-      "node_id": "node_053",
-      "dialogue_id": "ksu_stolovaya",
-      "type": "Line",
-      "speaker": "misty",
-      "text_key": "ui.ksu_stolovaya.053",
-      "next_node_id": "node_054"
-    },
-    {
-      "node_id": "node_054",
-      "dialogue_id": "ksu_stolovaya",
-      "type": "Line",
-      "speaker": "misty",
-      "text_key": "ui.ksu_stolovaya.054",
-      "next_node_id": "node_055"
-    },
-    {
-      "node_id": "node_055",
-      "dialogue_id": "ksu_stolovaya",
-      "type": "Line",
-      "speaker": "ksu",
-      "text_key": "ui.ksu_stolovaya.055",
-      "next_node_id": "node_056"
-    },
-    {
-      "node_id": "node_056",
-      "dialogue_id": "ksu_stolovaya",
-      "type": "Line",
-      "speaker": "ksu",
-      "text_key": "ui.ksu_stolovaya.056",
-      "next_node_id": null
-    },
-    {
-      "node_id": "node_001",
-      "dialogue_id": "ksu_stolovaya1",
-      "type": "Line",
-      "speaker": "misty",
-      "text_key": "ui.ksu_stolovaya1.001",
-      "next_node_id": "node_002"
-    },
-    {
-      "node_id": "node_002",
-      "dialogue_id": "ksu_stolovaya1",
-      "type": "Line",
-      "speaker": "misty",
-      "text_key": "ui.ksu_stolovaya1.002",
-      "next_node_id": "node_003"
-    },
-    {
-      "node_id": "node_003",
-      "dialogue_id": "ksu_stolovaya1",
-      "type": "Line",
-      "speaker": "ksu",
-      "text_key": "ui.ksu_stolovaya1.003",
-      "next_node_id": "node_004"
-    },
-    {
-      "node_id": "node_004",
-      "dialogue_id": "ksu_stolovaya1",
-      "type": "Line",
-      "speaker": "misty",
-      "text_key": "ui.ksu_stolovaya1.004",
-      "next_node_id": "node_005"
-    },
-    {
-      "node_id": "node_005",
-      "dialogue_id": "ksu_stolovaya1",
-      "type": "Line",
-      "speaker": "ksu",
-      "text_key": "ui.ksu_stolovaya1.005",
-      "next_node_id": null
-    },
-    {
-      "node_id": "node_001",
       "dialogue_id": "vastupl_1",
       "type": "Line",
       "speaker": "miss_ok",
@@ -1076,190 +573,6 @@
       "type": "Line",
       "speaker": "miss_ok",
       "text_key": "ui.vastupl_3.004",
-      "next_node_id": null
-    },
-    {
-      "node_id": "node_001",
-      "dialogue_id": "chad_2_floor_post_exam",
-      "type": "Line",
-      "speaker": "сhad",
-      "text_key": "ui.chad_2_floor_post_exam.001",
-      "next_node_id": "node_002"
-    },
-    {
-      "node_id": "node_002",
-      "dialogue_id": "chad_2_floor_post_exam",
-      "type": "Line",
-      "speaker": "misty",
-      "text_key": "ui.chad_2_floor_post_exam.002",
-      "next_node_id": "node_003"
-    },
-    {
-      "node_id": "node_003",
-      "dialogue_id": "chad_2_floor_post_exam",
-      "type": "Line",
-      "speaker": "сhad",
-      "text_key": "ui.chad_2_floor_post_exam.003",
-      "next_node_id": "node_004"
-    },
-    {
-      "node_id": "node_004",
-      "dialogue_id": "chad_2_floor_post_exam",
-      "type": "Line",
-      "speaker": "misty",
-      "text_key": "ui.chad_2_floor_post_exam.004",
-      "next_node_id": "node_005"
-    },
-    {
-      "node_id": "node_005",
-      "dialogue_id": "chad_2_floor_post_exam",
-      "type": "Line",
-      "speaker": "сhad",
-      "text_key": "ui.chad_2_floor_post_exam.005",
-      "next_node_id": "node_006"
-    },
-    {
-      "node_id": "node_006",
-      "dialogue_id": "chad_2_floor_post_exam",
-      "type": "Line",
-      "speaker": "misty",
-      "text_key": "ui.chad_2_floor_post_exam.006",
-      "next_node_id": "node_007"
-    },
-    {
-      "node_id": "node_007",
-      "dialogue_id": "chad_2_floor_post_exam",
-      "type": "Line",
-      "speaker": "сhad",
-      "text_key": "ui.chad_2_floor_post_exam.007",
-      "next_node_id": "node_008"
-    },
-    {
-      "node_id": "node_008",
-      "dialogue_id": "chad_2_floor_post_exam",
-      "type": "Line",
-      "speaker": "misty",
-      "text_key": "ui.chad_2_floor_post_exam.008",
-      "next_node_id": "node_009"
-    },
-    {
-      "node_id": "node_009",
-      "dialogue_id": "chad_2_floor_post_exam",
-      "type": "Line",
-      "speaker": "сhad",
-      "text_key": "ui.chad_2_floor_post_exam.009",
-      "next_node_id": "node_010"
-    },
-    {
-      "node_id": "node_010",
-      "dialogue_id": "chad_2_floor_post_exam",
-      "type": "Line",
-      "speaker": "misty",
-      "text_key": "ui.chad_2_floor_post_exam.010",
-      "next_node_id": "node_011"
-    },
-    {
-      "node_id": "node_011",
-      "dialogue_id": "chad_2_floor_post_exam",
-      "type": "Line",
-      "speaker": "сhad",
-      "text_key": "ui.chad_2_floor_post_exam.011",
-      "next_node_id": "node_012"
-    },
-    {
-      "node_id": "node_012",
-      "dialogue_id": "chad_2_floor_post_exam",
-      "type": "Line",
-      "speaker": "misty",
-      "text_key": "ui.chad_2_floor_post_exam.012",
-      "next_node_id": "node_013"
-    },
-    {
-      "node_id": "node_013",
-      "dialogue_id": "chad_2_floor_post_exam",
-      "type": "Line",
-      "speaker": "сhad",
-      "text_key": "ui.chad_2_floor_post_exam.013",
-      "next_node_id": "node_014"
-    },
-    {
-      "node_id": "node_014",
-      "dialogue_id": "chad_2_floor_post_exam",
-      "type": "Line",
-      "speaker": "сhad",
-      "text_key": "ui.chad_2_floor_post_exam.014",
-      "next_node_id": "node_015"
-    },
-    {
-      "node_id": "node_015",
-      "dialogue_id": "chad_2_floor_post_exam",
-      "type": "Line",
-      "speaker": "сhad",
-      "text_key": "ui.chad_2_floor_post_exam.015",
-      "next_node_id": "node_016"
-    },
-    {
-      "node_id": "node_016",
-      "dialogue_id": "chad_2_floor_post_exam",
-      "type": "Line",
-      "speaker": "misty",
-      "text_key": "ui.chad_2_floor_post_exam.016",
-      "next_node_id": "node_017"
-    },
-    {
-      "node_id": "node_017",
-      "dialogue_id": "chad_2_floor_post_exam",
-      "type": "Line",
-      "speaker": "misty",
-      "text_key": "ui.chad_2_floor_post_exam.017",
-      "next_node_id": "node_018"
-    },
-    {
-      "node_id": "node_018",
-      "dialogue_id": "chad_2_floor_post_exam",
-      "type": "Line",
-      "speaker": "сhad",
-      "text_key": "ui.chad_2_floor_post_exam.018",
-      "next_node_id": "node_019"
-    },
-    {
-      "node_id": "node_019",
-      "dialogue_id": "chad_2_floor_post_exam",
-      "type": "Line",
-      "speaker": "сhad",
-      "text_key": "ui.chad_2_floor_post_exam.019",
-      "next_node_id": "node_020"
-    },
-    {
-      "node_id": "node_020",
-      "dialogue_id": "chad_2_floor_post_exam",
-      "type": "Line",
-      "speaker": "misty",
-      "text_key": "ui.chad_2_floor_post_exam.020",
-      "next_node_id": "node_021"
-    },
-    {
-      "node_id": "node_021",
-      "dialogue_id": "chad_2_floor_post_exam",
-      "type": "Line",
-      "speaker": "misty",
-      "text_key": "ui.chad_2_floor_post_exam.021",
-      "next_node_id": "node_022"
-    },
-    {
-      "node_id": "node_022",
-      "dialogue_id": "chad_2_floor_post_exam",
-      "type": "Line",
-      "speaker": "сhad",
-      "text_key": "ui.chad_2_floor_post_exam.022",
-      "next_node_id": "node_023"
-    },
-    {
-      "node_id": "node_023",
-      "dialogue_id": "chad_2_floor_post_exam",
-      "type": "Line",
-      "speaker": "misty",
-      "text_key": "ui.chad_2_floor_post_exam.023",
       "next_node_id": null
     },
     {
@@ -1570,7 +883,7 @@
       "node_id": "node_002",
       "dialogue_id": "robotkill_MakandEndy",
       "type": "Line",
-      "speaker": "misty",
+      "speaker": "TrashGuy2",
       "text_key": "ui.robotkill_MakandEndy.002",
       "next_node_id": "node_003"
     },
@@ -1586,7 +899,7 @@
       "node_id": "node_004",
       "dialogue_id": "robotkill_MakandEndy",
       "type": "Line",
-      "speaker": "misty",
+      "speaker": "TrashGuy1",
       "text_key": "ui.robotkill_MakandEndy.004",
       "next_node_id": "node_005"
     },
@@ -1602,7 +915,7 @@
       "node_id": "node_006",
       "dialogue_id": "robotkill_MakandEndy",
       "type": "Line",
-      "speaker": "misty",
+      "speaker": "TrashGuy1",
       "text_key": "ui.robotkill_MakandEndy.006",
       "next_node_id": "node_007"
     },
@@ -1610,7 +923,7 @@
       "node_id": "node_007",
       "dialogue_id": "robotkill_MakandEndy",
       "type": "Line",
-      "speaker": "misty",
+      "speaker": "TrashGuy2",
       "text_key": "ui.robotkill_MakandEndy.007",
       "next_node_id": "node_008"
     },
@@ -1626,7 +939,7 @@
       "node_id": "node_009",
       "dialogue_id": "robotkill_MakandEndy",
       "type": "Line",
-      "speaker": "misty",
+      "speaker": "TrashGuy2",
       "text_key": "ui.robotkill_MakandEndy.009",
       "next_node_id": "node_010"
     },
@@ -1634,7 +947,7 @@
       "node_id": "node_010",
       "dialogue_id": "robotkill_MakandEndy",
       "type": "Line",
-      "speaker": "misty",
+      "speaker": "TrashGuy2",
       "text_key": "ui.robotkill_MakandEndy.010",
       "next_node_id": "node_011"
     },
@@ -1650,7 +963,7 @@
       "node_id": "node_012",
       "dialogue_id": "robotkill_MakandEndy",
       "type": "Line",
-      "speaker": "misty",
+      "speaker": "TrashGuy1",
       "text_key": "ui.robotkill_MakandEndy.012",
       "next_node_id": "node_013"
     },
@@ -1658,7 +971,7 @@
       "node_id": "node_013",
       "dialogue_id": "robotkill_MakandEndy",
       "type": "Line",
-      "speaker": "misty",
+      "speaker": "TrashGuy1",
       "text_key": "ui.robotkill_MakandEndy.013",
       "next_node_id": "node_014"
     },
@@ -1746,7 +1059,7 @@
       "node_id": "node_024",
       "dialogue_id": "robotkill_MakandEndy",
       "type": "Line",
-      "speaker": "misty",
+      "speaker": "TrashGuy1",
       "text_key": "ui.robotkill_MakandEndy.024",
       "next_node_id": null
     },
