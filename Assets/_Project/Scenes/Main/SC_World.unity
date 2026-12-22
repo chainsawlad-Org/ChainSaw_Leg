@@ -229,6 +229,7 @@ MonoBehaviour:
   playerStateAdapter: {fileID: 1157121971}
   playerMovement: {fileID: 1157121966}
   dialogueInputRouter: {fileID: 1157121970}
+  dialogueBubbleInputRouter: {fileID: 1157121977}
   checkpointTriggers: []
   enemyFlySpawner: {fileID: 1200896332}
   garbageTrigger: {fileID: 566828220}
@@ -417,6 +418,37 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 139785339}
   m_CullTransparentMesh: 1
+--- !u!1 &270220873
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 270220874}
+  m_Layer: 0
+  m_Name: DialogueAnchor
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &270220874
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 270220873}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 1.53, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 2057809995}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &519420028
 GameObject:
   m_ObjectHideFlags: 0
@@ -896,6 +928,74 @@ Transform:
   - {fileID: 913292794}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &743797135 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 3532250715761513045, guid: bbd09b1d4a6dbd34784fb564e2aa8203, type: 3}
+  m_PrefabInstance: {fileID: 5220659384777006413}
+  m_PrefabAsset: {fileID: 0}
+--- !u!4 &743797136 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 4219231608356682205, guid: bbd09b1d4a6dbd34784fb564e2aa8203, type: 3}
+  m_PrefabInstance: {fileID: 5220659384777006413}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &743797140
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 743797135}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 85a1013ece12e42488150d5887624360, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: ChainSawLeg.Composition.Runtime::ChainSawLeg.Application.StartBubbleDialogueOnInteract
+  dialogueId: robotkill_MakandEndy
+--- !u!114 &743797141
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 743797135}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f4401f714c82749ccba9e753dc9070ed, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: ChainSawLeg.Features.Exploration.Runtime::ChainSawLeg.Features.Exploration.NpcDialogueInteractable
+  interactionPrompt: Press E to talk
+  canRepeat: 1
+  startsBusy: 0
+  onInteract:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 743797140}
+        m_TargetAssemblyTypeName: ChainSawLeg.Application.StartBubbleDialogueOnInteract,
+          ChainSawLeg.Composition.Runtime
+        m_MethodName: StartDialogue
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+--- !u!114 &743797142
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 743797135}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bc698f04284fe4951973b7839278702c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: ChainSawLeg.Features.Dialogue.Runtime::ChainSawLeg.Features.Dialogue.DialogueSpeaker
+  speakerId: CoolMan
+  dialogueAnchor: {fileID: 1699883199}
 --- !u!1 &749931756
 GameObject:
   m_ObjectHideFlags: 0
@@ -2055,6 +2155,7 @@ GameObject:
   - component: {fileID: 1157121974}
   - component: {fileID: 1157121975}
   - component: {fileID: 1157121976}
+  - component: {fileID: 1157121977}
   m_Layer: 0
   m_Name: Player
   m_TagString: Player
@@ -2106,6 +2207,7 @@ Transform:
   - {fileID: 1766003554}
   - {fileID: 1080138678}
   - {fileID: 2028645375}
+  - {fileID: 1301047726}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &1157121964
@@ -2293,6 +2395,19 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: ChainSawLeg.Features.Dialogue.Runtime::ChainSawLeg.Features.Dialogue.DialogueSpeaker
   speakerId: misty
+  dialogueAnchor: {fileID: 1301047726}
+--- !u!114 &1157121977
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1157121958}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 417b49074c4564e509b1731e5b33611e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: ChainSawLeg.Features.Dialogue.Runtime::ChainSawLeg.Features.Dialogue.DialogueBubbleInputRouter
 --- !u!1 &1195533870
 GameObject:
   m_ObjectHideFlags: 0
@@ -2619,6 +2734,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: ChainSawLeg.Features.Dialogue.Runtime::ChainSawLeg.Features.Dialogue.DialogueSpeaker
   speakerId: guard
+  dialogueAnchor: {fileID: 0}
 --- !u!1 &1231605596
 GameObject:
   m_ObjectHideFlags: 0
@@ -2877,6 +2993,68 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1239357068}
   m_CullTransparentMesh: 1
+--- !u!1 &1286876515
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1286876516}
+  m_Layer: 0
+  m_Name: DialogueAnchor
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1286876516
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1286876515}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 1.42, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1863662959}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &1301047725
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1301047726}
+  m_Layer: 5
+  m_Name: DialogueAnchor
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1301047726
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1301047725}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 1.523, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1157121962}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1309928067
 GameObject:
   m_ObjectHideFlags: 0
@@ -3780,6 +3958,37 @@ MonoBehaviour:
   secondFloorManager: {fileID: 1426748143}
   floorTransitionDuration: 1
   floorSwitchDelay: 2
+--- !u!1 &1699883198
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1699883199}
+  m_Layer: 5
+  m_Name: DialogueAnchor
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1699883199
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1699883198}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -0.17, y: 1.18, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 743797136}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1729107929
 GameObject:
   m_ObjectHideFlags: 0
@@ -4115,6 +4324,105 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 6945235317208039635, guid: a58f9d037eb165548af37c0e44c576d8, type: 3}
   m_PrefabInstance: {fileID: 3374076734000180563}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &1820573092
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1820573093}
+  m_Layer: 5
+  m_Name: DialogueAnchor
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1820573093
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1820573092}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -0.54, y: 1.9, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 5220659384777006422}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &1863662958 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 8543435035678344055, guid: bbd09b1d4a6dbd34784fb564e2aa8203, type: 3}
+  m_PrefabInstance: {fileID: 5220659384777006413}
+  m_PrefabAsset: {fileID: 0}
+--- !u!4 &1863662959 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 677009246168521864, guid: bbd09b1d4a6dbd34784fb564e2aa8203, type: 3}
+  m_PrefabInstance: {fileID: 5220659384777006413}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &1863662963
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1863662958}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f4401f714c82749ccba9e753dc9070ed, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: ChainSawLeg.Features.Exploration.Runtime::ChainSawLeg.Features.Exploration.NpcDialogueInteractable
+  interactionPrompt: Press E to talk
+  canRepeat: 1
+  startsBusy: 0
+  onInteract:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 1863662965}
+        m_TargetAssemblyTypeName: ChainSawLeg.Application.StartBubbleDialogueOnInteract,
+          ChainSawLeg.Composition.Runtime
+        m_MethodName: StartDialogue
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+--- !u!114 &1863662964
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1863662958}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bc698f04284fe4951973b7839278702c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: ChainSawLeg.Features.Dialogue.Runtime::ChainSawLeg.Features.Dialogue.DialogueSpeaker
+  speakerId: TrashGuy2
+  dialogueAnchor: {fileID: 1286876516}
+--- !u!114 &1863662965
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1863662958}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 85a1013ece12e42488150d5887624360, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: ChainSawLeg.Composition.Runtime::ChainSawLeg.Application.StartBubbleDialogueOnInteract
+  dialogueId: robotkill_MakandEndy
 --- !u!1 &1903723578
 GameObject:
   m_ObjectHideFlags: 0
@@ -4168,7 +4476,17 @@ MonoBehaviour:
   bubbleBackground: {fileID: 0}
   dialogueText: {fileID: 0}
   bubbleTail: {fileID: 0}
+  canvasGroup: {fileID: 0}
   positionOffset: {x: 0, y: 2, z: 0}
+  minBubbleSize: {x: 16, y: 10}
+  maxBubbleSize: {x: 66, y: 24}
+  horizontalPadding: 3
+  verticalPadding: 2
+  charactersPerSecond: 40
+  showDuration: 0.2
+  showStartScale: 0.7
+  hideDuration: 0.15
+  hideEndScale: 0.7
 --- !u!1 &1916708957
 GameObject:
   m_ObjectHideFlags: 0
@@ -4792,6 +5110,30 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 203545122651616203, guid: d8b2448e2f026bb4ab17268a78e7ea39, type: 3}
   m_PrefabInstance: {fileID: 4760326837946088295}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &2057809994 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 9172650769693522753, guid: bbd09b1d4a6dbd34784fb564e2aa8203, type: 3}
+  m_PrefabInstance: {fileID: 5220659384777006413}
+  m_PrefabAsset: {fileID: 0}
+--- !u!4 &2057809995 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 8028502186010739456, guid: bbd09b1d4a6dbd34784fb564e2aa8203, type: 3}
+  m_PrefabInstance: {fileID: 5220659384777006413}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &2057809999
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2057809994}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bc698f04284fe4951973b7839278702c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: ChainSawLeg.Features.Dialogue.Runtime::ChainSawLeg.Features.Dialogue.DialogueSpeaker
+  speakerId: TrashGuy1
+  dialogueAnchor: {fileID: 270220874}
 --- !u!1 &2069394180
 GameObject:
   m_ObjectHideFlags: 0
@@ -5937,9 +6279,119 @@ PrefabInstance:
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
-    m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedGameObjects:
+    - targetCorrespondingSourceObject: {fileID: 8028502186010739456, guid: bbd09b1d4a6dbd34784fb564e2aa8203, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 270220874}
+    - targetCorrespondingSourceObject: {fileID: 677009246168521864, guid: bbd09b1d4a6dbd34784fb564e2aa8203, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1286876516}
+    - targetCorrespondingSourceObject: {fileID: 2128184226669656898, guid: bbd09b1d4a6dbd34784fb564e2aa8203, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1820573093}
+    - targetCorrespondingSourceObject: {fileID: 4219231608356682205, guid: bbd09b1d4a6dbd34784fb564e2aa8203, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1699883199}
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 9172650769693522753, guid: bbd09b1d4a6dbd34784fb564e2aa8203, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 2057809999}
+    - targetCorrespondingSourceObject: {fileID: 8543435035678344055, guid: bbd09b1d4a6dbd34784fb564e2aa8203, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1863662964}
+    - targetCorrespondingSourceObject: {fileID: 8543435035678344055, guid: bbd09b1d4a6dbd34784fb564e2aa8203, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1863662963}
+    - targetCorrespondingSourceObject: {fileID: 8543435035678344055, guid: bbd09b1d4a6dbd34784fb564e2aa8203, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1863662965}
+    - targetCorrespondingSourceObject: {fileID: 7607504962085172855, guid: bbd09b1d4a6dbd34784fb564e2aa8203, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 5220659384777006416}
+    - targetCorrespondingSourceObject: {fileID: 7607504962085172855, guid: bbd09b1d4a6dbd34784fb564e2aa8203, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 5220659384777006415}
+    - targetCorrespondingSourceObject: {fileID: 7607504962085172855, guid: bbd09b1d4a6dbd34784fb564e2aa8203, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 5220659384777006421}
+    - targetCorrespondingSourceObject: {fileID: 3532250715761513045, guid: bbd09b1d4a6dbd34784fb564e2aa8203, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 743797142}
+    - targetCorrespondingSourceObject: {fileID: 3532250715761513045, guid: bbd09b1d4a6dbd34784fb564e2aa8203, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 743797141}
+    - targetCorrespondingSourceObject: {fileID: 3532250715761513045, guid: bbd09b1d4a6dbd34784fb564e2aa8203, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 743797140}
   m_SourcePrefab: {fileID: 100100000, guid: bbd09b1d4a6dbd34784fb564e2aa8203, type: 3}
+--- !u!1 &5220659384777006414 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 7607504962085172855, guid: bbd09b1d4a6dbd34784fb564e2aa8203, type: 3}
+  m_PrefabInstance: {fileID: 5220659384777006413}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &5220659384777006415
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5220659384777006414}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bc698f04284fe4951973b7839278702c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: ChainSawLeg.Features.Dialogue.Runtime::ChainSawLeg.Features.Dialogue.DialogueSpeaker
+  speakerId: roks
+  dialogueAnchor: {fileID: 1820573093}
+--- !u!114 &5220659384777006416
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5220659384777006414}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 85a1013ece12e42488150d5887624360, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: ChainSawLeg.Composition.Runtime::ChainSawLeg.Application.StartBubbleDialogueOnInteract
+  dialogueId: Roks_3
+--- !u!114 &5220659384777006421
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5220659384777006414}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f4401f714c82749ccba9e753dc9070ed, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: ChainSawLeg.Features.Exploration.Runtime::ChainSawLeg.Features.Exploration.NpcDialogueInteractable
+  interactionPrompt: Press E to talk
+  canRepeat: 1
+  startsBusy: 0
+  onInteract:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 5220659384777006416}
+        m_TargetAssemblyTypeName: ChainSawLeg.Application.StartBubbleDialogueOnInteract,
+          ChainSawLeg.Composition.Runtime
+        m_MethodName: StartDialogue
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+--- !u!4 &5220659384777006422 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 2128184226669656898, guid: bbd09b1d4a6dbd34784fb564e2aa8203, type: 3}
+  m_PrefabInstance: {fileID: 5220659384777006413}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
