@@ -1,6 +1,7 @@
 
 using System.Collections;
 using System.Collections.Generic;
+using DG.Tweening;
 using TMPro;
 using UnityEngine;
 
@@ -12,6 +13,7 @@ namespace ChainSawLeg.Features.Dialogue
         [SerializeField] private RectTransform bubbleBackground;
         [SerializeField] private TextMeshProUGUI dialogueText;
         [SerializeField] private RectTransform bubbleTail;
+        [SerializeField] private CanvasGroup canvasGroup;
 
         [Header("Position")]
         [SerializeField]
@@ -33,14 +35,28 @@ namespace ChainSawLeg.Features.Dialogue
         [Header("Typewriter")]
         [SerializeField] private float charactersPerSecond = 40f;
 
+        [Header("Appearance Animation")]
+        [SerializeField] private float showDuration = 0.2f;
+        [SerializeField] private float showStartScale = 0.7f;
+
+        [Header("Disappearance Animation")]
+        [SerializeField] private float hideDuration = 0.15f;
+        [SerializeField] private float hideEndScale = 0.7f;
+
         private Transform target;
         private RectTransform canvasRect;
 
+        private Vector3 defaultCanvasScale;
+
         private Coroutine typingCoroutine;
+        private Tween visibilityTween;
 
         private readonly List<string> pages = new List<string>();
 
         private int currentPageIndex;
+
+        private bool isHiding;
+        private bool hasAppeared;
 
         public bool IsTyping { get; private set; }
 
@@ -49,7 +65,45 @@ namespace ChainSawLeg.Features.Dialogue
 
         private void Awake()
         {
+            if (bubbleBackground == null || dialogueText == null)
+            {
+                Debug.LogError(
+                    "[DialogueUI_Bubble] Required references are missing.",
+                    this);
+
+                enabled = false;
+                return;
+            }
+
             canvasRect = bubbleBackground.parent as RectTransform;
+
+            if (canvasRect == null)
+            {
+                Debug.LogError(
+                    "[DialogueUI_Bubble] Canvas RectTransform was not found.",
+                    this);
+
+                enabled = false;
+                return;
+            }
+
+            if (canvasGroup == null)
+                canvasGroup = canvasRect.GetComponent<CanvasGroup>();
+
+            if (canvasGroup == null)
+            {
+                Debug.LogError(
+                    "[DialogueUI_Bubble] CanvasGroup was not found on Canvas.",
+                    this);
+            }
+
+            defaultCanvasScale = canvasRect.localScale;
+
+            if (canvasGroup != null)
+                canvasGroup.alpha = 0f;
+
+            canvasRect.localScale =
+                defaultCanvasScale * showStartScale;
         }
 
         private void LateUpdate()
@@ -68,7 +122,17 @@ namespace ChainSawLeg.Features.Dialogue
 
         public void Show(string text)
         {
+            if (!enabled)
+                return;
+
+            bool shouldAnimate =
+                !hasAppeared || isHiding;
+
+            StopVisibilityAnimation();
+
             gameObject.SetActive(true);
+
+            isHiding = false;
 
             StopTyping();
 
@@ -83,17 +147,17 @@ namespace ChainSawLeg.Features.Dialogue
 
             currentPageIndex = 0;
 
-            ShowPage();
+            ShowPage(shouldAnimate);
         }
 
         public void ShowNextPage()
         {
-            if (!HasNextPage || IsTyping)
+            if (!HasNextPage || IsTyping || isHiding)
                 return;
 
             currentPageIndex++;
 
-            ShowPage();
+            ShowPage(false);
         }
 
         public void CompleteTyping()
@@ -111,14 +175,44 @@ namespace ChainSawLeg.Features.Dialogue
 
         public void Hide()
         {
+            if (!gameObject.activeSelf || isHiding)
+                return;
+
+            isHiding = true;
+
             StopTyping();
+            StopVisibilityAnimation();
 
             pages.Clear();
             currentPageIndex = 0;
 
             target = null;
 
-            gameObject.SetActive(false);
+            Sequence sequence = DOTween.Sequence();
+
+            sequence.Join(
+                canvasRect.DOScale(
+                    defaultCanvasScale * hideEndScale,
+                    hideDuration)
+                .SetEase(Ease.InBack));
+
+            if (canvasGroup != null)
+            {
+                sequence.Join(
+                    canvasGroup.DOFade(
+                        0f,
+                        hideDuration));
+            }
+
+            visibilityTween = sequence.OnComplete(() =>
+            {
+                visibilityTween = null;
+
+                hasAppeared = false;
+                isHiding = false;
+
+                gameObject.SetActive(false);
+            });
         }
 
         public void SetTarget(Transform target)
@@ -182,14 +276,6 @@ namespace ChainSawLeg.Features.Dialogue
 
             ApplyBubbleSize(
                 new Vector2(bubbleWidth, bubbleHeight));
-
-            Debug.Log(
-                $"[Bubble] Text: {dialogueText.text}\n" +
-                $"Preferred: {preferredSize}\n" +
-                $"Lines: {dialogueText.textInfo.lineCount}\n" +
-                $"Canvas: {canvasRect.rect.size}\n" +
-                $"Background: {bubbleBackground.rect.size}\n" +
-                $"Text Rect: {dialogueText.rectTransform.rect.size}");
         }
 
         private void ApplyBubbleSize(Vector2 size)
@@ -217,7 +303,7 @@ namespace ChainSawLeg.Features.Dialogue
             dialogueText.ForceMeshUpdate();
         }
 
-        private void ShowPage()
+        private void ShowPage(bool animateAppearance)
         {
             if (pages.Count == 0)
                 return;
@@ -237,7 +323,42 @@ namespace ChainSawLeg.Features.Dialogue
 
             dialogueText.ForceMeshUpdate();
 
+            if (animateAppearance)
+                PlayShowAnimation();
+
             typingCoroutine = StartCoroutine(TypeText());
+        }
+
+        private void PlayShowAnimation()
+        {
+            hasAppeared = true;
+
+            canvasRect.localScale =
+                defaultCanvasScale * showStartScale;
+
+            if (canvasGroup != null)
+                canvasGroup.alpha = 0f;
+
+            Sequence sequence = DOTween.Sequence();
+
+            sequence.Join(
+                canvasRect.DOScale(
+                    defaultCanvasScale,
+                    showDuration)
+                .SetEase(Ease.OutBack));
+
+            if (canvasGroup != null)
+            {
+                sequence.Join(
+                    canvasGroup.DOFade(
+                        1f,
+                        showDuration));
+            }
+
+            visibilityTween = sequence.OnComplete(() =>
+            {
+                visibilityTween = null;
+            });
         }
 
         private IEnumerator TypeText()
@@ -281,6 +402,21 @@ namespace ChainSawLeg.Features.Dialogue
             }
 
             IsTyping = false;
+        }
+
+        private void StopVisibilityAnimation()
+        {
+            if (visibilityTween != null)
+            {
+                visibilityTween.Kill();
+                visibilityTween = null;
+            }
+        }
+
+        private void OnDestroy()
+        {
+            StopTyping();
+            StopVisibilityAnimation();
         }
     }
 }

@@ -260,12 +260,17 @@ MonoBehaviour:
   bubbleBackground: {fileID: 6876138143749487948}
   dialogueText: {fileID: 8473193002531783137}
   bubbleTail: {fileID: 3735793881462448046}
+  canvasGroup: {fileID: 938812809291626897}
   positionOffset: {x: 0, y: 0.1, z: 0}
   minBubbleSize: {x: 20, y: 12}
   maxBubbleSize: {x: 72, y: 26}
   horizontalPadding: 4
   verticalPadding: 2.5
   charactersPerSecond: 15
+  showDuration: 0.2
+  showStartScale: 0.7
+  hideDuration: 0.15
+  hideEndScale: 0.7
 --- !u!1 &6395498976748642174
 GameObject:
   m_ObjectHideFlags: 0
@@ -278,6 +283,7 @@ GameObject:
   - component: {fileID: 7723958413714944182}
   - component: {fileID: 3124034483476842200}
   - component: {fileID: 8574136963564597645}
+  - component: {fileID: 938812809291626897}
   m_Layer: 0
   m_Name: Canvas
   m_TagString: Untagged
@@ -368,6 +374,18 @@ MonoBehaviour:
   m_BlockingMask:
     serializedVersion: 2
     m_Bits: 4294967295
+--- !u!225 &938812809291626897
+CanvasGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6395498976748642174}
+  m_Enabled: 1
+  m_Alpha: 1
+  m_Interactable: 0
+  m_BlocksRaycasts: 1
+  m_IgnoreParentGroups: 0
 --- !u!1 &9048287919481942784
 GameObject:
   m_ObjectHideFlags: 0
