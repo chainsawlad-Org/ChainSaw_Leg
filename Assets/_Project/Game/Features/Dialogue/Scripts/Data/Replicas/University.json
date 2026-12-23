@@ -84,6 +84,36 @@
       "dialogue_id": "Roks_5",
       "title": "ПРИОРИТЕТ над всеми диалогами. Если Мисти кинула в мусорку мусор(и у нас будет такая активность) ",
       "start_node_id": "node_001"
+    },
+    {
+      "dialogue_id": "movers_1",
+      "title": "Грузчики, холодильник, фоновый разговор 1",
+      "start_node_id": "node_001"
+    },
+    {
+      "dialogue_id": "movers_2",
+      "title": "Грузчики, холодильник, фоновый разговор 2",
+      "start_node_id": "node_001"
+    },
+    {
+      "dialogue_id": "movers_3",
+      "title": "Грузчики, холодильник, фоновый разговор 3",
+      "start_node_id": "node_001"
+    },
+    {
+      "dialogue_id": "movers_4",
+      "title": "Грузчики, холодильник, фоновый разговор 4",
+      "start_node_id": "node_001"
+    },
+    {
+      "dialogue_id": "movers_5",
+      "title": "Грузчики, холодильник, фоновый разговор 5",
+      "start_node_id": "node_001"
+    },
+    {
+      "dialogue_id": "movers_6",
+      "title": "Грузчики, холодильник, фоновый разговор 6",
+      "start_node_id": "node_001"
     }
   ],
   "Nodes": [
@@ -1573,6 +1603,206 @@
       "type": "Choice",
       "speaker": "misty",
       "text_key": "ui.robotkill_EL2.017",
+      "next_node_id": null
+    },
+    {
+      "node_id": "node_001",
+      "dialogue_id": "movers_1",
+      "type": "Line",
+      "speaker": "brother_guy1",
+      "text_key": "ui.movers_1.001",
+      "next_node_id": "node_002"
+    },
+    {
+      "node_id": "node_002",
+      "dialogue_id": "movers_1",
+      "type": "Line",
+      "speaker": "brother_guy2",
+      "text_key": "ui.movers_1.002",
+      "next_node_id": "node_003"
+    },
+    {
+      "node_id": "node_003",
+      "dialogue_id": "movers_1",
+      "type": "Line",
+      "speaker": "brother_guy1",
+      "text_key": "ui.movers_1.003",
+      "next_node_id": "node_004"
+    },
+    {
+      "node_id": "node_004",
+      "dialogue_id": "movers_1",
+      "type": "Line",
+      "speaker": "brother_guy2",
+      "text_key": "ui.movers_1.004",
+      "next_node_id": "node_005"
+    },
+    {
+      "node_id": "node_005",
+      "dialogue_id": "movers_1",
+      "type": "Line",
+      "speaker": "brother_guy1",
+      "text_key": "ui.movers_1.005",
+      "next_node_id": "node_006"
+    },
+    {
+      "node_id": "node_006",
+      "dialogue_id": "movers_1",
+      "type": "Line",
+      "speaker": "brother_guy2",
+      "text_key": "ui.movers_1.006",
+      "next_node_id": null
+    },
+    {
+      "node_id": "node_001",
+      "dialogue_id": "movers_2",
+      "type": "Line",
+      "speaker": "brother_guy1",
+      "text_key": "ui.movers_2.001",
+      "next_node_id": "node_002"
+    },
+    {
+      "node_id": "node_002",
+      "dialogue_id": "movers_2",
+      "type": "Line",
+      "speaker": "brother_guy2",
+      "text_key": "ui.movers_2.002",
+      "next_node_id": "node_003"
+    },
+    {
+      "node_id": "node_003",
+      "dialogue_id": "movers_2",
+      "type": "Line",
+      "speaker": "brother_guy1",
+      "text_key": "ui.movers_2.003",
+      "next_node_id": "node_004"
+    },
+    {
+      "node_id": "node_004",
+      "dialogue_id": "movers_2",
+      "type": "Line",
+      "speaker": "brother_guy2",
+      "text_key": "ui.movers_2.004",
+      "next_node_id": "node_005"
+    },
+    {
+      "node_id": "node_005",
+      "dialogue_id": "movers_2",
+      "type": "Line",
+      "speaker": "brother_guy1",
+      "text_key": "ui.movers_2.005",
+      "next_node_id": "node_006"
+    },
+    {
+      "node_id": "node_006",
+      "dialogue_id": "movers_2",
+      "type": "Line",
+      "speaker": "brother_guy2",
+      "text_key": "ui.movers_2.006",
+      "next_node_id": null
+    },
+    {
+      "node_id": "node_001",
+      "dialogue_id": "movers_3",
+      "type": "Line",
+      "speaker": "brother_guy1",
+      "text_key": "ui.movers_3.001",
+      "next_node_id": "node_002"
+    },
+    {
+      "node_id": "node_002",
+      "dialogue_id": "movers_3",
+      "type": "Line",
+      "speaker": "brother_guy2",
+      "text_key": "ui.movers_3.002",
+      "next_node_id": null
+    },
+    {
+      "node_id": "node_001",
+      "dialogue_id": "movers_4",
+      "type": "Line",
+      "speaker": "brother_guy1",
+      "text_key": "ui.movers_4.001",
+      "next_node_id": "node_002"
+    },
+    {
+      "node_id": "node_002",
+      "dialogue_id": "movers_4",
+      "type": "Line",
+      "speaker": "brother_guy2",
+      "text_key": "ui.movers_4.002",
+      "next_node_id": "node_003"
+    },
+    {
+      "node_id": "node_003",
+      "dialogue_id": "movers_4",
+      "type": "Line",
+      "speaker": "brother_guy1",
+      "text_key": "ui.movers_4.003",
+      "next_node_id": null
+    },
+    {
+      "node_id": "node_001",
+      "dialogue_id": "movers_5",
+      "type": "Line",
+      "speaker": "brother_guy1",
+      "text_key": "ui.movers_5.001",
+      "next_node_id": "node_002"
+    },
+    {
+      "node_id": "node_002",
+      "dialogue_id": "movers_5",
+      "type": "Line",
+      "speaker": "brother_guy2",
+      "text_key": "ui.movers_5.002",
+      "next_node_id": "node_003"
+    },
+    {
+      "node_id": "node_003",
+      "dialogue_id": "movers_5",
+      "type": "Line",
+      "speaker": "brother_guy1",
+      "text_key": "ui.movers_5.003",
+      "next_node_id": "node_004"
+    },
+    {
+      "node_id": "node_004",
+      "dialogue_id": "movers_5",
+      "type": "Line",
+      "speaker": "brother_guy2",
+      "text_key": "ui.movers_5.004",
+      "next_node_id": "node_005"
+    },
+    {
+      "node_id": "node_005",
+      "dialogue_id": "movers_5",
+      "type": "Line",
+      "speaker": "brother_guy1",
+      "text_key": "ui.movers_5.005",
+      "next_node_id": "node_006"
+    },
+    {
+      "node_id": "node_006",
+      "dialogue_id": "movers_5",
+      "type": "Line",
+      "speaker": "brother_guy2",
+      "text_key": "ui.movers_5.006",
+      "next_node_id": null
+    },
+    {
+      "node_id": "node_001",
+      "dialogue_id": "movers_6",
+      "type": "Line",
+      "speaker": "brother_guy1",
+      "text_key": "ui.movers_6.001",
+      "next_node_id": "node_002"
+    },
+    {
+      "node_id": "node_002",
+      "dialogue_id": "movers_6",
+      "type": "Line",
+      "speaker": "brother_guy2",
+      "text_key": "ui.movers_6.002",
       "next_node_id": null
     }
   ],

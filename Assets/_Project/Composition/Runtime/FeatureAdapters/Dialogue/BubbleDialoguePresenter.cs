@@ -8,7 +8,9 @@ using Zenject;
 
 namespace ChainSawLeg.Composition
 {
-    public sealed class BubbleDialoguePresenter : MonoBehaviour, IBubbleDialogueTextProgress, IBackgroundDialoguePresenter
+    public sealed class BubbleDialoguePresenter : MonoBehaviour,
+        IBubbleDialogueTextProgress,
+        IBackgroundDialoguePresenter
     {
         [Header("References")]
         [SerializeField]
@@ -175,12 +177,16 @@ namespace ChainSawLeg.Composition
                     $"[BubbleDialoguePresenter] Session '{session.Id}' has no current node.",
                     this);
 
+                UnbindSession(session);
+
                 return false;
             }
 
             presentation.IsReady = ShowNode(
                 presentation,
                 session.Runner.CurrentNode);
+
+            RefreshBackgroundDimming();
 
             return presentation.IsReady;
         }
@@ -219,6 +225,8 @@ namespace ChainSawLeg.Composition
             }
 
             presentations.Remove(session);
+
+            RefreshBackgroundDimming();
         }
 
         public void UnbindSession()
@@ -242,6 +250,45 @@ namespace ChainSawLeg.Composition
                 UnbindSession(session);
 
             interactiveSession = null;
+        }
+
+        // --------------------------------------------------
+        // Background dimming
+        // --------------------------------------------------
+
+        private bool HasActivePlayerSession()
+        {
+            foreach (SessionPresentation presentation in presentations.Values)
+            {
+                if (presentation.Session.Priority ==
+                    DialoguePriority.Player)
+                {
+                    return true;
+                }
+            }
+
+            return false;
+        }
+
+        private void RefreshBackgroundDimming()
+        {
+            bool shouldDimBackground =
+                HasActivePlayerSession();
+
+            foreach (SessionPresentation presentation in presentations.Values)
+            {
+                if (presentation.Session.Priority !=
+                    DialoguePriority.Background)
+                {
+                    continue;
+                }
+
+                if (presentation.Bubble == null)
+                    continue;
+
+                presentation.Bubble.SetDimmed(
+                    shouldDimBackground);
+            }
         }
 
         // --------------------------------------------------
@@ -477,6 +524,14 @@ namespace ChainSawLeg.Composition
             }
 
             presentation.Bubble.SetTarget(dialogueAnchor);
+
+            bool shouldDim =
+                presentation.Session.Priority ==
+                DialoguePriority.Background &&
+                HasActivePlayerSession();
+
+            presentation.Bubble.SetDimmed(shouldDim);
+
             presentation.Bubble.Show(localizedText);
 
             return true;
@@ -511,6 +566,8 @@ namespace ChainSawLeg.Composition
                         currentNode);
                 }
             }
+
+            RefreshBackgroundDimming();
         }
 
         private void SubscribeToLanguageChanges()

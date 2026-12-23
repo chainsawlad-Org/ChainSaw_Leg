@@ -1,6 +1,6 @@
+
 using System;
 using System.Collections.Generic;
-using System.Linq;
 using ChainSawLeg.Features.Dialogue;
 
 namespace ChainSawLeg.Coordination.Runtime
@@ -14,6 +14,8 @@ namespace ChainSawLeg.Coordination.Runtime
         private readonly HashSet<DialogueSession> ownedSessions = new();
 
         private bool isDisposed;
+
+        public event Action<DialogueSession> SessionEnded;
 
         public BackgroundDialogueController(
             IDialogueManager dialogueManager,
@@ -57,13 +59,10 @@ namespace ChainSawLeg.Coordination.Runtime
             DialogueStartResult result =
                 dialogueManager.TryStart(request);
 
-            if (!result.Success)
+            if (!result.Success || result.Session == null)
                 return result;
 
             DialogueSession session = result.Session;
-
-            if (session == null)
-                return result;
 
             if (!IsSessionActive(session))
                 return result;
@@ -86,6 +85,36 @@ namespace ChainSawLeg.Coordination.Runtime
             return result;
         }
 
+        public bool TryStop(
+            DialogueSession session,
+            DialogueEndReason reason = DialogueEndReason.Cancelled)
+        {
+            if (isDisposed || session == null)
+                return false;
+
+            if (!ownedSessions.Contains(session))
+                return false;
+
+            if (reason == DialogueEndReason.None ||
+                reason == DialogueEndReason.Completed)
+            {
+                throw new ArgumentException(
+                    "TryStop requires an interruption or cancellation reason.",
+                    nameof(reason));
+            }
+
+            if (IsSessionActive(session))
+            {
+                dialogueManager.EndSession(session, reason);
+            }
+            else
+            {
+                OnSessionEnded(session);
+            }
+
+            return true;
+        }
+
         private void OnSessionEnded(DialogueSession session)
         {
             if (session == null ||
@@ -95,6 +124,8 @@ namespace ChainSawLeg.Coordination.Runtime
             }
 
             presenter.UnbindSession(session);
+
+            SessionEnded?.Invoke(session);
         }
 
         private bool IsSessionActive(DialogueSession session)
@@ -111,13 +142,18 @@ namespace ChainSawLeg.Coordination.Runtime
 
         public void Dispose()
         {
+            if (isDisposed)
+                return;
+
+            isDisposed = true;
+
             dialogueManager.SessionEnded -= OnSessionEnded;
 
             var sessions = new List<DialogueSession>(ownedSessions);
 
-            foreach (var session in sessions)
+            foreach (DialogueSession session in sessions)
             {
-                if (dialogueManager.ActiveSessions.Contains(session))
+                if (IsSessionActive(session))
                 {
                     dialogueManager.EndSession(
                         session,
@@ -128,6 +164,7 @@ namespace ChainSawLeg.Coordination.Runtime
             }
 
             ownedSessions.Clear();
+            SessionEnded = null;
         }
     }
 }

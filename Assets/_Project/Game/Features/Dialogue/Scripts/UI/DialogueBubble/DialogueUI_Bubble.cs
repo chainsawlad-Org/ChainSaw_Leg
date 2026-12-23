@@ -1,4 +1,3 @@
-
 using System.Collections;
 using System.Collections.Generic;
 using DG.Tweening;
@@ -43,13 +42,19 @@ namespace ChainSawLeg.Features.Dialogue
         [SerializeField] private float hideDuration = 0.15f;
         [SerializeField] private float hideEndScale = 0.7f;
 
+        [Header("Background Dimming")]
+        [SerializeField, Range(0f, 1f)]
+        private float dimmedAlpha = 0.45f;
+
         private Transform target;
         private RectTransform canvasRect;
 
         private Vector3 defaultCanvasScale;
 
         private Coroutine typingCoroutine;
+
         private Tween visibilityTween;
+        private Tween alphaTween;
 
         private readonly List<string> pages = new List<string>();
 
@@ -57,6 +62,7 @@ namespace ChainSawLeg.Features.Dialogue
 
         private bool isHiding;
         private bool hasAppeared;
+        private bool isDimmed;
 
         public bool IsTyping { get; private set; }
 
@@ -182,6 +188,7 @@ namespace ChainSawLeg.Features.Dialogue
 
             StopTyping();
             StopVisibilityAnimation();
+            StopAlphaAnimation();
 
             pages.Clear();
             currentPageIndex = 0;
@@ -198,10 +205,10 @@ namespace ChainSawLeg.Features.Dialogue
 
             if (canvasGroup != null)
             {
-                sequence.Join(
-                    canvasGroup.DOFade(
-                        0f,
-                        hideDuration));
+                alphaTween = canvasGroup
+                    .DOFade(0f, hideDuration)
+                    .SetEase(Ease.InQuad)
+                    .OnComplete(() => alphaTween = null);
             }
 
             visibilityTween = sequence.OnComplete(() =>
@@ -223,6 +230,24 @@ namespace ChainSawLeg.Features.Dialogue
         public void SetPosition(Vector3 worldPosition)
         {
             transform.position = worldPosition;
+        }
+
+        public void SetDimmed(bool dimmed)
+        {
+            isDimmed = dimmed;
+
+            if (canvasGroup == null || isHiding)
+                return;
+
+            StopAlphaAnimation();
+
+            float targetAlpha =
+                isDimmed ? dimmedAlpha : 1f;
+
+            alphaTween = canvasGroup
+                .DOFade(targetAlpha, 0.2f)
+                .SetEase(Ease.OutQuad)
+                .OnComplete(() => alphaTween = null);
         }
 
         private void SetMaximumLayout()
@@ -336,9 +361,6 @@ namespace ChainSawLeg.Features.Dialogue
             canvasRect.localScale =
                 defaultCanvasScale * showStartScale;
 
-            if (canvasGroup != null)
-                canvasGroup.alpha = 0f;
-
             Sequence sequence = DOTween.Sequence();
 
             sequence.Join(
@@ -349,10 +371,15 @@ namespace ChainSawLeg.Features.Dialogue
 
             if (canvasGroup != null)
             {
-                sequence.Join(
-                    canvasGroup.DOFade(
-                        1f,
-                        showDuration));
+                StopAlphaAnimation();
+
+                float targetAlpha =
+                    isDimmed ? dimmedAlpha : 1f;
+
+                alphaTween = canvasGroup
+                    .DOFade(targetAlpha, showDuration)
+                    .SetEase(Ease.OutQuad)
+                    .OnComplete(() => alphaTween = null);
             }
 
             visibilityTween = sequence.OnComplete(() =>
@@ -406,17 +433,27 @@ namespace ChainSawLeg.Features.Dialogue
 
         private void StopVisibilityAnimation()
         {
-            if (visibilityTween != null)
-            {
-                visibilityTween.Kill();
-                visibilityTween = null;
-            }
+            if (visibilityTween == null)
+                return;
+
+            visibilityTween.Kill();
+            visibilityTween = null;
+        }
+
+        private void StopAlphaAnimation()
+        {
+            if (alphaTween == null)
+                return;
+
+            alphaTween.Kill();
+            alphaTween = null;
         }
 
         private void OnDestroy()
         {
             StopTyping();
             StopVisibilityAnimation();
+            StopAlphaAnimation();
         }
     }
 }

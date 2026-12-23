@@ -12485,7 +12485,7 @@ Transform:
   m_GameObject: {fileID: 1940182106861229576}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 30.06, y: 9.16, z: 0}
+  m_LocalPosition: {x: 30.9, y: 9.02, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -20106,6 +20106,37 @@ SpriteRenderer:
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
+--- !u!1 &2794275873422813944
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 3220041149999223980}
+  m_Layer: 5
+  m_Name: DialogueAnchor
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &3220041149999223980
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2794275873422813944}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -0.54, y: 1.9, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 2128184226669656898}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &2800738151663632675
 GameObject:
   m_ObjectHideFlags: 0
@@ -33489,6 +33520,9 @@ GameObject:
   - component: {fileID: 51174428472308646}
   - component: {fileID: 5309844397570752098}
   - component: {fileID: 7467129475900664867}
+  - component: {fileID: 1665005158772877615}
+  - component: {fileID: 2177217482530561501}
+  - component: {fileID: 1737808478498307431}
   m_Layer: 0
   m_Name: CoolMan
   m_TagString: Untagged
@@ -33508,7 +33542,8 @@ Transform:
   m_LocalPosition: {x: 0.57, y: 0.2, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
-  m_Children: []
+  m_Children:
+  - {fileID: 1479124072650835699}
   m_Father: {fileID: 7554876863904088361}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!212 &51174428472308646
@@ -33635,6 +33670,64 @@ BoxCollider2D:
   m_AutoTiling: 0
   m_Size: {x: 2.1849828, y: 0.6423874}
   m_EdgeRadius: 0
+--- !u!114 &1665005158772877615
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3532250715761513045}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bc698f04284fe4951973b7839278702c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: ChainSawLeg.Features.Dialogue.Runtime::ChainSawLeg.Features.Dialogue.DialogueSpeaker
+  speakerId: CoolMan
+  dialogueAnchor: {fileID: 1479124072650835699}
+--- !u!114 &2177217482530561501
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3532250715761513045}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f4401f714c82749ccba9e753dc9070ed, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: ChainSawLeg.Features.Exploration.Runtime::ChainSawLeg.Features.Exploration.NpcDialogueInteractable
+  interactionPrompt: Press E to talk
+  canRepeat: 1
+  startsBusy: 0
+  onInteract:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 1737808478498307431}
+        m_TargetAssemblyTypeName: ChainSawLeg.Application.StartBubbleDialogueOnInteract,
+          ChainSawLeg.Composition.Runtime
+        m_MethodName: StartDialogue
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+--- !u!114 &1737808478498307431
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3532250715761513045}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 85a1013ece12e42488150d5887624360, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: ChainSawLeg.Composition.Runtime::ChainSawLeg.Application.StartBubbleDialogueOnInteract
+  dialogueId: robotkill_MakandEndy
 --- !u!1 &3555565454432138742
 GameObject:
   m_ObjectHideFlags: 0
@@ -34883,6 +34976,37 @@ MonoBehaviour:
   setAnotherBelowSprite: 0
   spriteBelow: {fileID: 0}
   drawGizmos: 0
+--- !u!1 &3701491513450766037
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 6264565464414236681}
+  m_Layer: 0
+  m_Name: DialogueAnchor
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &6264565464414236681
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3701491513450766037}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 1.42, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 677009246168521864}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &3705426690048912092
 GameObject:
   m_ObjectHideFlags: 0
@@ -37695,6 +37819,37 @@ MonoBehaviour:
   setAnotherBelowSprite: 1
   spriteBelow: {fileID: 457394802392473507}
   drawGizmos: 0
+--- !u!1 &4513372818533037398
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1479124072650835699}
+  m_Layer: 5
+  m_Name: DialogueAnchor
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1479124072650835699
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4513372818533037398}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -0.17, y: 1.18, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 4219231608356682205}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &4524422929920914250
 GameObject:
   m_ObjectHideFlags: 0
@@ -47061,6 +47216,37 @@ SpriteRenderer:
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
+--- !u!1 &6406651074331243904
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 8283067776651392805}
+  m_Layer: 0
+  m_Name: DialogueAnchor
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &8283067776651392805
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6406651074331243904}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 1.53, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 8028502186010739456}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &6468049726725406422
 GameObject:
   m_ObjectHideFlags: 0
@@ -56492,6 +56678,9 @@ GameObject:
   - component: {fileID: 4328173889563226819}
   - component: {fileID: 6266941234095961519}
   - component: {fileID: 8987697516478975355}
+  - component: {fileID: 810611367148307642}
+  - component: {fileID: 741804101749118174}
+  - component: {fileID: 905504432992164679}
   m_Layer: 0
   m_Name: Babylexa
   m_TagString: Untagged
@@ -56511,7 +56700,8 @@ Transform:
   m_LocalPosition: {x: 42.99, y: -4.77, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
-  m_Children: []
+  m_Children:
+  - {fileID: 3220041149999223980}
   m_Father: {fileID: 6842968897365275120}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!212 &4328173889563226819
@@ -56629,6 +56819,64 @@ CapsuleCollider2D:
   m_Offset: {x: 0.050512582, y: -1.7980716}
   m_Size: {x: 4.8191876, y: 1.0373689}
   m_Direction: 1
+--- !u!114 &810611367148307642
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7607504962085172855}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 85a1013ece12e42488150d5887624360, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: ChainSawLeg.Composition.Runtime::ChainSawLeg.Application.StartBubbleDialogueOnInteract
+  dialogueId: Roks_3
+--- !u!114 &741804101749118174
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7607504962085172855}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bc698f04284fe4951973b7839278702c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: ChainSawLeg.Features.Dialogue.Runtime::ChainSawLeg.Features.Dialogue.DialogueSpeaker
+  speakerId: roks
+  dialogueAnchor: {fileID: 3220041149999223980}
+--- !u!114 &905504432992164679
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7607504962085172855}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f4401f714c82749ccba9e753dc9070ed, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: ChainSawLeg.Features.Exploration.Runtime::ChainSawLeg.Features.Exploration.NpcDialogueInteractable
+  interactionPrompt: Press E to talk
+  canRepeat: 1
+  startsBusy: 0
+  onInteract:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 810611367148307642}
+        m_TargetAssemblyTypeName: ChainSawLeg.Application.StartBubbleDialogueOnInteract,
+          ChainSawLeg.Composition.Runtime
+        m_MethodName: StartDialogue
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!1 &7627572145322684975
 GameObject:
   m_ObjectHideFlags: 0
@@ -70068,6 +70316,9 @@ GameObject:
   - component: {fileID: 9107767521401751886}
   - component: {fileID: 7024153668835245552}
   - component: {fileID: 165905660315526383}
+  - component: {fileID: 4774988775679694915}
+  - component: {fileID: 8950004650359782963}
+  - component: {fileID: 1277114980421772474}
   m_Layer: 0
   m_Name: TrashGuy2
   m_TagString: Untagged
@@ -70087,7 +70338,8 @@ Transform:
   m_LocalPosition: {x: 34.18, y: 9.95, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
-  m_Children: []
+  m_Children:
+  - {fileID: 6264565464414236681}
   m_Father: {fileID: 6842968897365275120}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!212 &9107767521401751886
@@ -70205,6 +70457,64 @@ CapsuleCollider2D:
   m_Offset: {x: -0.3127807, y: -1.4919933}
   m_Size: {x: 1.7839236, y: 0.46454245}
   m_Direction: 1
+--- !u!114 &4774988775679694915
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8543435035678344055}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bc698f04284fe4951973b7839278702c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: ChainSawLeg.Features.Dialogue.Runtime::ChainSawLeg.Features.Dialogue.DialogueSpeaker
+  speakerId: TrashGuy2
+  dialogueAnchor: {fileID: 6264565464414236681}
+--- !u!114 &8950004650359782963
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8543435035678344055}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f4401f714c82749ccba9e753dc9070ed, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: ChainSawLeg.Features.Exploration.Runtime::ChainSawLeg.Features.Exploration.NpcDialogueInteractable
+  interactionPrompt: Press E to talk
+  canRepeat: 1
+  startsBusy: 0
+  onInteract:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 1277114980421772474}
+        m_TargetAssemblyTypeName: ChainSawLeg.Application.StartBubbleDialogueOnInteract,
+          ChainSawLeg.Composition.Runtime
+        m_MethodName: StartDialogue
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+--- !u!114 &1277114980421772474
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8543435035678344055}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 85a1013ece12e42488150d5887624360, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: ChainSawLeg.Composition.Runtime::ChainSawLeg.Application.StartBubbleDialogueOnInteract
+  dialogueId: robotkill_MakandEndy
 --- !u!1 &8588744508433390783
 GameObject:
   m_ObjectHideFlags: 0
@@ -78879,6 +79189,7 @@ GameObject:
   - component: {fileID: 3071119355642837353}
   - component: {fileID: 8645006687948021819}
   - component: {fileID: 5814384603926453555}
+  - component: {fileID: 4305597239005997451}
   m_Layer: 0
   m_Name: TrashGuy1
   m_TagString: Untagged
@@ -78898,7 +79209,8 @@ Transform:
   m_LocalPosition: {x: 25.87, y: 9.83, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
-  m_Children: []
+  m_Children:
+  - {fileID: 8283067776651392805}
   m_Father: {fileID: 6842968897365275120}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!212 &3071119355642837353
@@ -79016,6 +79328,20 @@ CapsuleCollider2D:
   m_Offset: {x: 0.073911615, y: -1.4919934}
   m_Size: {x: 1.9037416, y: 0.46454245}
   m_Direction: 1
+--- !u!114 &4305597239005997451
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 9172650769693522753}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bc698f04284fe4951973b7839278702c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: ChainSawLeg.Features.Dialogue.Runtime::ChainSawLeg.Features.Dialogue.DialogueSpeaker
+  speakerId: TrashGuy1
+  dialogueAnchor: {fileID: 8283067776651392805}
 --- !u!1 &9199398096053684708
 GameObject:
   m_ObjectHideFlags: 0

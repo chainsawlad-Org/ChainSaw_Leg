@@ -177,311 +177,6 @@
     },
     {
       "language": "ru",
-      "key": "ui.ksu_stolovaya.001",
-      "text": "Угадай, кто?"
-    },
-    {
-      "language": "ru",
-      "key": "ui.ksu_stolovaya.002",
-      "text": "Ты пришла?"
-    },
-    {
-      "language": "ru",
-      "key": "ui.ksu_stolovaya.003",
-      "text": "А ты че?"
-    },
-    {
-      "language": "ru",
-      "key": "ui.ksu_stolovaya.004",
-      "text": "Реально думала, что я не приду?"
-    },
-    {
-      "language": "ru",
-      "key": "ui.ksu_stolovaya.005",
-      "text": "Я думала, ты решила остаться в кровати до отчисления."
-    },
-    {
-      "language": "ru",
-      "key": "ui.ksu_stolovaya.006",
-      "text": "Ну, я не выдержала лютого спама."
-    },
-    {
-      "language": "ru",
-      "key": "ui.ksu_stolovaya.007",
-      "text": "Я спамлю весь месяц."
-    },
-    {
-      "language": "ru",
-      "key": "ui.ksu_stolovaya.008",
-      "text": "Что изменилось?"
-    },
-    {
-      "language": "ru",
-      "key": "ui.ksu_stolovaya.009",
-      "text": "А че?"
-    },
-    {
-      "language": "ru",
-      "key": "ui.ksu_stolovaya.010",
-      "text": "Ты чем недовольна-то?"
-    },
-    {
-      "language": "ru",
-      "key": "ui.ksu_stolovaya.011",
-      "text": "Могу и уйти, если не нужна."
-    },
-    {
-      "language": "ru",
-      "key": "ui.ksu_stolovaya.012",
-      "text": "Не стоит."
-    },
-    {
-      "language": "ru",
-      "key": "ui.ksu_stolovaya.013",
-      "text": "Я искренне рада, что ты пришла."
-    },
-    {
-      "language": "ru",
-      "key": "ui.ksu_stolovaya.014",
-      "text": "Ну, конечно, ты рада."
-    },
-    {
-      "language": "ru",
-      "key": "ui.ksu_stolovaya.015",
-      "text": "Вообще могла б и не писать."
-    },
-    {
-      "language": "ru",
-      "key": "ui.ksu_stolovaya.016",
-      "text": "Я бы и так пришла, не маленькая."
-    },
-    {
-      "language": "ru",
-      "key": "ui.ksu_stolovaya.017",
-      "text": "Я не сомневаюсь в твоей самостоятельности, но хотела убедиться, что ты помнишь, какой сегодня день."
-    },
-    {
-      "language": "ru",
-      "key": "ui.ksu_stolovaya.018",
-      "text": "Ну, да. Помню."
-    },
-    {
-      "language": "ru",
-      "key": "ui.ksu_stolovaya.019",
-      "text": "Вы будете сдавать свои проектики."
-    },
-    {
-      "language": "ru",
-      "key": "ui.ksu_stolovaya.020",
-      "text": "И стоило же вставать в такую рань ради этого."
-    },
-    {
-      "language": "ru",
-      "key": "ui.ksu_stolovaya.021",
-      "text": "Мисти, ты читала мои сообщения?"
-    },
-    {
-      "language": "ru",
-      "key": "ui.ksu_stolovaya.022",
-      "text": "Мисс ок будет добиваться твоего отчисления."
-    },
-    {
-      "language": "ru",
-      "key": "ui.ksu_stolovaya.023",
-      "text": "И, поверь, она не блефует."
-    },
-    {
-      "language": "ru",
-      "key": "ui.ksu_stolovaya.024",
-      "text": "Отчислит – ну и хрен с ним. Кому не плевать."
-    },
-    {
-      "language": "ru",
-      "key": "ui.ksu_stolovaya.025",
-      "text": "Мне не плевать."
-    },
-    {
-      "language": "ru",
-      "key": "ui.ksu_stolovaya.026",
-      "text": "Просто…"
-    },
-    {
-      "language": "ru",
-      "key": "ui.ksu_stolovaya.027",
-      "text": "Ты когда-нибудь задумывалась, что у меня могло не быть плана, который решит все твои проблемы?"
-    },
-    {
-      "language": "ru",
-      "key": "ui.ksu_stolovaya.028",
-      "text": "Не выдумывай, Ксю."
-    },
-    {
-      "language": "ru",
-      "key": "ui.ksu_stolovaya.029",
-      "text": "Давай, выкладывай, че мне делать."
-    },
-    {
-      "language": "ru",
-      "key": "ui.ksu_stolovaya.030",
-      "text": "Во-первых, говоришь всем, что мы соавторы."
-    },
-    {
-      "language": "ru",
-      "key": "ui.ksu_stolovaya.031",
-      "text": "Во-вторых, выступаешь так, будто прекрасно понимаешь, о чем идет речь."
-    },
-    {
-      "language": "ru",
-      "key": "ui.ksu_stolovaya.032",
-      "text": "И в итоге нам ставят «отлично»."
-    },
-    {
-      "language": "ru",
-      "key": "ui.ksu_stolovaya.033",
-      "text": "Ты че хочешь сохранить стипендию?"
-    },
-    {
-      "language": "ru",
-      "key": "ui.ksu_stolovaya.034",
-      "text": "Очнись, нам светит тройбан!"
-    },
-    {
-      "language": "ru",
-      "key": "ui.ksu_stolovaya.035",
-      "text": "Все получится. Ведь это проект про девочек-монстров."
-    },
-    {
-      "language": "ru",
-      "key": "ui.ksu_stolovaya.036",
-      "text": "Да, ладно. Не могла придумать че попроще?"
-    },
-    {
-      "language": "ru",
-      "key": "ui.ksu_stolovaya.037",
-      "text": "Это ты шаришь за внутренности монстров, а я их только резать могу."
-    },
-    {
-      "language": "ru",
-      "key": "ui.ksu_stolovaya.038",
-      "text": "Не только резать, но и защищать."
-    },
-    {
-      "language": "ru",
-      "key": "ui.ksu_stolovaya.039",
-      "text": "Ты рофлишь? "
-    },
-    {
-      "language": "ru",
-      "key": "ui.ksu_stolovaya.040",
-      "text": "Вспомни, сколько раз ты жаловалась."
-    },
-    {
-      "language": "ru",
-      "key": "ui.ksu_stolovaya.041",
-      "text": "«Гражданские только паникуют и мешаются под ногами»."
-    },
-    {
-      "language": "ru",
-      "key": "ui.ksu_stolovaya.042",
-      "text": "«Ни первую помощь оказать, ни в ООМ позвонить»."
-    },
-    {
-      "language": "ru",
-      "key": "ui.ksu_stolovaya.043",
-      "text": "Это все твои слова."
-    },
-    {
-      "language": "ru",
-      "key": "ui.ksu_stolovaya.044",
-      "text": "А в тот последний раз, если бы не было толпы..."
-    },
-    {
-      "language": "ru",
-      "key": "ui.ksu_stolovaya.045",
-      "text": "Короче!"
-    },
-    {
-      "language": "ru",
-      "key": "ui.ksu_stolovaya.046",
-      "text": "Твоих знаний хватит."
-    },
-    {
-      "language": "ru",
-      "key": "ui.ksu_stolovaya.047",
-      "text": "Ведь мы представляем устройство, которое обучает, как нужно действовать при встрече с девочкой-монстром."
-    },
-    {
-      "language": "ru",
-      "key": "ui.ksu_stolovaya.048",
-      "text": "Ништяк. Тогда мне не о чем волноваться."
-    },
-    {
-      "language": "ru",
-      "key": "ui.ksu_stolovaya.049",
-      "text": "Не торопись."
-    },
-    {
-      "language": "ru",
-      "key": "ui.ksu_stolovaya.050",
-      "text": "Сначала нам нужно выступить."
-    },
-    {
-      "language": "ru",
-      "key": "ui.ksu_stolovaya.051",
-      "text": "Не парься. Я же здесь."
-    },
-    {
-      "language": "ru",
-      "key": "ui.ksu_stolovaya.052",
-      "text": "Я соберу вещи и догоню тебя."
-    },
-    {
-      "language": "ru",
-      "key": "ui.ksu_stolovaya.053",
-      "text": "Э-э-э..."
-    },
-    {
-      "language": "ru",
-      "key": "ui.ksu_stolovaya.054",
-      "text": "А куда идти-то?"
-    },
-    {
-      "language": "ru",
-      "key": "ui.ksu_stolovaya.055",
-      "text": "..."
-    },
-    {
-      "language": "ru",
-      "key": "ui.ksu_stolovaya.056",
-      "text": "На крышу."
-    },
-    {
-      "language": "ru",
-      "key": "ui.ksu_stolovaya1.001",
-      "text": "Я, ну, типа."
-    },
-    {
-      "language": "ru",
-      "key": "ui.ksu_stolovaya1.002",
-      "text": "Кароче, я забыла куда идти."
-    },
-    {
-      "language": "ru",
-      "key": "ui.ksu_stolovaya1.003",
-      "text": "..."
-    },
-    {
-      "language": "ru",
-      "key": "ui.ksu_stolovaya1.004",
-      "text": "Не смотри так!"
-    },
-    {
-      "language": "ru",
-      "key": "ui.ksu_stolovaya1.005",
-      "text": "Поднимайся наверх."
-    },
-    {
-      "language": "ru",
       "key": "ui.vastupl_1.001",
       "text": "Ваше время пошло."
     },
@@ -574,121 +269,6 @@
       "language": "ru",
       "key": "ui.vastupl_3.004",
       "text": "Забери зачетку в моем кабинете."
-    },
-    {
-      "language": "ru",
-      "key": "ui.chad_2_floor_post_exam.001",
-      "text": "Привет. Круто выступила."
-    },
-    {
-      "language": "ru",
-      "key": "ui.chad_2_floor_post_exam.002",
-      "text": "Я там чуть не сдохла."
-    },
-    {
-      "language": "ru",
-      "key": "ui.chad_2_floor_post_exam.003",
-      "text": "Видел. Все равно круто."
-    },
-    {
-      "language": "ru",
-      "key": "ui.chad_2_floor_post_exam.004",
-      "text": "Ты че, безумный фанат?"
-    },
-    {
-      "language": "ru",
-      "key": "ui.chad_2_floor_post_exam.005",
-      "text": "Чед. Мы в одной группе учимся."
-    },
-    {
-      "language": "ru",
-      "key": "ui.chad_2_floor_post_exam.006",
-      "text": "Ага. Еще один."
-    },
-    {
-      "language": "ru",
-      "key": "ui.chad_2_floor_post_exam.007",
-      "text": "Еще один?"
-    },
-    {
-      "language": "ru",
-      "key": "ui.chad_2_floor_post_exam.008",
-      "text": "Забей. Че тебе надо?"
-    },
-    {
-      "language": "ru",
-      "key": "ui.chad_2_floor_post_exam.009",
-      "text": "Хочешь пойти на корт?"
-    },
-    {
-      "language": "ru",
-      "key": "ui.chad_2_floor_post_exam.010",
-      "text": "Зачем?"
-    },
-    {
-      "language": "ru",
-      "key": "ui.chad_2_floor_post_exam.011",
-      "text": "Попинаем мяч."
-    },
-    {
-      "language": "ru",
-      "key": "ui.chad_2_floor_post_exam.012",
-      "text": "Че? Нафига?"
-    },
-    {
-      "language": "ru",
-      "key": "ui.chad_2_floor_post_exam.013",
-      "text": "Когда моя сестра лежала в больнице, я в свободные часы пропадал на корте."
-    },
-    {
-      "language": "ru",
-      "key": "ui.chad_2_floor_post_exam.014",
-      "text": "Там проще думалось."
-    },
-    {
-      "language": "ru",
-      "key": "ui.chad_2_floor_post_exam.015",
-      "text": "Тебе, кажется, тоже надо проветриться."
-    },
-    {
-      "language": "ru",
-      "key": "ui.chad_2_floor_post_exam.016",
-      "text": "Эй! Это не как у тебя."
-    },
-    {
-      "language": "ru",
-      "key": "ui.chad_2_floor_post_exam.017",
-      "text": "Я справлюсь с каким-то там экзаменом."
-    },
-    {
-      "language": "ru",
-      "key": "ui.chad_2_floor_post_exam.018",
-      "text": "Я понял."
-    },
-    {
-      "language": "ru",
-      "key": "ui.chad_2_floor_post_exam.019",
-      "text": "Боишься проиграть капитану флорбольной команды?"
-    },
-    {
-      "language": "ru",
-      "key": "ui.chad_2_floor_post_exam.020",
-      "text": "Че?!"
-    },
-    {
-      "language": "ru",
-      "key": "ui.chad_2_floor_post_exam.021",
-      "text": "Не плачь, когда счет будет 0:100!"
-    },
-    {
-      "language": "ru",
-      "key": "ui.chad_2_floor_post_exam.022",
-      "text": "Я постараюсь."
-    },
-    {
-      "language": "ru",
-      "key": "ui.chad_2_floor_post_exam.023",
-      "text": "Ну, так погнали!"
     },
     {
       "language": "ru",
@@ -1594,6 +1174,346 @@
       "language": "en",
       "key": "character.roks.name",
       "text": "Roks"
+    },
+    {
+      "language": "ru",
+      "key": "ui.ksu_stolovaya2.001",
+      "text": "Ты пришла?"
+    },
+    {
+      "language": "ru",
+      "key": "ui.ksu_stolovaya2.002",
+      "text": "Я думала, ты решила остаться в кровати до отчисления."
+    },
+    {
+      "language": "ru",
+      "key": "ui.ksu_stolovaya2.003",
+      "text": "Я спамлю весь месяц. Что изменилось?"
+    },
+    {
+      "language": "ru",
+      "key": "ui.ksu_stolovaya2.004",
+      "text": "Ты не отвечала мне всё это время. Твоя бабушка не пускала меня на порог."
+    },
+    {
+      "language": "ru",
+      "key": "ui.ksu_stolovaya2.005",
+      "text": "В любом случае. Я искренне рада, что ты пришла."
+    },
+    {
+      "language": "ru",
+      "key": "ui.ksu_stolovaya2.006",
+      "text": "Я спамлю весь месяц. Что изменилось?"
+    },
+    {
+      "language": "ru",
+      "key": "ui.ksu_stolovaya2.007",
+      "text": "Нет. Я искренне рада, что ты пришла."
+    },
+    {
+      "language": "ru",
+      "key": "ui.ksu_stolovaya2.008",
+      "text": "Мы сегодня на одной волне."
+    },
+    {
+      "language": "ru",
+      "key": "ui.ksu_stolovaya2.009",
+      "text": "Я не сомневаюсь в твоей самостоятельности, но хотела убедиться, что ты помнишь, какой сегодня день."
+    },
+    {
+      "language": "ru",
+      "key": "ui.ksu_stolovaya2.010",
+      "text": "Будь немного серьёзнее. Мисс Ок будет добиваться твоего отчисления. И, поверь, она не блефует."
+    },
+    {
+      "language": "ru",
+      "key": "ui.ksu_stolovaya2.011",
+      "text": "Мисти, ты читала мои сообщения? Мисс ок будет добиваться твоего отчисления. И, поверь, она не блефует."
+    },
+    {
+      "language": "ru",
+      "key": "ui.ksu_stolovaya2.012",
+      "text": "Перестань говорить глупости. Мисс ок будет добиваться твоего отчисления. И, поверь, она не блефует."
+    },
+    {
+      "language": "ru",
+      "key": "ui.ksu_stolovaya2.013",
+      "text": "Ты когда-нибудь задумывалась, что у меня могло не быть плана, который решит все твои проблемы?"
+    },
+    {
+      "language": "ru",
+      "key": "ui.ksu_stolovaya2.014",
+      "text": "Во-первых, говоришь всем, что мы соавторы. Во-вторых, выступаешь так, будто прекрасно понимаешь, о чем идет речь. И в итоге нам ставят «отлично»."
+    },
+    {
+      "language": "ru",
+      "key": "ui.ksu_stolovaya2.015",
+      "text": "Вот почему в комиссии три человека."
+    },
+    {
+      "language": "ru",
+      "key": "ui.ksu_stolovaya2.016",
+      "text": "Все получится. Ведь это проект про девочек-монстров."
+    },
+    {
+      "language": "ru",
+      "key": "ui.ksu_stolovaya2.017",
+      "text": "Не только резать, но и защищать."
+    },
+    {
+      "language": "ru",
+      "key": "ui.ksu_stolovaya2.018",
+      "text": "Какую тему ты хотела выбрать?"
+    },
+    {
+      "language": "ru",
+      "key": "ui.ksu_stolovaya2.019",
+      "text": "«Гражданские только паникуют и мешаются под ногами». «Ни первую помощь оказать, ни в ООМ позвонить». Это все твои слова. А в ТОТ РАЗ, если бы не было толпы..."
+    },
+    {
+      "language": "ru",
+      "key": "ui.ksu_stolovaya2.020",
+      "text": "Твоих знаний хватит. Ведь мы представляем устройство, которое обучает, как нужно действовать при встрече с девочкой-монстром."
+    },
+    {
+      "language": "ru",
+      "key": "ui.ksu_stolovaya2.021",
+      "text": "Сначала нам нужно выступить."
+    },
+    {
+      "language": "ru",
+      "key": "ui.ksu_stolovaya2.022",
+      "text": "Я соберу вещи и догоню тебя. Увидимся на крыше."
+    },
+    {
+      "language": "ru",
+      "key": "ui.ksu_stolovaya2.023",
+      "text": "Спасибо, Мисти. Но, тебе всё равно придётся поработать."
+    },
+    {
+      "language": "ru",
+      "key": "ui.ksu_stolovaya2.024",
+      "text": "Разве я могла звать тебя без плана, который решит все твои проблемы?"
+    },
+    {
+      "language": "ru",
+      "key": "ui.ksu_stolovaya2.025",
+      "text": "Вообще-то наш проект."
+    },
+    {
+      "language": "ru",
+      "key": "ui.ksu_stolovaya2.026",
+      "text": "Я думала, ты решила остаться в кровати до отчисления."
+    },
+    {
+      "language": "ru",
+      "key": "ui.ksu_stolovaya2.027",
+      "text": "Ты не отвечала мне всё это время. Твоя бабушка не пускала меня на порог."
+    },
+    {
+      "language": "ru",
+      "key": "ui.ksu_stolovaya2.028",
+      "text": "Прости мне небольшое удивление."
+    },
+    {
+      "language": "ru",
+      "key": "ui.ksu_stolovaya2.029",
+      "text": "Я рада, что ты пришла, Мисти."
+    },
+    {
+      "language": "ru",
+      "key": "ui.ksu_stolovaya2.030",
+      "text": "Мисс Ок будет добиваться твоего отчисления. И, поверь, она не блефует."
+    },
+    {
+      "language": "ru",
+      "key": "ui.ksu_stolovaya2.031",
+      "text": "У меня есть план, который решит все твои проблемы."
+    },
+    {
+      "language": "ru",
+      "key": "ui.ksu_stolovaya2.032",
+      "text": "Во-первых, говоришь всем, что мы соавторы. Во-вторых, выступаешь так, будто прекрасно понимаешь, о чем идет речь. И в итоге нам ставят «отлично»."
+    },
+    {
+      "language": "ru",
+      "key": "ui.ksu_stolovaya2.033",
+      "text": "Вот почему в комиссии три человека."
+    },
+    {
+      "language": "ru",
+      "key": "ui.ksu_stolovaya2.034",
+      "text": "Все получится. Ведь это проект про девочек-монстров."
+    },
+    {
+      "language": "ru",
+      "key": "ui.ksu_stolovaya2.035",
+      "text": "Не только резать, но и защищать"
+    },
+    {
+      "language": "ru",
+      "key": "ui.ksu_stolovaya2.036",
+      "text": "Доверься мне."
+    },
+    {
+      "language": "ru",
+      "key": "ui.ksu_stolovaya2.037",
+      "text": "Мисти, ты не знаешь"
+    },
+    {
+      "language": "ru",
+      "key": "ui.ksu_stolovaya2.038",
+      "text": "Тогда в чём проблема?"
+    },
+    {
+      "language": "ru",
+      "key": "ui.ksu_stolovaya2.039",
+      "text": "Довериться человеку, которого ТАМ не было?!"
+    },
+    {
+      "language": "ru",
+      "key": "ui.ksu_stolovaya2.040",
+      "text": "Я типа такая хорошая?"
+    },
+    {
+      "language": "ru",
+      "key": "ui.ksu_stolovaya2.041",
+      "text": "Но ты не видела меня в ТОТ ДЕНЬ!"
+    },
+    {
+      "language": "ru",
+      "key": "ui.ksu_stolovaya2.042",
+      "text": "Увидимся на защите!"
+    },
+    {
+      "language": "ru",
+      "key": "ui.ksu_stolovaya3.001",
+      "text": "f"
+    },
+    {
+      "language": "ru",
+      "key": "ui.movers_1.001",
+      "text": "Раз, два... ВЗЯЛИ!"
+    },
+    {
+      "language": "ru",
+      "key": "ui.movers_1.002",
+      "text": "А-а-а! Оно вообще с места сдвинулось?!"
+    },
+    {
+      "language": "ru",
+      "key": "ui.movers_1.003",
+      "text": "Миллиметра на два, не больше!"
+    },
+    {
+      "language": "ru",
+      "key": "ui.movers_1.004",
+      "text": "Моя спина уже ноет, сколько еще тащить это??."
+    },
+    {
+      "language": "ru",
+      "key": "ui.movers_1.005",
+      "text": "Давай еще раз! А ну-ка навались!"
+    },
+    {
+      "language": "ru",
+      "key": "ui.movers_1.006",
+      "text": "Погоди, дай хоть дыхание перевести!"
+    },
+    {
+      "language": "ru",
+      "key": "ui.movers_2.001",
+      "text": "И почему на это подписали именно нас?"
+    },
+    {
+      "language": "ru",
+      "key": "ui.movers_2.002",
+      "text": "Наверное, не стоило опаздывать на первую пару."
+    },
+    {
+      "language": "ru",
+      "key": "ui.movers_2.003",
+      "text": "Я опоздал всего на пять минут!"
+    },
+    {
+      "language": "ru",
+      "key": "ui.movers_2.004",
+      "text": "А я вообще просто мимо деканата проходил."
+    },
+    {
+      "language": "ru",
+      "key": "ui.movers_2.005",
+      "text": "Отличная логика, идешь мимо тащи бандуру."
+    },
+    {
+      "language": "ru",
+      "key": "ui.movers_2.006",
+      "text": "Меньше болтай, твоя сторона провисает!"
+    },
+    {
+      "language": "ru",
+      "key": "ui.movers_3.001",
+      "text": "ДАВАЙ! ДАВАЙ! ДАВАЙ! Не отпускай!"
+    },
+    {
+      "language": "ru",
+      "key": "ui.movers_3.002",
+      "text": "Я держу, держу, только не бросай на меня!"
+    },
+    {
+      "language": "ru",
+      "key": "ui.movers_4.001",
+      "text": "Слушай, а что это вообше такое? И почему оно столько весит?"
+    },
+    {
+      "language": "ru",
+      "key": "ui.movers_4.002",
+      "text": "Без понятия. Сказали, «очень хрупкое и важное»."
+    },
+    {
+      "language": "ru",
+      "key": "ui.movers_4.003",
+      "text": "О господи, да почему оно тяжелее холодильника?!"
+    },
+    {
+      "language": "ru",
+      "key": "ui.movers_5.001",
+      "text": "По-моему, мы застряли. Угол не тот."
+    },
+    {
+      "language": "ru",
+      "key": "ui.movers_5.002",
+      "text": "В смысле «не тот»? Мы только на третьей ступеньке!"
+    },
+    {
+      "language": "ru",
+      "key": "ui.movers_5.003",
+      "text": "Вот именно. Если поднимем выше зацепит потолок."
+    },
+    {
+      "language": "ru",
+      "key": "ui.movers_5.004",
+      "text": "Давай чуть вправо повернем. Раз-два!"
+    },
+    {
+      "language": "ru",
+      "key": "ui.movers_5.005",
+      "text": "У-у-ух... Не идет. Словно к полу приклеили."
+    },
+    {
+      "language": "ru",
+      "key": "ui.movers_5.006",
+      "text": "Ну кто вообще проектировал эти лестницы?!"
+    },
+    {
+      "language": "ru",
+      "key": "ui.movers_6.001",
+      "text": "Может, ну его? Бросим прямо тут?"
+    },
+    {
+      "language": "ru",
+      "key": "ui.movers_6.002",
+      "text": "И пересдавать сессию летом? Ну уж нет, тащим!"
     }
   ],
   "LocalizationChoices": [
@@ -1721,6 +1641,271 @@
       "language": "en",
       "key": "ui.guard_intro.choice.007",
       "text": "Well, actually, I could help you out with that. Maybe I'll earn some good karma points."
+    },
+    {
+      "language": "ru",
+      "key": "ui.ksu_stolovaya2.choice.001",
+      "text": "А ты че? Реально думала, что я не приду?"
+    },
+    {
+      "language": "ru",
+      "key": "ui.ksu_stolovaya2.choice.002",
+      "text": "Только не начинай, Ксю."
+    },
+    {
+      "language": "ru",
+      "key": "ui.ksu_stolovaya2.choice.003",
+      "text": "Ну, я не выдержала лютого спама."
+    },
+    {
+      "language": "ru",
+      "key": "ui.ksu_stolovaya2.choice.004",
+      "text": "Может и стоило."
+    },
+    {
+      "language": "ru",
+      "key": "ui.ksu_stolovaya2.choice.005",
+      "text": "Ну, я же не хочу пропустить твой крутой проект."
+    },
+    {
+      "language": "ru",
+      "key": "ui.ksu_stolovaya2.choice.006",
+      "text": "Может и стоило."
+    },
+    {
+      "language": "ru",
+      "key": "ui.ksu_stolovaya2.choice.007",
+      "text": "Ну, я не выдержала лютого спама."
+    },
+    {
+      "language": "ru",
+      "key": "ui.ksu_stolovaya2.choice.008",
+      "text": "Ну, я же попросила не начинать!"
+    },
+    {
+      "language": "ru",
+      "key": "ui.ksu_stolovaya2.choice.009",
+      "text": "А чё? Ты чем недовольна-то? Могу и уйти, если не нужна."
+    },
+    {
+      "language": "ru",
+      "key": "ui.ksu_stolovaya2.choice.010",
+      "text": "Чё ты несешь?"
+    },
+    {
+      "language": "ru",
+      "key": "ui.ksu_stolovaya2.choice.011",
+      "text": "Ага. Кому не плевать."
+    },
+    {
+      "language": "ru",
+      "key": "ui.ksu_stolovaya2.choice.012",
+      "text": "Я, типа, тоже."
+    },
+    {
+      "language": "ru",
+      "key": "ui.ksu_stolovaya2.choice.013",
+      "text": "Ну, разумеется. Давай, выкладывай, чё мне делать."
+    },
+    {
+      "language": "ru",
+      "key": "ui.ksu_stolovaya2.choice.014",
+      "text": "Ну, наконец-то ты скажешь чёто дельное."
+    },
+    {
+      "language": "ru",
+      "key": "ui.ksu_stolovaya2.choice.015",
+      "text": "Отличный план. У нас точно всё получится."
+    },
+    {
+      "language": "ru",
+      "key": "ui.ksu_stolovaya2.choice.016",
+      "text": "Ты чё хочешь сохранить стипендию? Очнись, нам светит тройбан!"
+    },
+    {
+      "language": "ru",
+      "key": "ui.ksu_stolovaya2.choice.017",
+      "text": "Ты сбрендила. Мисс Ок никогда не поставит мне выше тройки."
+    },
+    {
+      "language": "ru",
+      "key": "ui.ksu_stolovaya2.choice.018",
+      "text": "Всё равно ужасный план."
+    },
+    {
+      "language": "ru",
+      "key": "ui.ksu_stolovaya2.choice.019",
+      "text": "Это не помешает Мисс Ок засудить меня."
+    },
+    {
+      "language": "ru",
+      "key": "ui.ksu_stolovaya2.choice.020",
+      "text": "Да, ладно. Не могла придумать чё попроще?"
+    },
+    {
+      "language": "ru",
+      "key": "ui.ksu_stolovaya2.choice.021",
+      "text": "Это ты шаришь за внутренности монстров, а я их только резать могу."
+    },
+    {
+      "language": "ru",
+      "key": "ui.ksu_stolovaya2.choice.022",
+      "text": "Мне нужны гарантии, а не бред о том какая я хорошая!"
+    },
+    {
+      "language": "ru",
+      "key": "ui.ksu_stolovaya2.choice.023",
+      "text": "Может, я соскучилась по твоему занудству."
+    },
+    {
+      "language": "ru",
+      "key": "ui.ksu_stolovaya2.choice.024",
+      "text": "Дома стало скучно."
+    },
+    {
+      "language": "ru",
+      "key": "ui.ksu_stolovaya2.choice.025",
+      "text": "А чё? Ты чем недовольна-то? Могу и уйти, если не нужна."
+    },
+    {
+      "language": "ru",
+      "key": "ui.ksu_stolovaya2.choice.026",
+      "text": "Я, типа, тоже."
+    },
+    {
+      "language": "ru",
+      "key": "ui.ksu_stolovaya2.choice.027",
+      "text": "Вообще могла б и не писать. Я бы и так пришла, не маленькая."
+    },
+    {
+      "language": "ru",
+      "key": "ui.ksu_stolovaya2.choice.028",
+      "text": "Вы будете сдавать свои проектики. И стоило же вставать в такую рань ради этого."
+    },
+    {
+      "language": "ru",
+      "key": "ui.ksu_stolovaya2.choice.029",
+      "text": "Не. Это было бы странно."
+    },
+    {
+      "language": "ru",
+      "key": "ui.ksu_stolovaya2.choice.030",
+      "text": "Продолжай слушать радио, пока я ловлю поток."
+    },
+    {
+      "language": "ru",
+      "key": "ui.ksu_stolovaya2.choice.031",
+      "text": "Тогда я Бодхи, а ты Джонни."
+    },
+    {
+      "language": "ru",
+      "key": "ui.ksu_stolovaya2.choice.032",
+      "text": "Удивлена, что у неё получилось только щас."
+    },
+    {
+      "language": "ru",
+      "key": "ui.ksu_stolovaya2.choice.033",
+      "text": "Отчислит – ну и хрен с ним."
+    },
+    {
+      "language": "ru",
+      "key": "ui.ksu_stolovaya2.choice.034",
+      "text": "Не выдумывай, Ксю. Давай, выкладывай, че мне делать."
+    },
+    {
+      "language": "ru",
+      "key": "ui.ksu_stolovaya2.choice.035",
+      "text": "Ну, наконец-то ты скажешь чёто дельное."
+    },
+    {
+      "language": "ru",
+      "key": "ui.ksu_stolovaya2.choice.036",
+      "text": "Ты сбрендила. Мисс Ок никогда не поставит мне выше тройки."
+    },
+    {
+      "language": "ru",
+      "key": "ui.ksu_stolovaya2.choice.037",
+      "text": "Ну ты придумала. Аниме пересмотрела?"
+    },
+    {
+      "language": "ru",
+      "key": "ui.ksu_stolovaya2.choice.038",
+      "text": "Ты чё хочешь сохранить стипендию? Очнись, нам светит тройбан!"
+    },
+    {
+      "language": "ru",
+      "key": "ui.ksu_stolovaya2.choice.039",
+      "text": "Всё равно ужасный план."
+    },
+    {
+      "language": "ru",
+      "key": "ui.ksu_stolovaya2.choice.040",
+      "text": "Это не помешает Мисс Ок засудить меня."
+    },
+    {
+      "language": "ru",
+      "key": "ui.ksu_stolovaya2.choice.041",
+      "text": "Это ты шаришь за внутренности монстров, а я их только резать могу."
+    },
+    {
+      "language": "ru",
+      "key": "ui.ksu_stolovaya2.choice.042",
+      "text": "Да, ладно. Не могла взять чё попроще?"
+    },
+    {
+      "language": "ru",
+      "key": "ui.ksu_stolovaya2.choice.043",
+      "text": "Не, твоя в тему!"
+    },
+    {
+      "language": "ru",
+      "key": "ui.ksu_stolovaya2.choice.044",
+      "text": "Короче!"
+    },
+    {
+      "language": "ru",
+      "key": "ui.ksu_stolovaya2.choice.045",
+      "text": "Ништяк. Тогда мне не о чем волноваться."
+    },
+    {
+      "language": "ru",
+      "key": "ui.ksu_stolovaya2.choice.046",
+      "text": "И чё? Ты не могла сказать это короче?"
+    },
+    {
+      "language": "ru",
+      "key": "ui.ksu_stolovaya2.choice.047",
+      "text": "Не парься. Я же здесь."
+    },
+    {
+      "language": "ru",
+      "key": "ui.ksu_stolovaya2.choice.048",
+      "text": "Ты лучшая, Ксю."
+    },
+    {
+      "language": "ru",
+      "key": "ui.ksu_stolovaya2.choice.049",
+      "text": "Отстой."
+    },
+    {
+      "language": "ru",
+      "key": "ui.ksu_stolovaya2.choice.050",
+      "text": "Я и не сомневалась, что ты заставишь меня пахать."
+    },
+    {
+      "language": "ru",
+      "key": "ui.ksu_stolovaya2.choice.051",
+      "text": "Я в деле."
+    },
+    {
+      "language": "ru",
+      "key": "ui.ksu_stolovaya2.choice.052",
+      "text": "Чё?"
+    },
+    {
+      "language": "ru",
+      "key": "ui.ksu_stolovaya2.choice.053",
+      "text": "Чё ты несешь?"
     }
   ]
 }
