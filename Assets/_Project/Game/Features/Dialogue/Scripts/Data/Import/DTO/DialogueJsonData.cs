@@ -7,5 +7,6 @@ namespace ChainSawLeg.Features.Dialogue
         public List<DialogueJsonEntry> Dialogues { get; set; }
         public List<DialogueNodeJsonEntry> Nodes { get; set; }
         public List<DialogueChoiceJsonEntry> Choices { get; set; }
+        public List<DialogueOutcomeJsonEntry> Outcomes { get; set; }
     }
 }

@@ -1,0 +1,1911 @@
+{
+  "Localization": [
+    {
+      "language": "ru",
+      "key": "ui.guard_intro.001",
+      "text": "Здраствуйте, вы..."
+    },
+    {
+      "language": "ru",
+      "key": "ui.guard_intro.002",
+      "text": "О, привет Мисти, как твои дела, давненько тебя не было видно в Университете."
+    },
+    {
+      "language": "ru",
+      "key": "ui.guard_intro.003",
+      "text": "Вы не видели...."
+    },
+    {
+      "language": "ru",
+      "key": "ui.guard_intro.004",
+      "text": "Похоже нынче какая то эпидемия. Все вокруг то и дело что болеют, вон мой внук например, и недели пройти не успеет он опять приходит домой с какой то болячкой, то горло, то сопли, то еще что. Все болеют, болеют и болеют"
+    },
+    {
+      "language": "ru",
+      "key": "ui.guard_intro.005",
+      "text": "Я что хотела узнать, вы не видели случаем...."
+    },
+    {
+      "language": "ru",
+      "key": "ui.guard_intro.006",
+      "text": "Знаешь что Мисти, главное ты здоровье не запускай, помни здоровье нужно беречь с молодости потом не будет. Вот посмотри на меня. Хех"
+    },
+    {
+      "language": "ru",
+      "key": "ui.guard_intro.007",
+      "text": "Вы не видели...."
+    },
+    {
+      "language": "ru",
+      "key": "ui.guard_intro.008",
+      "text": "Ой бабушке, ну это хорошо. Бабушка у нас одна, о ней всегда нужно помнить. Тем более помогать. Ты большая молодец"
+    },
+    {
+      "language": "ru",
+      "key": "ui.guard_intro.009",
+      "text": "Я что хотела узнать, вы не видели случаем...."
+    },
+    {
+      "language": "ru",
+      "key": "ui.guard_intro.010",
+      "text": "Я вот порой могу внука не видеть целыми месяцами, а если он прибегает, то обязательно он болеет. Заберется в кровать и спит весь день больной. Но я все равно рад когда он приходит"
+    },
+    {
+      "language": "ru",
+      "key": "ui.guard_intro.011",
+      "text": "Вы не видели...."
+    },
+    {
+      "language": "ru",
+      "key": "ui.guard_intro.012",
+      "text": "Да как не заметить тебя. Была Мисти и пропала"
+    },
+    {
+      "language": "ru",
+      "key": "ui.guard_intro.013",
+      "text": "Я что хотела узнать, вы не видели случаем...."
+    },
+    {
+      "language": "ru",
+      "key": "ui.guard_intro.014",
+      "text": "Разные слухи ходили но я знал что ты просто занята чем то важным"
+    },
+    {
+      "language": "ru",
+      "key": "ui.guard_intro.015",
+      "text": "Ты кстати что то хотела узнать."
+    },
+    {
+      "language": "ru",
+      "key": "ui.guard_intro.016",
+      "text": "Да, вы случайно не видели или может кто то приносил вам заколку фиолетового цвета. Я по-моему ее оставила на уроке физкультуры, где то с месяц назад"
+    },
+    {
+      "language": "ru",
+      "key": "ui.guard_intro.017",
+      "text": "Заколка, заколка, заколка хмм.\nНужно посмотреть."
+    },
+    {
+      "language": "ru",
+      "key": "ui.guard_intro.018",
+      "text": "Хмм"
+    },
+    {
+      "language": "ru",
+      "key": "ui.guard_intro.019",
+      "text": "\"Звук насвистывания\""
+    },
+    {
+      "language": "ru",
+      "key": "ui.guard_intro.020",
+      "text": "Хмм"
+    },
+    {
+      "language": "ru",
+      "key": "ui.guard_intro.021",
+      "text": "Дорогуша, я не могу нигде найти, похоже никто не преносил"
+    },
+    {
+      "language": "ru",
+      "key": "ui.guard_intro.022",
+      "text": "Да конечно, вот самое свежее, за последние пару месяцев"
+    },
+    {
+      "language": "ru",
+      "key": "ui.guard_intro.023",
+      "text": "Да это все последнее нападение на школу."
+    },
+    {
+      "language": "ru",
+      "key": "ui.guard_intro.024",
+      "text": "После последнего раза, у нас отключило половину систем безопасности, одну половину починили, вторую на половину, там все еще нужно половина камер подключить и настроить"
+    },
+    {
+      "language": "ru",
+      "key": "ui.guard_intro.025",
+      "text": "Звучит не оч, в университете должно быть ведь много специалистов, которые были бы в состоянии это все починить"
+    },
+    {
+      "language": "ru",
+      "key": "ui.guard_intro.026",
+      "text": "Да в том то и дело, что никого нет, а я один."
+    },
+    {
+      "language": "ru",
+      "key": "ui.guard_intro.027",
+      "text": "Меня одного не хватает, на обычную охрану в школе, а ты про какие то системы"
+    },
+    {
+      "language": "ru",
+      "key": "ui.guard_intro.028",
+      "text": "А сейчас без камер я еще остался и без глаз, молодежь совсем обнаглела, уже все стены в Граффити, печати ставить некуда"
+    },
+    {
+      "language": "ru",
+      "key": "ui.guard_intro.029",
+      "text": "Вот бы нашелся кто то, кто мог бы мне помочь починить камеры"
+    },
+    {
+      "language": "ru",
+      "key": "ui.guard_intro.030",
+      "text": "Удачи на парах"
+    },
+    {
+      "language": "ru",
+      "key": "ui.guard_intro.031",
+      "text": "Правда!?!?!?"
+    },
+    {
+      "language": "ru",
+      "key": "ui.guard_intro.032",
+      "text": "Если там это было бы невероятно славно, ты бы мне очень, очень помогла бы"
+    },
+    {
+      "language": "ru",
+      "key": "ui.guard_intro.033",
+      "text": "Последний раз когда тут был технический специалист, он сказал, что последнее что нужно сделать, это настроить камерный узел в кладовой "
+    },
+    {
+      "language": "ru",
+      "key": "ui.guard_intro.034",
+      "text": "Спасибо тебе огромное! Если вдруг получиться починить камеры, найди меня. Я пока придумаю как тебя отблагадорить "
+    },
+    {
+      "language": "ru",
+      "key": "ui.guard_intro.035",
+      "text": "Хорошо, я попытаюсь починить, камеры. Если что то получиться я вам сообщю"
+    },
+    {
+      "language": "ru",
+      "key": "ui.vastupl_1.001",
+      "text": "Ваше время пошло."
+    },
+    {
+      "language": "ru",
+      "key": "ui.vastupl_1.002",
+      "text": "Добрый день, многоуважаемая аттестационная комиссия."
+    },
+    {
+      "language": "ru",
+      "key": "ui.vastupl_1.003",
+      "text": "Как вы знаете, девочки-монстры – это существа неизвестного происхождения, отловом которых, до недавнего времени, занималась только организация особого мониторинга. Но их ресурсов не хватает для своевременного спасения всех."
+    },
+    {
+      "language": "ru",
+      "key": "ui.vastupl_1.004",
+      "text": "Наш симулятор предназначен для отработки навыков защиты при встрече с девочкой-монстром."
+    },
+    {
+      "language": "ru",
+      "key": "ui.vastupl_1.005",
+      "text": "В его основе лежит адаптивный алгоритм, который реагирует на любые действия в реальном времени."
+    },
+    {
+      "language": "ru",
+      "key": "ui.vastupl_1.006",
+      "text": "В конце симулятор оценит правильность произведенных действий для моделируемой чрезвычайной ситуации."
+    },
+    {
+      "language": "ru",
+      "key": "ui.vastupl_1.007",
+      "text": "Моя коллега провела серию полевых наблюдений."
+    },
+    {
+      "language": "ru",
+      "key": "ui.vastupl_1.008",
+      "text": "Она фиксировала поведение девочек-монстров и людей в чрезвычайных ситуациях."
+    },
+    {
+      "language": "ru",
+      "key": "ui.vastupl_1.009",
+      "text": "За счет огромного массива собранных данных наш проект стал эффективным рабочим инструментом."
+    },
+    {
+      "language": "ru",
+      "key": "ui.vastupl_1.010",
+      "text": "Моя коллега продемонстрирует его функционал."
+    },
+    {
+      "language": "ru",
+      "key": "ui.vastupl_2.001",
+      "text": "У-хууу! Круто!"
+    },
+    {
+      "language": "ru",
+      "key": "ui.vastupl_2.002",
+      "text": "Сама разработка выглядит интересно, но к защите у меня есть вопросы. Думаю, у комиссии тоже таковые имеются."
+    },
+    {
+      "language": "ru",
+      "key": "ui.vastupl_2.003",
+      "text": "Да, мы с радостью ответим."
+    },
+    {
+      "language": "ru",
+      "key": "ui.vastupl_2.004",
+      "text": "Не вы."
+    },
+    {
+      "language": "ru",
+      "key": "ui.vastupl_2.005",
+      "text": "Отвечать будет Мисти."
+    },
+    {
+      "language": "ru",
+      "key": "ui.vastupl_3.001",
+      "text": "Результаты объявят позже."
+    },
+    {
+      "language": "ru",
+      "key": "ui.vastupl_3.002",
+      "text": "К сожалению, вам не стоит рассчитывать на что-то выше удовлетворительно."
+    },
+    {
+      "language": "ru",
+      "key": "ui.vastupl_3.003",
+      "text": "И, Мисти."
+    },
+    {
+      "language": "ru",
+      "key": "ui.vastupl_3.004",
+      "text": "Забери зачетку в моем кабинете."
+    },
+    {
+      "language": "ru",
+      "key": "ui.guard_exitTUR.001",
+      "text": "<nobr>Нажми <b>Enter</b>.</nobr> Турникет стал заедать."
+    },
+    {
+      "language": "ru",
+      "key": "ui.guard_exitGUARD.001",
+      "text": "Здравствуй, Мисти. "
+    },
+    {
+      "language": "ru",
+      "key": "ui.guard_exitGUARD.002",
+      "text": "Давно тебя не слышал."
+    },
+    {
+      "language": "ru",
+      "key": "ui.guard_exitGUARD.003",
+      "text": "а"
+    },
+    {
+      "language": "ru",
+      "key": "ui.guard_exitGUARD.004",
+      "text": "а"
+    },
+    {
+      "language": "ru",
+      "key": "ui.guard_exitGUARD.005",
+      "text": "а"
+    },
+    {
+      "language": "ru",
+      "key": "ui.guard_exitGUARD.006",
+      "text": "а"
+    },
+    {
+      "language": "ru",
+      "key": "ui.guard_exitGUARD.007",
+      "text": "А ты как сама? На защиту пришла?"
+    },
+    {
+      "language": "ru",
+      "key": "ui.guard_exitGUARD.008",
+      "text": "Ща в столовой с Ксю встречусь, а там решу."
+    },
+    {
+      "language": "ru",
+      "key": "ui.guard_exitGUARD.009",
+      "text": "Это правильно. Ксю приходила каждый день, спрашивала про тебя."
+    },
+    {
+      "language": "ru",
+      "key": "ui.guard_exitGUARD.010",
+      "text": "А я что? Всё не видел тебя. Сам уже скучать начал."
+    },
+    {
+      "language": "ru",
+      "key": "ui.guard_exitGUARD.011",
+      "text": "…"
+    },
+    {
+      "language": "ru",
+      "key": "ui.guard_exitGUARD.012",
+      "text": "Всё, всё, заканчиваю допрос и отпускаю."
+    },
+    {
+      "language": "ru",
+      "key": "ui.guard_exitGUARD.013",
+      "text": "Но ты заходи, как минутка свободная будет."
+    },
+    {
+      "language": "ru",
+      "key": "ui.guard_exitGUARD.014",
+      "text": "И не пропадай больше так надолго."
+    },
+    {
+      "language": "ru",
+      "key": "ui.Roks_1.001",
+      "text": "Глаза разуй! Не видишь, тут мокро?"
+    },
+    {
+      "language": "ru",
+      "key": "ui.Roks_1.002",
+      "text": "Иди в другой коридор."
+    },
+    {
+      "language": "ru",
+      "key": "ui.Roks_1.003",
+      "text": "Там толпа проход перекрыла."
+    },
+    {
+      "language": "ru",
+      "key": "ui.Roks_1.004",
+      "text": "Тогда потерпишь. Я же терплю, когда вы половодье устраиваете."
+    },
+    {
+      "language": "ru",
+      "key": "ui.Roks_1.005",
+      "text": "Какая нахалка. Я все выскажу твоей бабке за воскресным бинго."
+    },
+    {
+      "language": "ru",
+      "key": "ui.Roks_1.006",
+      "text": "Не пытайся подлизываться, нахалка. У тебя плохо получается."
+    },
+    {
+      "language": "ru",
+      "key": "ui.Roks_2.001",
+      "text": "Уходи, пока я добрая."
+    },
+    {
+      "language": "ru",
+      "key": "ui.Roks_3.001",
+      "text": "Вы снова здесь."
+    },
+    {
+      "language": "ru",
+      "key": "ui.Roks_3.002",
+      "text": "Тебе что-то надо?"
+    },
+    {
+      "language": "ru",
+      "key": "ui.Roks_3.003",
+      "text": "Ничё не надо."
+    },
+    {
+      "language": "ru",
+      "key": "ui.Roks_3.004",
+      "text": "Вот и иди, куда шла."
+    },
+    {
+      "language": "ru",
+      "key": "ui.Roks_5.001",
+      "text": "Спасибо."
+    },
+    {
+      "language": "ru",
+      "key": "ui.Roks_5.002",
+      "text": "Чё?"
+    },
+    {
+      "language": "ru",
+      "key": "ui.Roks_5.003",
+      "text": "Может тебе тоже льготу на голо-ухо оформить?"
+    },
+    {
+      "language": "ru",
+      "key": "ui.Roks_5.004",
+      "text": "Чё?.."
+    },
+    {
+      "language": "ru",
+      "key": "ui.Roks_5.005",
+      "text": "Иди, куда шла."
+    },
+    {
+      "language": "ru",
+      "key": "ui.Roks_4.001",
+      "text": "Здрасьте."
+    },
+    {
+      "language": "ru",
+      "key": "ui.Roks_4.002",
+      "text": "Выкладывай, что тебе надо."
+    },
+    {
+      "language": "ru",
+      "key": "ui.Roks_4.003",
+      "text": "Поздороваться. Я типа скучала."
+    },
+    {
+      "language": "ru",
+      "key": "ui.Roks_4.004",
+      "text": "А что не вышла прошлым воскресеньем?"
+    },
+    {
+      "language": "ru",
+      "key": "ui.Roks_4.005",
+      "text": "Ну, щас вышла."
+    },
+    {
+      "language": "ru",
+      "key": "ui.Roks_4.006",
+      "text": "Завязывай, нахалка. Доброта тебе не к лицу."
+    },
+    {
+      "language": "ru",
+      "key": "ui.robotkill_MakandEndy.001",
+      "text": "Эй, детка! Тяжёлое приземление, да?"
+    },
+    {
+      "language": "ru",
+      "key": "ui.robotkill_MakandEndy.002",
+      "text": "Ха-ха. Чё надо?"
+    },
+    {
+      "language": "ru",
+      "key": "ui.robotkill_MakandEndy.003",
+      "text": "Мы увидели, как тебя робот отделал."
+    },
+    {
+      "language": "ru",
+      "key": "ui.robotkill_MakandEndy.004",
+      "text": "Отстой, да?"
+    },
+    {
+      "language": "ru",
+      "key": "ui.robotkill_MakandEndy.005",
+      "text": "Ну, типа."
+    },
+    {
+      "language": "ru",
+      "key": "ui.robotkill_MakandEndy.006",
+      "text": "Да, я сразу понял, что у нас общая проблема."
+    },
+    {
+      "language": "ru",
+      "key": "ui.robotkill_MakandEndy.007",
+      "text": "Мы можем помочь тебе."
+    },
+    {
+      "language": "ru",
+      "key": "ui.robotkill_MakandEndy.008",
+      "text": "Вы? Мне? И как же?"
+    },
+    {
+      "language": "ru",
+      "key": "ui.robotkill_MakandEndy.009",
+      "text": "Эндрю отвлечёт робота голограммами."
+    },
+    {
+      "language": "ru",
+      "key": "ui.robotkill_MakandEndy.010",
+      "text": "План проще некуда. Специально для тебя."
+    },
+    {
+      "language": "ru",
+      "key": "ui.robotkill_MakandEndy.011",
+      "text": "А ты типа самый умный?"
+    },
+    {
+      "language": "ru",
+      "key": "ui.robotkill_MakandEndy.012",
+      "text": "Тише, Мисти. Не злись на Мака."
+    },
+    {
+      "language": "ru",
+      "key": "ui.robotkill_MakandEndy.013",
+      "text": "Он пытается выглядеть крутым, чтобы понравиться тебе."
+    },
+    {
+      "language": "ru",
+      "key": "ui.robotkill_MakandEndy.014",
+      "text": "Мак твой фанат."
+    },
+    {
+      "language": "ru",
+      "key": "ui.robotkill_MakandEndy.015",
+      "text": "Реально?"
+    },
+    {
+      "language": "ru",
+      "key": "ui.robotkill_MakandEndy.016",
+      "text": "Тебе типа автограф дать?"
+    },
+    {
+      "language": "ru",
+      "key": "ui.robotkill_MakandEndy.017",
+      "text": "Обойдусь."
+    },
+    {
+      "language": "ru",
+      "key": "ui.robotkill_MakandEndy.018",
+      "text": "Давайте жить дружно, детишки."
+    },
+    {
+      "language": "ru",
+      "key": "ui.robotkill_MakandEndy.019",
+      "text": "Слушай, Мисти. Чтобы отвлечь робота, нам нужна консоль управления голограммами. Но её кто-то забрал."
+    },
+    {
+      "language": "ru",
+      "key": "ui.robotkill_MakandEndy.020",
+      "text": "Поспрашивай учеников на крыше."
+    },
+    {
+      "language": "ru",
+      "key": "ui.robotkill_MakandEndy.021",
+      "text": "Нам они ничего не говорят, поэтому только ты можешь справиться."
+    },
+    {
+      "language": "ru",
+      "key": "ui.robotkill_MakandEndy.022",
+      "text": "С чего бы им чёто рассказывать мне?"
+    },
+    {
+      "language": "ru",
+      "key": "ui.robotkill_MakandEndy.023",
+      "text": "У тебя есть репутация."
+    },
+    {
+      "language": "ru",
+      "key": "ui.robotkill_MakandEndy.024",
+      "text": "Как найдёшь консоль, то сразу неси сюда. Мы перепрограммируем её и отвлечём робота."
+    },
+    {
+      "language": "ru",
+      "key": "ui.robotkill_MakandEndy2.001",
+      "text": "Ты нашла консоль?"
+    },
+    {
+      "language": "ru",
+      "key": "ui.robotkill_MakandEndy2.002",
+      "text": "Как она выглядит?"
+    },
+    {
+      "language": "ru",
+      "key": "ui.robotkill_MakandEndy2.003",
+      "text": "Как ПК."
+    },
+    {
+      "language": "ru",
+      "key": "ui.robotkill_MakandEndy2.004",
+      "text": "Пулемёт?"
+    },
+    {
+      "language": "ru",
+      "key": "ui.robotkill_MakandEndy2.005",
+      "text": "Это шутка или тебе монстры повредили системные файлы?"
+    },
+    {
+      "language": "ru",
+      "key": "ui.robotkill_MakandEndy2.006",
+      "text": "Не видать тебе автографа."
+    },
+    {
+      "language": "ru",
+      "key": "ui.robotkill_MakandEndy2.007",
+      "text": "Подожди. Мне нужна минута, чтобы обработать невероятное эмоциональное потрясение, которое я испытал от получения данной информации."
+    },
+    {
+      "language": "ru",
+      "key": "ui.robotkill_MakandEndy2.008",
+      "text": "Детки, детки."
+    },
+    {
+      "language": "ru",
+      "key": "ui.robotkill_MakandEndy2.009",
+      "text": "Хватит тратить время."
+    },
+    {
+      "language": "ru",
+      "key": "ui.robotkill_MakandEndy2.010",
+      "text": "Вы же не хотите, чтобы ситуация с роботом действительно вышла из-под контроля."
+    },
+    {
+      "language": "ru",
+      "key": "ui.robotkill_MakandEndy2.011",
+      "text": "Поищи консоль. Ты наша последняя надежда, детка."
+    },
+    {
+      "language": "ru",
+      "key": "ui.robotkill_EL.001",
+      "text": "Куда консоль управления делась знаешь?"
+    },
+    {
+      "language": "ru",
+      "key": "ui.robotkill_EL.002",
+      "text": "Допустим. А тебе зачем?"
+    },
+    {
+      "language": "ru",
+      "key": "ui.robotkill_EL.003",
+      "text": "Не твоё дело. Говори, где видел."
+    },
+    {
+      "language": "ru",
+      "key": "ui.robotkill_EL.004",
+      "text": "Вапщета, если хочешь получить помощь человека, то стоит говорить с ним учтиво."
+    },
+    {
+      "language": "ru",
+      "key": "ui.robotkill_EL.005",
+      "text": "Учти мой кулак по лицу."
+    },
+    {
+      "language": "ru",
+      "key": "ui.robotkill_EL.006",
+      "text": "Я не поддаюсь на угрозы и провокации, Мисти!"
+    },
+    {
+      "language": "ru",
+      "key": "ui.robotkill_EL.007",
+      "text": "Вапщета, у меня хороший адвокат! Я зафиксирую побои и подам на тебя в суд!"
+    },
+    {
+      "language": "ru",
+      "key": "ui.robotkill_EL.008",
+      "text": "Ну, стоило попробовать."
+    },
+    {
+      "language": "ru",
+      "key": "ui.robotkill_EL.009",
+      "text": "Что попробовать?"
+    },
+    {
+      "language": "ru",
+      "key": "ui.robotkill_EL.010",
+      "text": "Забей."
+    },
+    {
+      "language": "ru",
+      "key": "ui.robotkill_EL.011",
+      "text": "Я бы не побила человека."
+    },
+    {
+      "language": "ru",
+      "key": "ui.robotkill_EL.012",
+      "text": "Да. Да, я знал!"
+    },
+    {
+      "language": "ru",
+      "key": "ui.robotkill_EL.013",
+      "text": "…"
+    },
+    {
+      "language": "ru",
+      "key": "ui.robotkill_EL.014",
+      "text": "А у меня на самом деле нет денег на адвоката."
+    },
+    {
+      "language": "ru",
+      "key": "ui.robotkill_EL.015",
+      "text": "Короче."
+    },
+    {
+      "language": "ru",
+      "key": "ui.robotkill_EL.016",
+      "text": "Мне нужна консоль, чтоб побить робота. Она у тебя или нет?"
+    },
+    {
+      "language": "ru",
+      "key": "ui.robotkill_EL.017",
+      "text": "Отвечай!"
+    },
+    {
+      "language": "ru",
+      "key": "ui.robotkill_EL.018",
+      "text": "У меня! Но как консоль тебе поможет?"
+    },
+    {
+      "language": "ru",
+      "key": "ui.robotkill_EL.019",
+      "text": "Чёта дофига вопросов. Ситуация срочная «вапщета»."
+    },
+    {
+      "language": "ru",
+      "key": "ui.robotkill_EL.020",
+      "text": "Я понял! Не передразнивай меня!"
+    },
+    {
+      "language": "ru",
+      "key": "ui.robotkill_EL.021",
+      "text": "Мисс Ок дала мне эту консоль для выступления. Я должен спросить её."
+    },
+    {
+      "language": "ru",
+      "key": "ui.robotkill_EL.022",
+      "text": "И чё даже в экстренной ситуации побежишь плакаться к Мисс Ок?"
+    },
+    {
+      "language": "ru",
+      "key": "ui.robotkill_EL.023",
+      "text": "Мозгов своих нет?"
+    },
+    {
+      "language": "ru",
+      "key": "ui.robotkill_EL.024",
+      "text": "Вапщета, манипуляции не работают на меня!"
+    },
+    {
+      "language": "ru",
+      "key": "ui.robotkill_EL.025",
+      "text": "Я смотрел Кабинет превосходства и Буклет смерти!"
+    },
+    {
+      "language": "ru",
+      "key": "ui.robotkill_EL.026",
+      "text": "Ну, и ладно."
+    },
+    {
+      "language": "ru",
+      "key": "ui.robotkill_EL.027",
+      "text": "Удачи справиться с роботом, когда он придёт разносить твою тупую сцену!"
+    },
+    {
+      "language": "ru",
+      "key": "ui.robotkill_EL.028",
+      "text": "…"
+    },
+    {
+      "language": "ru",
+      "key": "ui.robotkill_EL.029",
+      "text": "Стой!"
+    },
+    {
+      "language": "ru",
+      "key": "ui.robotkill_EL.030",
+      "text": "Я отдам консоль!"
+    },
+    {
+      "language": "ru",
+      "key": "ui.robotkill_EL.031",
+      "text": "Чё, когда тебя прижало затрясся?"
+    },
+    {
+      "language": "ru",
+      "key": "ui.robotkill_EL.032",
+      "text": "Нет! Вапщета, я и так хотел отдать её, угу."
+    },
+    {
+      "language": "ru",
+      "key": "ui.robotkill_EL.033",
+      "text": "Ты мне будешь должна! И не забудь вернуть консоль!"
+    },
+    {
+      "language": "ru",
+      "key": "ui.robotkill_MakandEndy4.001",
+      "text": "Ты нашла консоль!"
+    },
+    {
+      "language": "ru",
+      "key": "ui.robotkill_MakandEndy4.002",
+      "text": "И что теперь?"
+    },
+    {
+      "language": "ru",
+      "key": "ui.robotkill_MakandEndy4.003",
+      "text": "Следи за руками."
+    },
+    {
+      "language": "ru",
+      "key": "ui.robotkill_EL2.001",
+      "text": "Мисти! Мне нужна консоль! Сейчас!"
+    },
+    {
+      "language": "ru",
+      "key": "ui.robotkill_EL2.002",
+      "text": "…"
+    },
+    {
+      "language": "ru",
+      "key": "ui.robotkill_EL2.003",
+      "text": "Ты же не потеряла её?"
+    },
+    {
+      "language": "ru",
+      "key": "ui.robotkill_EL2.004",
+      "text": "Чё?! Нет!"
+    },
+    {
+      "language": "ru",
+      "key": "ui.robotkill_EL2.005",
+      "text": "Но, типо, хакеры, которые помогли мне, куда-то ушли с консолью."
+    },
+    {
+      "language": "ru",
+      "key": "ui.robotkill_EL2.006",
+      "text": "Ты про Энди и Мака?"
+    },
+    {
+      "language": "ru",
+      "key": "ui.robotkill_EL2.007",
+      "text": "…"
+    },
+    {
+      "language": "ru",
+      "key": "ui.robotkill_EL2.008",
+      "text": "Ты про Энди и Мака! Мисс Ок убьёт меня!"
+    },
+    {
+      "language": "ru",
+      "key": "ui.robotkill_EL2.009",
+      "text": "Откуда ты их знаешь?"
+    },
+    {
+      "language": "ru",
+      "key": "ui.robotkill_EL2.010",
+      "text": "Вапщета, их все в нашей группе знают. И ты бы знала, если бы заходила в групповой чат."
+    },
+    {
+      "language": "ru",
+      "key": "ui.robotkill_EL2.011",
+      "text": "Так ты мой одногруппник?"
+    },
+    {
+      "language": "ru",
+      "key": "ui.robotkill_EL2.012",
+      "text": "Мы учимся вместе ЧЕТЫРЕ ГОДА!"
+    },
+    {
+      "language": "ru",
+      "key": "ui.robotkill_EL2.013",
+      "text": "…"
+    },
+    {
+      "language": "ru",
+      "key": "ui.robotkill_EL2.014",
+      "text": "Я верну твою тупую консоль. Подожди здесь."
+    },
+    {
+      "language": "ru",
+      "key": "ui.robotkill_EL2.015",
+      "text": "Нет! Презентация сейчас! Помоги! Ты мне должна!"
+    },
+    {
+      "language": "ru",
+      "key": "ui.robotkill_EL2.016",
+      "text": "…"
+    },
+    {
+      "language": "ru",
+      "key": "ui.robotkill_EL2.017",
+      "text": "Вапщета, вся эта ситуация произошла из-за тебя!"
+    },
+    {
+      "language": "ru",
+      "key": "ui.toilet_wars_intro.001",
+      "text": "Ты кто такая?"
+    },
+    {
+      "language": "ru",
+      "key": "ui.toilet_wars_intro.002",
+      "text": "Ничего мимо проходила"
+    },
+    {
+      "language": "ru",
+      "key": "ui.toilet_wars_intro.003",
+      "text": "По-моему ты врешь. РАССКАЗЫВАЙ, ЧТО ТЫ ТУТ ДЕЛАЕШЬ?"
+    },
+    {
+      "language": "ru",
+      "key": "ui.toilet_wars_intro.004",
+      "text": "Во-первых кто ты такая еще раз?? А во вторых пошла нахуй."
+    },
+    {
+      "language": "ru",
+      "key": "ui.toilet_wars_intro.005",
+      "text": "Вот и проваливай!!!"
+    },
+    {
+      "language": "ru",
+      "key": "ui.toilet_wars_intro.006",
+      "text": "Ладно, ладно я тут рисую это моя работа."
+    },
+    {
+      "language": "ru",
+      "key": "ui.toilet_wars_intro.007",
+      "text": "Я так и думала"
+    },
+    {
+      "language": "en",
+      "key": "ui.guard_intro.001",
+      "text": "Hello, are you..."
+    },
+    {
+      "language": "en",
+      "key": "ui.guard_intro.002",
+      "text": "Oh, hey Misty! How have you been? Haven't seen you around campus in ages."
+    },
+    {
+      "language": "en",
+      "key": "ui.guard_intro.003",
+      "text": "Have you seen.."
+    },
+    {
+      "language": "en",
+      "key": "ui.guard_intro.004",
+      "text": "Seems like there's some kind of bug going around these days. Everyone's getting sick left and right. Take my grandson, for example—not even a week goes by before he comes home with something new. A sore throat, the sniffles, you name it. Just sick, sick, sick."
+    },
+    {
+      "language": "en",
+      "key": "ui.guard_intro.005",
+      "text": "What I wanted to ask was, have you by any chance seen..."
+    },
+    {
+      "language": "en",
+      "key": "ui.guard_intro.006",
+      "text": "You know what, Misty? The main thing is not to neglect your health. Remember, you gotta take care of it while you're young, 'cause you won't get a second chance later. Just look at me. Heh."
+    },
+    {
+      "language": "en",
+      "key": "ui.guard_intro.007",
+      "text": "Have you seen..."
+    },
+    {
+      "language": "en",
+      "key": "ui.guard_intro.008",
+      "text": "Oh, helping out your grandma? Well, that's great. You only get one grandma, so you should always look out for her. Especially lend a hand when she needs it. Good for you, kiddo."
+    },
+    {
+      "language": "en",
+      "key": "ui.guard_intro.009",
+      "text": "What I wanted to ask was, have you by any chance seen..."
+    },
+    {
+      "language": "en",
+      "key": "ui.guard_intro.010",
+      "text": "Sometimes I don't see my grandson for months, and when he finally stops by, he's always under the weather. Crawls right into bed and sleeps the whole day away. Still, I'm always happy when he visits."
+    },
+    {
+      "language": "en",
+      "key": "ui.guard_intro.011",
+      "text": "Have you seen..."
+    },
+    {
+      "language": "en",
+      "key": "ui.guard_intro.012",
+      "text": "Oh, how could I miss you? One day Misty was here, the next—poof, gone."
+    },
+    {
+      "language": "en",
+      "key": "ui.guard_intro.013",
+      "text": "What I wanted to ask was, have you by any chance seen..."
+    },
+    {
+      "language": "en",
+      "key": "ui.guard_intro.014",
+      "text": "All sorts of rumors were flying around, but I knew you were just busy with something important."
+    },
+    {
+      "language": "en",
+      "key": "ui.guard_intro.015",
+      "text": "Wait a second... didn't you want to ask me something?"
+    },
+    {
+      "language": "en",
+      "key": "ui.guard_intro.016",
+      "text": "Yes. Have you seen a purple hairpin by any chance? Maybe someone turned it in? I think I left it in gym class about a month ago."
+    },
+    {
+      "language": "en",
+      "key": "ui.guard_intro.017",
+      "text": "A hairpin, a hairpin, a hairpin, hmm... Let me take a look."
+    },
+    {
+      "language": "en",
+      "key": "ui.guard_intro.018",
+      "text": "Hmm..."
+    },
+    {
+      "language": "en",
+      "key": "ui.guard_intro.019",
+      "text": "[Whistling]"
+    },
+    {
+      "language": "en",
+      "key": "ui.guard_intro.020",
+      "text": "Hmm..."
+    },
+    {
+      "language": "en",
+      "key": "ui.guard_intro.021",
+      "text": "Sweetheart, I can't find it anywhere. Looks like nobody turned it in."
+    },
+    {
+      "language": "en",
+      "key": "ui.guard_intro.022",
+      "text": "Yeah, sure, here's the latest from the last couple of months."
+    },
+    {
+      "language": "en",
+      "key": "ui.guard_intro.023",
+      "text": "Yeah, it's all because of that recent attack on the school."
+    },
+    {
+      "language": "en",
+      "key": "ui.guard_intro.024",
+      "text": "After that last incident, half of our security systems went down. They fixed one half, and the other half is only halfway done. Still need to hook up and configure half the cameras."
+    },
+    {
+      "language": "en",
+      "key": "ui.guard_intro.025",
+      "text": "Sounds pretty rough. Shouldn't the university have plenty of tech specialists who could fix all this?"
+    },
+    {
+      "language": "en",
+      "key": "ui.guard_intro.026",
+      "text": "Well, that's the problem there's nobody around, it's just me."
+    },
+    {
+      "language": "en",
+      "key": "ui.guard_intro.027",
+      "text": "I'm stretched thin enough just doing regular campus security, let alone dealing with fancy systems."
+    },
+    {
+      "language": "en",
+      "key": "ui.guard_intro.028",
+      "text": "And now, without the cameras, I'm practically blind. Kids these days have zero respect the walls are covered in graffiti, there's barely an inch of clean space left."
+    },
+    {
+      "language": "en",
+      "key": "ui.guard_intro.029",
+      "text": "If only someone could help me get those cameras working again..."
+    },
+    {
+      "language": "en",
+      "key": "ui.guard_intro.030",
+      "text": "Have a good class!"
+    },
+    {
+      "language": "en",
+      "key": "ui.guard_intro.031",
+      "text": "Really?!?!?!"
+    },
+    {
+      "language": "en",
+      "key": "ui.guard_intro.032",
+      "text": "If you could do that, it'd be wonderful. You'd be doing me a huge, huge favor."
+    },
+    {
+      "language": "en",
+      "key": "ui.guard_intro.033",
+      "text": "Last time a tech guy was here, he said the final step was setting up the camera hub in the storage room."
+    },
+    {
+      "language": "en",
+      "key": "ui.guard_intro.034",
+      "text": "Thank you so much! If you manage to get the cameras working, come find me. I'll figure out a way to repay you in the meantime."
+    },
+    {
+      "language": "en",
+      "key": "ui.guard_intro.035",
+      "text": "Alright, I'll try to fix the cameras. I'll let you know if I get them working."
+    },
+    {
+      "language": "ru",
+      "key": "character.misty.name",
+      "text": "Мисти"
+    },
+    {
+      "language": "ru",
+      "key": "character.ksu.name",
+      "text": "Ксю"
+    },
+    {
+      "language": "ru",
+      "key": "character.guard.name",
+      "text": "Охранник"
+    },
+    {
+      "language": "ru",
+      "key": "character.pixel.name",
+      "text": "Пиксель"
+    },
+    {
+      "language": "ru",
+      "key": "character.miss_ok.name",
+      "text": "Мисс Ок"
+    },
+    {
+      "language": "ru",
+      "key": "character.сhad.name",
+      "text": "Чэд"
+    },
+    {
+      "language": "ru",
+      "key": "character.roks.name",
+      "text": "Рокс"
+    },
+    {
+      "language": "en",
+      "key": "character.misty.name",
+      "text": "Misty"
+    },
+    {
+      "language": "en",
+      "key": "character.ksu.name",
+      "text": "Ksu"
+    },
+    {
+      "language": "en",
+      "key": "character.guard.name",
+      "text": "Guard"
+    },
+    {
+      "language": "en",
+      "key": "character.pixel.name",
+      "text": "Pixel"
+    },
+    {
+      "language": "en",
+      "key": "character.miss_ok.name",
+      "text": "Miss Ok"
+    },
+    {
+      "language": "en",
+      "key": "character.сhad.name",
+      "text": "Chad"
+    },
+    {
+      "language": "en",
+      "key": "character.roks.name",
+      "text": "Roks"
+    },
+    {
+      "language": "ru",
+      "key": "ui.ksu_stolovaya2.001",
+      "text": "Ты пришла?"
+    },
+    {
+      "language": "ru",
+      "key": "ui.ksu_stolovaya2.002",
+      "text": "Я думала, ты решила остаться в кровати до отчисления."
+    },
+    {
+      "language": "ru",
+      "key": "ui.ksu_stolovaya2.003",
+      "text": "Я спамлю весь месяц. Что изменилось?"
+    },
+    {
+      "language": "ru",
+      "key": "ui.ksu_stolovaya2.004",
+      "text": "Ты не отвечала мне всё это время. Твоя бабушка не пускала меня на порог."
+    },
+    {
+      "language": "ru",
+      "key": "ui.ksu_stolovaya2.005",
+      "text": "В любом случае. Я искренне рада, что ты пришла."
+    },
+    {
+      "language": "ru",
+      "key": "ui.ksu_stolovaya2.006",
+      "text": "Я спамлю весь месяц. Что изменилось?"
+    },
+    {
+      "language": "ru",
+      "key": "ui.ksu_stolovaya2.007",
+      "text": "Нет. Я искренне рада, что ты пришла."
+    },
+    {
+      "language": "ru",
+      "key": "ui.ksu_stolovaya2.008",
+      "text": "Мы сегодня на одной волне."
+    },
+    {
+      "language": "ru",
+      "key": "ui.ksu_stolovaya2.009",
+      "text": "Я не сомневаюсь в твоей самостоятельности, но хотела убедиться, что ты помнишь, какой сегодня день."
+    },
+    {
+      "language": "ru",
+      "key": "ui.ksu_stolovaya2.010",
+      "text": "Будь немного серьёзнее. Мисс Ок будет добиваться твоего отчисления. И, поверь, она не блефует."
+    },
+    {
+      "language": "ru",
+      "key": "ui.ksu_stolovaya2.011",
+      "text": "Мисти, ты читала мои сообщения? Мисс ок будет добиваться твоего отчисления. И, поверь, она не блефует."
+    },
+    {
+      "language": "ru",
+      "key": "ui.ksu_stolovaya2.012",
+      "text": "Перестань говорить глупости. Мисс ок будет добиваться твоего отчисления. И, поверь, она не блефует."
+    },
+    {
+      "language": "ru",
+      "key": "ui.ksu_stolovaya2.013",
+      "text": "Ты когда-нибудь задумывалась, что у меня могло не быть плана, который решит все твои проблемы?"
+    },
+    {
+      "language": "ru",
+      "key": "ui.ksu_stolovaya2.014",
+      "text": "Во-первых, говоришь всем, что мы соавторы. Во-вторых, выступаешь так, будто прекрасно понимаешь, о чем идет речь. И в итоге нам ставят «отлично»."
+    },
+    {
+      "language": "ru",
+      "key": "ui.ksu_stolovaya2.015",
+      "text": "Вот почему в комиссии три человека."
+    },
+    {
+      "language": "ru",
+      "key": "ui.ksu_stolovaya2.016",
+      "text": "Все получится. Ведь это проект про девочек-монстров."
+    },
+    {
+      "language": "ru",
+      "key": "ui.ksu_stolovaya2.017",
+      "text": "Не только резать, но и защищать."
+    },
+    {
+      "language": "ru",
+      "key": "ui.ksu_stolovaya2.018",
+      "text": "Какую тему ты хотела выбрать?"
+    },
+    {
+      "language": "ru",
+      "key": "ui.ksu_stolovaya2.019",
+      "text": "«Гражданские только паникуют и мешаются под ногами». «Ни первую помощь оказать, ни в ООМ позвонить». Это все твои слова. А в ТОТ РАЗ, если бы не было толпы..."
+    },
+    {
+      "language": "ru",
+      "key": "ui.ksu_stolovaya2.020",
+      "text": "Твоих знаний хватит. Ведь мы представляем устройство, которое обучает, как нужно действовать при встрече с девочкой-монстром."
+    },
+    {
+      "language": "ru",
+      "key": "ui.ksu_stolovaya2.021",
+      "text": "Сначала нам нужно выступить."
+    },
+    {
+      "language": "ru",
+      "key": "ui.ksu_stolovaya2.022",
+      "text": "Я соберу вещи и догоню тебя. Увидимся на крыше."
+    },
+    {
+      "language": "ru",
+      "key": "ui.ksu_stolovaya2.023",
+      "text": "Спасибо, Мисти. Но, тебе всё равно придётся поработать."
+    },
+    {
+      "language": "ru",
+      "key": "ui.ksu_stolovaya2.024",
+      "text": "Разве я могла звать тебя без плана, который решит все твои проблемы?"
+    },
+    {
+      "language": "ru",
+      "key": "ui.ksu_stolovaya2.025",
+      "text": "Вообще-то наш проект."
+    },
+    {
+      "language": "ru",
+      "key": "ui.ksu_stolovaya2.026",
+      "text": "Я думала, ты решила остаться в кровати до отчисления."
+    },
+    {
+      "language": "ru",
+      "key": "ui.ksu_stolovaya2.027",
+      "text": "Ты не отвечала мне всё это время. Твоя бабушка не пускала меня на порог."
+    },
+    {
+      "language": "ru",
+      "key": "ui.ksu_stolovaya2.028",
+      "text": "Прости мне небольшое удивление."
+    },
+    {
+      "language": "ru",
+      "key": "ui.ksu_stolovaya2.029",
+      "text": "Я рада, что ты пришла, Мисти."
+    },
+    {
+      "language": "ru",
+      "key": "ui.ksu_stolovaya2.030",
+      "text": "Мисс Ок будет добиваться твоего отчисления. И, поверь, она не блефует."
+    },
+    {
+      "language": "ru",
+      "key": "ui.ksu_stolovaya2.031",
+      "text": "У меня есть план, который решит все твои проблемы."
+    },
+    {
+      "language": "ru",
+      "key": "ui.ksu_stolovaya2.032",
+      "text": "Во-первых, говоришь всем, что мы соавторы. Во-вторых, выступаешь так, будто прекрасно понимаешь, о чем идет речь. И в итоге нам ставят «отлично»."
+    },
+    {
+      "language": "ru",
+      "key": "ui.ksu_stolovaya2.033",
+      "text": "Вот почему в комиссии три человека."
+    },
+    {
+      "language": "ru",
+      "key": "ui.ksu_stolovaya2.034",
+      "text": "Все получится. Ведь это проект про девочек-монстров."
+    },
+    {
+      "language": "ru",
+      "key": "ui.ksu_stolovaya2.035",
+      "text": "Не только резать, но и защищать"
+    },
+    {
+      "language": "ru",
+      "key": "ui.ksu_stolovaya2.036",
+      "text": "Доверься мне."
+    },
+    {
+      "language": "ru",
+      "key": "ui.ksu_stolovaya2.037",
+      "text": "Мисти, ты не знаешь"
+    },
+    {
+      "language": "ru",
+      "key": "ui.ksu_stolovaya2.038",
+      "text": "Тогда в чём проблема?"
+    },
+    {
+      "language": "ru",
+      "key": "ui.ksu_stolovaya2.039",
+      "text": "Довериться человеку, которого ТАМ не было?!"
+    },
+    {
+      "language": "ru",
+      "key": "ui.ksu_stolovaya2.040",
+      "text": "Я типа такая хорошая?"
+    },
+    {
+      "language": "ru",
+      "key": "ui.ksu_stolovaya2.041",
+      "text": "Но ты не видела меня в ТОТ ДЕНЬ!"
+    },
+    {
+      "language": "ru",
+      "key": "ui.ksu_stolovaya2.042",
+      "text": "Увидимся на защите!"
+    },
+    {
+      "language": "ru",
+      "key": "ui.ksu_stolovaya3.001",
+      "text": "f"
+    },
+    {
+      "language": "ru",
+      "key": "ui.movers_1.001",
+      "text": "Раз, два... ВЗЯЛИ!"
+    },
+    {
+      "language": "ru",
+      "key": "ui.movers_1.002",
+      "text": "А-а-а! Оно вообще с места сдвинулось?!"
+    },
+    {
+      "language": "ru",
+      "key": "ui.movers_1.003",
+      "text": "Миллиметра на два, не больше!"
+    },
+    {
+      "language": "ru",
+      "key": "ui.movers_1.004",
+      "text": "Моя спина уже ноет, сколько еще тащить это??."
+    },
+    {
+      "language": "ru",
+      "key": "ui.movers_1.005",
+      "text": "Давай еще раз! А ну-ка навались!"
+    },
+    {
+      "language": "ru",
+      "key": "ui.movers_1.006",
+      "text": "Погоди, дай хоть дыхание перевести!"
+    },
+    {
+      "language": "ru",
+      "key": "ui.movers_2.001",
+      "text": "И почему на это подписали именно нас?"
+    },
+    {
+      "language": "ru",
+      "key": "ui.movers_2.002",
+      "text": "Наверное, не стоило опаздывать на первую пару."
+    },
+    {
+      "language": "ru",
+      "key": "ui.movers_2.003",
+      "text": "Я опоздал всего на пять минут!"
+    },
+    {
+      "language": "ru",
+      "key": "ui.movers_2.004",
+      "text": "А я вообще просто мимо деканата проходил."
+    },
+    {
+      "language": "ru",
+      "key": "ui.movers_2.005",
+      "text": "Отличная логика, идешь мимо тащи бандуру."
+    },
+    {
+      "language": "ru",
+      "key": "ui.movers_2.006",
+      "text": "Меньше болтай, твоя сторона провисает!"
+    },
+    {
+      "language": "ru",
+      "key": "ui.movers_3.001",
+      "text": "ДАВАЙ! ДАВАЙ! ДАВАЙ! Не отпускай!"
+    },
+    {
+      "language": "ru",
+      "key": "ui.movers_3.002",
+      "text": "Я держу, держу, только не бросай на меня!"
+    },
+    {
+      "language": "ru",
+      "key": "ui.movers_4.001",
+      "text": "Слушай, а что это вообше такое? И почему оно столько весит?"
+    },
+    {
+      "language": "ru",
+      "key": "ui.movers_4.002",
+      "text": "Без понятия. Сказали, «очень хрупкое и важное»."
+    },
+    {
+      "language": "ru",
+      "key": "ui.movers_4.003",
+      "text": "О господи, да почему оно тяжелее холодильника?!"
+    },
+    {
+      "language": "ru",
+      "key": "ui.movers_5.001",
+      "text": "По-моему, мы застряли. Угол не тот."
+    },
+    {
+      "language": "ru",
+      "key": "ui.movers_5.002",
+      "text": "В смысле «не тот»? Мы только на третьей ступеньке!"
+    },
+    {
+      "language": "ru",
+      "key": "ui.movers_5.003",
+      "text": "Вот именно. Если поднимем выше зацепит потолок."
+    },
+    {
+      "language": "ru",
+      "key": "ui.movers_5.004",
+      "text": "Давай чуть вправо повернем. Раз-два!"
+    },
+    {
+      "language": "ru",
+      "key": "ui.movers_5.005",
+      "text": "У-у-ух... Не идет. Словно к полу приклеили."
+    },
+    {
+      "language": "ru",
+      "key": "ui.movers_5.006",
+      "text": "Ну кто вообще проектировал эти лестницы?!"
+    },
+    {
+      "language": "ru",
+      "key": "ui.movers_6.001",
+      "text": "Может, ну его? Бросим прямо тут?"
+    },
+    {
+      "language": "ru",
+      "key": "ui.movers_6.002",
+      "text": "И пересдавать сессию летом? Ну уж нет, тащим!"
+    }
+  ],
+  "LocalizationChoices": [
+    {
+      "language": "ru",
+      "key": "ui.guard_intro.choice.001",
+      "text": "Все хорошо, просто неважно себя чувствовала, последнее время "
+    },
+    {
+      "language": "ru",
+      "key": "ui.guard_intro.choice.002",
+      "text": "Вы заметили, что меня не было в институте, похоже мои дела и вправду плохи, если даже вы заметили что меня нету месяц"
+    },
+    {
+      "language": "ru",
+      "key": "ui.guard_intro.choice.003",
+      "text": "\"ТУТ ЧТО ТО ДОЛЖНО БЫТЬ\""
+    },
+    {
+      "language": "ru",
+      "key": "ui.guard_intro.choice.004",
+      "text": "А можно я сама посмотрю в коробке потерянного"
+    },
+    {
+      "language": "ru",
+      "key": "ui.guard_intro.choice.005",
+      "text": "Ну ладно спасибо. А что у вас с мониторами, по-моему они не выглядят сильно жизнеспособными"
+    },
+    {
+      "language": "ru",
+      "key": "ui.guard_intro.choice.006",
+      "text": "Да, это конечно грустно. В любом случае спасибо за помощь, мне пора бежать"
+    },
+    {
+      "language": "ru",
+      "key": "ui.guard_intro.choice.007",
+      "text": "Ну вообще я бы могла помочь вам с этим, может хоть в карму зачтется"
+    },
+    {
+      "language": "ru",
+      "key": "ui.toilet_wars_intro.choice.001",
+      "text": "Меня зовут Мисти.  Что ты тут делаешь?"
+    },
+    {
+      "language": "ru",
+      "key": "ui.toilet_wars_intro.choice.002",
+      "text": "Я тут задаю вопросы Что тыт тут делаешь?"
+    },
+    {
+      "language": "ru",
+      "key": "ui.toilet_wars_intro.choice.003",
+      "text": "Меня зовут Мисти.  Что ты тут делаешь?"
+    },
+    {
+      "language": "ru",
+      "key": "ui.toilet_wars_intro.choice.004",
+      "text": "Я тебя сейчас распилю. ПОВТОРЯЮ ЕЩЕ РАЗ. кто ты такая?"
+    },
+    {
+      "language": "ru",
+      "key": "ui.toilet_wars_intro.choice.005",
+      "text": "Никто"
+    },
+    {
+      "language": "ru",
+      "key": "ui.robotkill_EL.chiice.001",
+      "text": "Отобрать"
+    },
+    {
+      "language": "ru",
+      "key": "ui.robotkill_EL.chiice.002",
+      "text": "Надавить"
+    },
+    {
+      "language": "ru",
+      "key": "ui.robotkill_EL2.choice.001",
+      "text": "Помочь"
+    },
+    {
+      "language": "ru",
+      "key": "ui.robotkill_EL2.choice.002",
+      "text": "Не помочь"
+    },
+    {
+      "language": "ru",
+      "key": "ui.Roks_1.choice.001",
+      "text": "Вам за это платят."
+    },
+    {
+      "language": "ru",
+      "key": "ui.Roks_1.choice.002",
+      "text": "Вы правы. Я типа очень ценю вашу работу. И ваще не мусорю. И... вы, короче, красивая в новой униформе."
+    },
+    {
+      "language": "en",
+      "key": "ui.guard_intro.choice.001",
+      "text": "Everything's fine, I've just been feeling a bit under the weather lately."
+    },
+    {
+      "language": "en",
+      "key": "ui.guard_intro.choice.002",
+      "text": "You actually noticed I wasn't on campus? Things must be pretty bad if even you realized I've been gone for a month."
+    },
+    {
+      "language": "en",
+      "key": "ui.guard_intro.choice.003",
+      "text": "\"ТУТ ЧТО ТО ДОЛЖНО БЫТЬ\""
+    },
+    {
+      "language": "en",
+      "key": "ui.guard_intro.choice.004",
+      "text": "Mind if I take a look in the lost-and-found box myself?"
+    },
+    {
+      "language": "en",
+      "key": "ui.guard_intro.choice.005",
+      "text": "Oh well, thanks anyway. Hey, what's up with your monitors? They don't look like they're doing too hot."
+    },
+    {
+      "language": "en",
+      "key": "ui.guard_intro.choice.006",
+      "text": "Yeah, that's a bummer. Anyway, thanks for the help, I gotta run."
+    },
+    {
+      "language": "en",
+      "key": "ui.guard_intro.choice.007",
+      "text": "Well, actually, I could help you out with that. Maybe I'll earn some good karma points."
+    },
+    {
+      "language": "ru",
+      "key": "ui.ksu_stolovaya2.choice.001",
+      "text": "А ты че? Реально думала, что я не приду?"
+    },
+    {
+      "language": "ru",
+      "key": "ui.ksu_stolovaya2.choice.002",
+      "text": "Только не начинай, Ксю."
+    },
+    {
+      "language": "ru",
+      "key": "ui.ksu_stolovaya2.choice.003",
+      "text": "Ну, я не выдержала лютого спама."
+    },
+    {
+      "language": "ru",
+      "key": "ui.ksu_stolovaya2.choice.004",
+      "text": "Может и стоило."
+    },
+    {
+      "language": "ru",
+      "key": "ui.ksu_stolovaya2.choice.005",
+      "text": "Ну, я же не хочу пропустить твой крутой проект."
+    },
+    {
+      "language": "ru",
+      "key": "ui.ksu_stolovaya2.choice.006",
+      "text": "Может и стоило."
+    },
+    {
+      "language": "ru",
+      "key": "ui.ksu_stolovaya2.choice.007",
+      "text": "Ну, я не выдержала лютого спама."
+    },
+    {
+      "language": "ru",
+      "key": "ui.ksu_stolovaya2.choice.008",
+      "text": "Ну, я же попросила не начинать!"
+    },
+    {
+      "language": "ru",
+      "key": "ui.ksu_stolovaya2.choice.009",
+      "text": "А чё? Ты чем недовольна-то? Могу и уйти, если не нужна."
+    },
+    {
+      "language": "ru",
+      "key": "ui.ksu_stolovaya2.choice.010",
+      "text": "Чё ты несешь?"
+    },
+    {
+      "language": "ru",
+      "key": "ui.ksu_stolovaya2.choice.011",
+      "text": "Ага. Кому не плевать."
+    },
+    {
+      "language": "ru",
+      "key": "ui.ksu_stolovaya2.choice.012",
+      "text": "Я, типа, тоже."
+    },
+    {
+      "language": "ru",
+      "key": "ui.ksu_stolovaya2.choice.013",
+      "text": "Ну, разумеется. Давай, выкладывай, чё мне делать."
+    },
+    {
+      "language": "ru",
+      "key": "ui.ksu_stolovaya2.choice.014",
+      "text": "Ну, наконец-то ты скажешь чёто дельное."
+    },
+    {
+      "language": "ru",
+      "key": "ui.ksu_stolovaya2.choice.015",
+      "text": "Отличный план. У нас точно всё получится."
+    },
+    {
+      "language": "ru",
+      "key": "ui.ksu_stolovaya2.choice.016",
+      "text": "Ты чё хочешь сохранить стипендию? Очнись, нам светит тройбан!"
+    },
+    {
+      "language": "ru",
+      "key": "ui.ksu_stolovaya2.choice.017",
+      "text": "Ты сбрендила. Мисс Ок никогда не поставит мне выше тройки."
+    },
+    {
+      "language": "ru",
+      "key": "ui.ksu_stolovaya2.choice.018",
+      "text": "Всё равно ужасный план."
+    },
+    {
+      "language": "ru",
+      "key": "ui.ksu_stolovaya2.choice.019",
+      "text": "Это не помешает Мисс Ок засудить меня."
+    },
+    {
+      "language": "ru",
+      "key": "ui.ksu_stolovaya2.choice.020",
+      "text": "Да, ладно. Не могла придумать чё попроще?"
+    },
+    {
+      "language": "ru",
+      "key": "ui.ksu_stolovaya2.choice.021",
+      "text": "Это ты шаришь за внутренности монстров, а я их только резать могу."
+    },
+    {
+      "language": "ru",
+      "key": "ui.ksu_stolovaya2.choice.022",
+      "text": "Мне нужны гарантии, а не бред о том какая я хорошая!"
+    },
+    {
+      "language": "ru",
+      "key": "ui.ksu_stolovaya2.choice.023",
+      "text": "Может, я соскучилась по твоему занудству."
+    },
+    {
+      "language": "ru",
+      "key": "ui.ksu_stolovaya2.choice.024",
+      "text": "Дома стало скучно."
+    },
+    {
+      "language": "ru",
+      "key": "ui.ksu_stolovaya2.choice.025",
+      "text": "А чё? Ты чем недовольна-то? Могу и уйти, если не нужна."
+    },
+    {
+      "language": "ru",
+      "key": "ui.ksu_stolovaya2.choice.026",
+      "text": "Я, типа, тоже."
+    },
+    {
+      "language": "ru",
+      "key": "ui.ksu_stolovaya2.choice.027",
+      "text": "Вообще могла б и не писать. Я бы и так пришла, не маленькая."
+    },
+    {
+      "language": "ru",
+      "key": "ui.ksu_stolovaya2.choice.028",
+      "text": "Вы будете сдавать свои проектики. И стоило же вставать в такую рань ради этого."
+    },
+    {
+      "language": "ru",
+      "key": "ui.ksu_stolovaya2.choice.029",
+      "text": "Не. Это было бы странно."
+    },
+    {
+      "language": "ru",
+      "key": "ui.ksu_stolovaya2.choice.030",
+      "text": "Продолжай слушать радио, пока я ловлю поток."
+    },
+    {
+      "language": "ru",
+      "key": "ui.ksu_stolovaya2.choice.031",
+      "text": "Тогда я Бодхи, а ты Джонни."
+    },
+    {
+      "language": "ru",
+      "key": "ui.ksu_stolovaya2.choice.032",
+      "text": "Удивлена, что у неё получилось только щас."
+    },
+    {
+      "language": "ru",
+      "key": "ui.ksu_stolovaya2.choice.033",
+      "text": "Отчислит – ну и хрен с ним."
+    },
+    {
+      "language": "ru",
+      "key": "ui.ksu_stolovaya2.choice.034",
+      "text": "Не выдумывай, Ксю. Давай, выкладывай, че мне делать."
+    },
+    {
+      "language": "ru",
+      "key": "ui.ksu_stolovaya2.choice.035",
+      "text": "Ну, наконец-то ты скажешь чёто дельное."
+    },
+    {
+      "language": "ru",
+      "key": "ui.ksu_stolovaya2.choice.036",
+      "text": "Ты сбрендила. Мисс Ок никогда не поставит мне выше тройки."
+    },
+    {
+      "language": "ru",
+      "key": "ui.ksu_stolovaya2.choice.037",
+      "text": "Ну ты придумала. Аниме пересмотрела?"
+    },
+    {
+      "language": "ru",
+      "key": "ui.ksu_stolovaya2.choice.038",
+      "text": "Ты чё хочешь сохранить стипендию? Очнись, нам светит тройбан!"
+    },
+    {
+      "language": "ru",
+      "key": "ui.ksu_stolovaya2.choice.039",
+      "text": "Всё равно ужасный план."
+    },
+    {
+      "language": "ru",
+      "key": "ui.ksu_stolovaya2.choice.040",
+      "text": "Это не помешает Мисс Ок засудить меня."
+    },
+    {
+      "language": "ru",
+      "key": "ui.ksu_stolovaya2.choice.041",
+      "text": "Это ты шаришь за внутренности монстров, а я их только резать могу."
+    },
+    {
+      "language": "ru",
+      "key": "ui.ksu_stolovaya2.choice.042",
+      "text": "Да, ладно. Не могла взять чё попроще?"
+    },
+    {
+      "language": "ru",
+      "key": "ui.ksu_stolovaya2.choice.043",
+      "text": "Не, твоя в тему!"
+    },
+    {
+      "language": "ru",
+      "key": "ui.ksu_stolovaya2.choice.044",
+      "text": "Короче!"
+    },
+    {
+      "language": "ru",
+      "key": "ui.ksu_stolovaya2.choice.045",
+      "text": "Ништяк. Тогда мне не о чем волноваться."
+    },
+    {
+      "language": "ru",
+      "key": "ui.ksu_stolovaya2.choice.046",
+      "text": "И чё? Ты не могла сказать это короче?"
+    },
+    {
+      "language": "ru",
+      "key": "ui.ksu_stolovaya2.choice.047",
+      "text": "Не парься. Я же здесь."
+    },
+    {
+      "language": "ru",
+      "key": "ui.ksu_stolovaya2.choice.048",
+      "text": "Ты лучшая, Ксю."
+    },
+    {
+      "language": "ru",
+      "key": "ui.ksu_stolovaya2.choice.049",
+      "text": "Отстой."
+    },
+    {
+      "language": "ru",
+      "key": "ui.ksu_stolovaya2.choice.050",
+      "text": "Я и не сомневалась, что ты заставишь меня пахать."
+    },
+    {
+      "language": "ru",
+      "key": "ui.ksu_stolovaya2.choice.051",
+      "text": "Я в деле."
+    },
+    {
+      "language": "ru",
+      "key": "ui.ksu_stolovaya2.choice.052",
+      "text": "Чё?"
+    },
+    {
+      "language": "ru",
+      "key": "ui.ksu_stolovaya2.choice.053",
+      "text": "Чё ты несешь?"
+    }
+  ]
+}

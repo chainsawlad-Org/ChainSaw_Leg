@@ -119,4 +119,49 @@ public class PlayerMovement : MonoBehaviour
         if (rb != null)
             rb.linearVelocity = Vector2.zero;
     }
+
+    public void ApplyDialogueMagnet(Vector2 center, float radius, float baseResistance, float edgeResistance)
+    {
+        if (rb == null)
+            return;
+
+        if (dash != null && dash.IsDashing)
+            return;
+
+        if (stunCount > 0)
+            return;
+
+        Vector2 offset = (Vector2)transform.position - center;
+        float distance = offset.magnitude;
+
+        if (distance <= 0.001f)
+            return;
+
+        Vector2 outwardDirection = offset / distance;
+
+        Vector2 velocity = rb.linearVelocity;
+
+        // Вычисляем скорость исключительно от NPC.
+        float outwardSpeed = Vector2.Dot(
+            velocity,
+            outwardDirection);
+
+        // Если игрок стоит, движется к NPC или по касательной —
+        // магнит не вмешивается.
+        if (outwardSpeed <= 0f)
+            return;
+
+        // Сила сопротивления плавно увеличивается к границе.
+        float distanceProgress = Mathf.Clamp01(distance / radius);
+
+        float resistance = Mathf.Lerp(
+            baseResistance,
+            edgeResistance,
+            distanceProgress * distanceProgress);
+
+        // Уменьшаем только скорость движения от NPC.
+        Vector2 outwardVelocity = outwardDirection * outwardSpeed;
+
+        rb.linearVelocity -= outwardVelocity * resistance;
+    }
 }

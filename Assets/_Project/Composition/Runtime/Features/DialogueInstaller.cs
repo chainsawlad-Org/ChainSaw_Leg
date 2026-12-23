@@ -18,11 +18,18 @@ namespace ChainSawLeg.Composition
 
             Container.Bind<DialogueImporter>()
                 .AsSingle();
-            
+
             Container.BindInterfacesAndSelfTo<DialogueDatabaseService>()
                 .AsSingle();
-            
-            Container.BindInterfacesAndSelfTo<DialogueRunner>().AsSingle();
+
+            Container.BindInterfacesAndSelfTo<DialogueOutcomeExecutor>()
+                .AsSingle();
+
+            Container.BindInterfacesAndSelfTo<DialogueRunnerFactory>()
+                .AsSingle();
+
+            Container.BindInterfacesAndSelfTo<DialogueManager>()
+                .AsSingle();
         }
     }
 }

@@ -1,6 +1,7 @@
 using ChainSawLeg.Application;
 using ChainSawLeg.Features.Quest;
 using ChainSawLeg.Infrastructure;
+using ChainSawLeg.UI;
 using UnityEngine;
 using Zenject;
 
@@ -40,6 +41,7 @@ namespace ChainSawLeg.Composition
                 .AsSingle();
 
             PhaseInstaller.Install(Container);
+            LocalizationInstaller.Install(Container);
             ServiceInstaller.Install(Container);
             DialogueInstaller.Install(Container);
             ExplorationInstaller.Install(Container);
@@ -69,6 +71,16 @@ namespace ChainSawLeg.Composition
             Container.BindExecutionOrder<BootstrapStartup>(100);
 
             Container.Bind<DialogueViewRegistry>()
+                .AsSingle();
+
+            Container.Bind<IDialogueSpeakerRegistry>()
+                .To<DialogueSpeakerRegistry>()
+                .AsSingle();
+
+            Container.Bind<DialogueInputRouterRegistry>()
+                .AsSingle();
+
+            Container.Bind<DialogueBubbleInputRouterRegistry>()
                 .AsSingle();
 
             Container.Bind<IntroSequenceService>()

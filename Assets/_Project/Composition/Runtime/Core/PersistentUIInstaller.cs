@@ -1,4 +1,5 @@
 using ChainSawLeg.Application;
+using ChainSawLeg.Coordination.Runtime;
 using ChainSawLeg.Core.SaveSystem;
 using ChainSawLeg.Features.Dialogue;
 using ChainSawLeg.UI;
@@ -11,6 +12,9 @@ namespace ChainSawLeg.Composition
     {
         [SerializeField] private Transform uiRoot;
         [SerializeField] private DialogueUI_RPG dialogueUI;
+
+        [SerializeField]
+        private BubbleDialoguePresenter bubbleDialoguePresenter;
 
         public override void InstallBindings()
         {
@@ -42,7 +46,7 @@ namespace ChainSawLeg.Composition
             Container.BindInterfacesTo<CheckpointSaveMenuCoordinator>()
                 .AsSingle()
                 .NonLazy();
-            
+
             if (dialogueUI == null)
             {
                 throw new System.InvalidOperationException(
@@ -52,9 +56,27 @@ namespace ChainSawLeg.Composition
             Container.Bind<DialogueUI_RPG>()
                 .FromInstance(dialogueUI)
                 .AsSingle();
-            
-            Container.Resolve<DialogueViewRegistry>()
-                .Register(dialogueUI);
+
+            if (bubbleDialoguePresenter == null)
+            {
+                throw new System.InvalidOperationException(
+                    "Bubble dialogue presenter is not assigned.");
+            }
+
+            Container.BindInterfacesAndSelfTo<BubbleDialoguePresenter>()
+                .FromInstance(bubbleDialoguePresenter)
+                .AsSingle();
+
+            Container.QueueForInject(bubbleDialoguePresenter);
+
+            Container.BindInterfacesAndSelfTo<BackgroundDialogueAdvancer>()
+                .AsSingle();
+
+            Container.BindInterfacesAndSelfTo<BackgroundDialogueController>()
+                .AsSingle();
+
+            Container.BindInterfacesTo<DialogueViewInitializer>()
+                .AsSingle();
         }
     }
 }

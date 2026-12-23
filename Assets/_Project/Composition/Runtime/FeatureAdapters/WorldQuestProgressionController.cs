@@ -11,7 +11,7 @@ namespace ChainSawLeg.Composition
         [SerializeField] private string requiredDialogueId;
         [SerializeField] private string questId;
 
-        private IDialogueRunner dialogueRunner;
+        private IDialogueManager dialogueManager;
         private MissionProgressionService questService;
         private Collider2D wallCollider;
 
@@ -19,13 +19,13 @@ namespace ChainSawLeg.Composition
 
         [Inject]
         private void Construct(
-            IDialogueRunner dialogueRunner,
+            IDialogueManager dialogueManager,
             MissionProgressionService questService)
         {
-            this.dialogueRunner = dialogueRunner;
+            this.dialogueManager = dialogueManager;
             this.questService = questService;
 
-            this.dialogueRunner.DialogueEnded += HandleDialogueEnded;
+            this.dialogueManager.SessionEnded += HandleSessionEnded;
 
             Debug.Log(
                 "[WorldQuestProgressionController] Injected. " +
@@ -49,45 +49,41 @@ namespace ChainSawLeg.Composition
 
         private void OnDestroy()
         {
-            if (dialogueRunner != null)
+            if (dialogueManager != null)
             {
-                dialogueRunner.DialogueEnded -= HandleDialogueEnded;
+                dialogueManager.SessionEnded -= HandleSessionEnded;
             }
         }
 
-        private void HandleDialogueEnded(Dialogue dialogue)
+        private void HandleSessionEnded(DialogueSession session)
         {
+            if (session == null)
+                return;
+
             Debug.Log(
-                "[WorldQuestProgressionController] DialogueEnded event received.",
+                "[WorldQuestProgressionController] SessionEnded event received.",
                 this);
 
-            if (isOpened || dialogue == null)
+            if (isOpened)
+                return;
+
+            if (session.EndReason != DialogueEndReason.Completed)
             {
-                Debug.LogWarning(
-                    "[WorldQuestProgressionController] Dialogue is null.",
+                Debug.Log(
+                    $"[WorldQuestProgressionController] Session ended with reason: " +
+                    $"{session.EndReason}. Ignored.",
                     this);
                 return;
             }
 
             Debug.Log(
                 $"[WorldQuestProgressionController] " +
-                $"Ended dialogue ID: '{dialogue.Id}'. " +
+                $"Ended dialogue ID: '{session.DialogueId}'. " +
                 $"Expected ID: '{requiredDialogueId}'.",
                 this);
 
-            if (isOpened)
-            {
-                Debug.Log("[WorldQuestProgressionController] Passage is already open.", this);
+            if (session.DialogueId != requiredDialogueId)
                 return;
-            }
-
-            if (dialogue.Id != requiredDialogueId)
-            {
-                Debug.Log(
-                    "[WorldQuestProgressionController] Dialogue ID does not match.",
-                    this);
-                return;
-            }
 
             QuestStatus status = questService.GetStatus(questId);
 
