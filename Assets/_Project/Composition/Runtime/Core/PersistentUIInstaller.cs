@@ -1,4 +1,5 @@
 using ChainSawLeg.Application;
+using ChainSawLeg.Coordination.Runtime;
 using ChainSawLeg.Core.SaveSystem;
 using ChainSawLeg.Features.Dialogue;
 using ChainSawLeg.UI;
@@ -62,11 +63,17 @@ namespace ChainSawLeg.Composition
                     "Bubble dialogue presenter is not assigned.");
             }
 
-            Container.Bind<BubbleDialoguePresenter>()
+            Container.BindInterfacesAndSelfTo<BubbleDialoguePresenter>()
                 .FromInstance(bubbleDialoguePresenter)
                 .AsSingle();
 
             Container.QueueForInject(bubbleDialoguePresenter);
+
+            Container.BindInterfacesAndSelfTo<BackgroundDialogueAdvancer>()
+                .AsSingle();
+
+            Container.BindInterfacesAndSelfTo<BackgroundDialogueController>()
+                .AsSingle();
 
             Container.BindInterfacesTo<DialogueViewInitializer>()
                 .AsSingle();

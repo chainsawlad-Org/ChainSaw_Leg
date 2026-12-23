@@ -5,6 +5,7 @@ using ChainSawLeg.Features.Exploration.Save;
 using ChainSawLeg.Features.Minigames;
 using ChainSawLeg.Game.Shared;
 using ChainSawLeg.Infrastructure;
+using ChainSawLeg.Coordination.Runtime;
 using UnityEngine;
 using Zenject;
 
@@ -21,6 +22,7 @@ namespace ChainSawLeg.Composition
         [SerializeField] private EnemyFlySpawner enemyFlySpawner;
         [SerializeField] private GarbageTrigger garbageTrigger;
         [SerializeField] private WorldQuestProgressionController worldQuestProgressionController;
+        [SerializeField] private BubbleDialoguePresenter bubbleDialoguePresenter;
 
         public override void InstallBindings()
         {

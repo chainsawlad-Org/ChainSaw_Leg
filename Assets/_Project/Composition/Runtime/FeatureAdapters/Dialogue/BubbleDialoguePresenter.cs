@@ -1,4 +1,5 @@
-
+using System;
+using System.Collections.Generic;
 using ChainSawLeg.Features.Dialogue;
 using ChainSawLeg.Game.Shared;
 using ChainSawLeg.UI;
@@ -7,29 +8,57 @@ using Zenject;
 
 namespace ChainSawLeg.Composition
 {
-    public sealed class BubbleDialoguePresenter :
-        MonoBehaviour,
-        IBubbleDialogueTextProgress
+    public sealed class BubbleDialoguePresenter : MonoBehaviour, IBubbleDialogueTextProgress, IBackgroundDialoguePresenter
     {
         [Header("References")]
         [SerializeField]
         private DialogueUI_Bubble bubblePrefab;
 
+        private sealed class SessionPresentation
+        {
+            public DialogueSession Session { get; }
+
+            public DialogueUI_Bubble Bubble { get; set; }
+
+            public bool IsReady { get; set; }
+
+            public Action<DialogueNode> NodeChangedHandler { get; set; }
+
+            public Action<Dialogue> DialogueEndedHandler { get; set; }
+
+            public SessionPresentation(DialogueSession session)
+            {
+                Session = session;
+            }
+        }
+
+        private readonly Dictionary<DialogueSession, SessionPresentation>
+            presentations = new();
+
         private IDialogueSpeakerRegistry speakerRegistry;
         private ILocalizationService localizationService;
         private ILanguageService languageService;
 
-        private DialogueSession currentSession;
-        private DialogueUI_Bubble currentBubble;
+        private DialogueSession interactiveSession;
 
         private bool isInitialized;
         private bool isSubscribed;
 
         public bool IsTyping =>
-            currentBubble != null && currentBubble.IsTyping;
+            TryGetInteractivePresentation(
+                out SessionPresentation presentation) &&
+            presentation.IsReady &&
+            presentation.Bubble != null &&
+            presentation.Bubble.IsTyping;
 
         public bool HasNextPage =>
-            currentBubble != null && currentBubble.HasNextPage;
+            TryGetInteractivePresentation(
+                out SessionPresentation presentation) &&
+            presentation.IsReady &&
+            presentation.Bubble != null &&
+            presentation.Bubble.HasNextPage;
+
+        public int ActiveSessionCount => presentations.Count;
 
         [Inject]
         public void Construct(
@@ -37,9 +66,14 @@ namespace ChainSawLeg.Composition
             ILocalizationService localizationService,
             ILanguageService languageService)
         {
-            this.speakerRegistry = speakerRegistry;
-            this.localizationService = localizationService;
-            this.languageService = languageService;
+            this.speakerRegistry = speakerRegistry
+                ?? throw new ArgumentNullException(nameof(speakerRegistry));
+
+            this.localizationService = localizationService
+                ?? throw new ArgumentNullException(nameof(localizationService));
+
+            this.languageService = languageService
+                ?? throw new ArgumentNullException(nameof(languageService));
 
             isInitialized = true;
 
@@ -54,26 +88,26 @@ namespace ChainSawLeg.Composition
         private void OnDisable()
         {
             UnsubscribeFromLanguageChanges();
-            UnbindSession();
         }
 
         private void OnDestroy()
         {
-            if (currentBubble != null)
-            {
-                Destroy(currentBubble.gameObject);
-                currentBubble = null;
-            }
+            UnbindAllSessions();
         }
 
-        public void BindSession(DialogueSession session)
+        // --------------------------------------------------
+        // Session management
+        // --------------------------------------------------
+
+        public bool TryBindSession(DialogueSession session)
         {
             if (!isInitialized)
             {
                 Debug.LogError(
                     "[BubbleDialoguePresenter] Presenter is not initialized.",
                     this);
-                return;
+
+                return false;
             }
 
             if (session == null)
@@ -81,7 +115,8 @@ namespace ChainSawLeg.Composition
                 Debug.LogError(
                     "[BubbleDialoguePresenter] Session is null.",
                     this);
-                return;
+
+                return false;
             }
 
             if (session.Format != DialogueFormat.Bubble)
@@ -89,80 +124,290 @@ namespace ChainSawLeg.Composition
                 Debug.LogError(
                     "[BubbleDialoguePresenter] Cannot present a non-Bubble session.",
                     this);
-                return;
+
+                return false;
             }
 
-            if (currentSession == session)
-                return;
-
-            UnbindSession();
-
-            currentSession = session;
-
-            currentSession.Runner.NodeChanged += OnNodeChanged;
-            currentSession.Runner.DialogueEnded += OnDialogueEnded;
-
-            if (currentSession.Runner.CurrentNode != null)
+            if (presentations.TryGetValue(
+                    session,
+                    out SessionPresentation existingPresentation))
             {
-                ShowNode(currentSession.Runner.CurrentNode);
+                return existingPresentation.IsReady;
             }
+
+            SessionPresentation presentation =
+                new SessionPresentation(session);
+
+            presentation.NodeChangedHandler = node =>
+                OnNodeChanged(presentation, node);
+
+            presentation.DialogueEndedHandler = dialogue =>
+                OnDialogueEnded(session);
+
+            presentations.Add(session, presentation);
+
+            session.Runner.NodeChanged +=
+                presentation.NodeChangedHandler;
+
+            session.Runner.DialogueEnded +=
+                presentation.DialogueEndedHandler;
+
+            if (session.Priority != DialoguePriority.Background)
+            {
+                if (interactiveSession != null &&
+                    interactiveSession != session)
+                {
+                    Debug.LogError(
+                        "[BubbleDialoguePresenter] Another interactive session is already bound.",
+                        this);
+
+                    UnbindSession(session);
+
+                    return false;
+                }
+
+                interactiveSession = session;
+            }
+
+            if (session.Runner.CurrentNode == null)
+            {
+                Debug.LogError(
+                    $"[BubbleDialoguePresenter] Session '{session.Id}' has no current node.",
+                    this);
+
+                return false;
+            }
+
+            presentation.IsReady = ShowNode(
+                presentation,
+                session.Runner.CurrentNode);
+
+            return presentation.IsReady;
+        }
+
+        // Compatibility method for existing interactive consumers.
+        public void BindSession(DialogueSession session)
+        {
+            TryBindSession(session);
+        }
+
+        public void UnbindSession(DialogueSession session)
+        {
+            if (session == null)
+                return;
+
+            if (!presentations.TryGetValue(
+                    session,
+                    out SessionPresentation presentation))
+            {
+                return;
+            }
+
+            session.Runner.NodeChanged -=
+                presentation.NodeChangedHandler;
+
+            session.Runner.DialogueEnded -=
+                presentation.DialogueEndedHandler;
+
+            if (interactiveSession == session)
+                interactiveSession = null;
+
+            if (presentation.Bubble != null)
+            {
+                Destroy(presentation.Bubble.gameObject);
+                presentation.Bubble = null;
+            }
+
+            presentations.Remove(session);
         }
 
         public void UnbindSession()
         {
-            if (currentSession != null)
+            if (interactiveSession != null)
+                UnbindSession(interactiveSession);
+        }
+
+        private void UnbindAllSessions()
+        {
+            if (presentations.Count == 0)
             {
-                currentSession.Runner.NodeChanged -= OnNodeChanged;
-                currentSession.Runner.DialogueEnded -= OnDialogueEnded;
+                interactiveSession = null;
+                return;
             }
 
-            currentSession = null;
+            List<DialogueSession> sessions =
+                new List<DialogueSession>(presentations.Keys);
 
-            HideBubble();
+            foreach (DialogueSession session in sessions)
+                UnbindSession(session);
+
+            interactiveSession = null;
         }
+
+        // --------------------------------------------------
+        // Presentation readiness
+        // --------------------------------------------------
+
+        public bool IsPresentationReady(DialogueSession session)
+        {
+            return TryGetPresentation(
+                       session,
+                       out SessionPresentation presentation) &&
+                   presentation.IsReady &&
+                   presentation.Bubble != null &&
+                   presentation.Bubble.isActiveAndEnabled;
+        }
+
+        // --------------------------------------------------
+        // Interactive session progress
+        // --------------------------------------------------
 
         public void CompleteTyping()
         {
-            if (currentBubble != null)
-                currentBubble.CompleteTyping();
+            if (TryGetInteractivePresentation(
+                    out SessionPresentation presentation))
+            {
+                CompleteTyping(presentation.Session);
+            }
         }
 
         public void ShowNextPage()
         {
-            if (currentBubble != null)
-                currentBubble.ShowNextPage();
+            if (TryGetInteractivePresentation(
+                    out SessionPresentation presentation))
+            {
+                ShowNextPage(presentation.Session);
+            }
         }
 
-        private void OnNodeChanged(DialogueNode node)
+        private bool TryGetInteractivePresentation(
+            out SessionPresentation presentation)
         {
-            ShowNode(node);
+            presentation = null;
+
+            if (interactiveSession == null)
+                return false;
+
+            return presentations.TryGetValue(
+                interactiveSession,
+                out presentation);
         }
 
-        private void ShowNode(DialogueNode node)
+        // --------------------------------------------------
+        // Background session progress
+        // --------------------------------------------------
+
+        bool IBackgroundDialoguePresenter.IsTyping(
+            DialogueSession session)
+        {
+            return IsPresentationReady(session) &&
+                   TryGetPresentation(
+                       session,
+                       out SessionPresentation presentation) &&
+                   presentation.Bubble.IsTyping;
+        }
+
+        bool IBackgroundDialoguePresenter.HasNextPage(
+            DialogueSession session)
+        {
+            return IsPresentationReady(session) &&
+                   TryGetPresentation(
+                       session,
+                       out SessionPresentation presentation) &&
+                   presentation.Bubble.HasNextPage;
+        }
+
+        public void CompleteTyping(DialogueSession session)
+        {
+            if (!IsPresentationReady(session))
+                return;
+
+            if (TryGetPresentation(
+                    session,
+                    out SessionPresentation presentation))
+            {
+                presentation.Bubble.CompleteTyping();
+            }
+        }
+
+        public void ShowNextPage(DialogueSession session)
+        {
+            if (!IsPresentationReady(session))
+                return;
+
+            if (TryGetPresentation(
+                    session,
+                    out SessionPresentation presentation))
+            {
+                presentation.Bubble.ShowNextPage();
+            }
+        }
+
+        private bool TryGetPresentation(
+            DialogueSession session,
+            out SessionPresentation presentation)
+        {
+            presentation = null;
+
+            if (session == null)
+                return false;
+
+            return presentations.TryGetValue(
+                session,
+                out presentation);
+        }
+
+        // --------------------------------------------------
+        // Dialogue events
+        // --------------------------------------------------
+
+        private void OnNodeChanged(
+            SessionPresentation presentation,
+            DialogueNode node)
+        {
+            if (!presentations.ContainsKey(presentation.Session))
+                return;
+
+            presentation.IsReady = ShowNode(
+                presentation,
+                node);
+        }
+
+        private void OnDialogueEnded(DialogueSession session)
+        {
+            UnbindSession(session);
+        }
+
+        // --------------------------------------------------
+        // Presentation
+        // --------------------------------------------------
+
+        private bool ShowNode(
+            SessionPresentation presentation,
+            DialogueNode node)
         {
             if (node == null)
             {
-                HideBubble();
-                return;
+                HideBubble(presentation);
+                return false;
             }
 
-            // Only displaying regular dialogue lines for now.
             if (node.Type != DialogueNodeType.Line)
             {
-                HideBubble();
-                return;
+                HideBubble(presentation);
+                return false;
             }
 
             if (!speakerRegistry.TryGetSpeaker(
-                node.SpeakerId,
-                out Transform speaker))
+                    node.SpeakerId,
+                    out Transform speaker))
             {
                 Debug.LogError(
                     $"[BubbleDialoguePresenter] Speaker '{node.SpeakerId}' was not found.",
                     this);
 
-                HideBubble();
-                return;
+                HideBubble(presentation);
+                return false;
             }
 
             DialogueSpeaker dialogueSpeaker =
@@ -174,25 +419,36 @@ namespace ChainSawLeg.Composition
                     $"[BubbleDialoguePresenter] DialogueSpeaker component not found on '{speaker.name}'.",
                     speaker);
 
-                HideBubble();
-                return;
+                HideBubble(presentation);
+                return false;
             }
 
-            Transform dialogueAnchor = dialogueSpeaker.DialogueAnchor;
+            Transform dialogueAnchor =
+                dialogueSpeaker.DialogueAnchor;
+
+            if (dialogueAnchor == null)
+            {
+                Debug.LogError(
+                    $"[BubbleDialoguePresenter] DialogueAnchor is missing on '{speaker.name}'.",
+                    speaker);
+
+                HideBubble(presentation);
+                return false;
+            }
 
             if (!localizationService.TryGetText(
-                node.TextKey,
-                out string localizedText))
+                    node.TextKey,
+                    out string localizedText))
             {
                 Debug.LogError(
                     $"[BubbleDialoguePresenter] Localization key '{node.TextKey}' was not found.",
                     this);
 
-                HideBubble();
-                return;
+                HideBubble(presentation);
+                return false;
             }
 
-            if (currentBubble == null)
+            if (presentation.Bubble == null)
             {
                 if (bubblePrefab == null)
                 {
@@ -200,40 +456,61 @@ namespace ChainSawLeg.Composition
                         "[BubbleDialoguePresenter] Bubble prefab is not assigned.",
                         this);
 
-                    return;
+                    return false;
                 }
 
-                currentBubble =
-                    Instantiate(bubblePrefab, dialogueAnchor, false);
+                presentation.Bubble =
+                    Instantiate(
+                        bubblePrefab,
+                        dialogueAnchor,
+                        false);
             }
 
-            currentBubble.SetTarget(dialogueAnchor);
-            currentBubble.Show(localizedText);
+            if (presentation.Bubble == null ||
+                !presentation.Bubble.isActiveAndEnabled)
+            {
+                Debug.LogError(
+                    "[BubbleDialoguePresenter] Bubble instance is not active.",
+                    this);
+
+                return false;
+            }
+
+            presentation.Bubble.SetTarget(dialogueAnchor);
+            presentation.Bubble.Show(localizedText);
+
+            return true;
         }
+
+        private void HideBubble(SessionPresentation presentation)
+        {
+            presentation.IsReady = false;
+
+            if (presentation.Bubble != null)
+                presentation.Bubble.Hide();
+        }
+
+        // --------------------------------------------------
+        // Localization
+        // --------------------------------------------------
 
         private void OnLanguageChanged(string language)
         {
-            if (currentSession == null)
+            if (!isInitialized)
                 return;
 
-            DialogueNode currentNode =
-                currentSession.Runner.CurrentNode;
+            foreach (SessionPresentation presentation in presentations.Values)
+            {
+                DialogueNode currentNode =
+                    presentation.Session.Runner.CurrentNode;
 
-            if (currentNode != null)
-                ShowNode(currentNode);
-        }
-
-        private void OnDialogueEnded(Dialogue dialogue)
-        {
-            UnbindSession();
-        }
-
-        private void HideBubble()
-        {
-            if (currentBubble == null)
-                return;
-
-            currentBubble.Hide();
+                if (currentNode != null)
+                {
+                    presentation.IsReady = ShowNode(
+                        presentation,
+                        currentNode);
+                }
+            }
         }
 
         private void SubscribeToLanguageChanges()
