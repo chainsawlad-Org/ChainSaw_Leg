@@ -6,6 +6,7 @@ namespace ChainSawLeg.Features.Quest
         Available,
         InProgress,
         Completed,
-        Failed
+        Failed,
+        Abandoned
     }
 }

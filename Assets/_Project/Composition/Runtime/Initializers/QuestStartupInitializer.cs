@@ -28,6 +28,23 @@ namespace ChainSawLeg.Composition
                     "QuestDatabaseConfig is not available.");
             }
 
+            RegisterQuestLines();
+            RegisterQuests();
+
+            questService.Initialize();
+
+            StartInitialQuests();
+
+            Debug.Log(
+                $"[QuestStartupInitializer] Initialized " +
+                $"{questDatabaseConfig.QuestLines.Count} quest lines and " +
+                $"{questDatabaseConfig.Quests.Count} quests.");
+
+            return UniTask.CompletedTask;
+        }
+
+        private void RegisterQuestLines()
+        {
             foreach (QuestDatabaseConfig.QuestLineEntry entry
                      in questDatabaseConfig.QuestLines)
             {
@@ -40,13 +57,16 @@ namespace ChainSawLeg.Composition
                 questService.RegisterQuestLine(
                     new QuestLineDefinition(
                         id: entry.id,
-                        title: entry.title,
+                        titleKey: entry.titleKey,
                         type: entry.type,
                         rootQuestIds: entry.rootQuestIds
                     )
                 );
             }
+        }
 
+        private void RegisterQuests()
+        {
             foreach (QuestDatabaseConfig.QuestEntry entry
                      in questDatabaseConfig.Quests)
             {
@@ -57,23 +77,100 @@ namespace ChainSawLeg.Composition
                 }
 
                 questService.RegisterQuest(
-                    new QuestDefinition(
-                        id: entry.id,
-                        title: entry.title,
-                        description: entry.description,
-                        parentQuestId: string.IsNullOrWhiteSpace(
-                            entry.parentQuestId)
-                            ? null
-                            : entry.parentQuestId,
-                        childQuestIds: entry.childQuestIds,
-                        prerequisiteQuestIds: entry.prerequisiteQuestIds,
-                        completionPolicy: entry.completionPolicy
-                    )
+                    CreateQuestDefinition(entry)
+                );
+            }
+        }
+
+        private QuestDefinition CreateQuestDefinition(
+            QuestDatabaseConfig.QuestEntry entry)
+        {
+            return new QuestDefinition(
+                id: entry.id,
+                titleKey: entry.titleKey,
+                descriptionKey: entry.descriptionKey,
+                parentQuestId: string.IsNullOrWhiteSpace(entry.parentQuestId)
+                    ? null
+                    : entry.parentQuestId,
+                childQuestIds: entry.childQuestIds,
+                prerequisiteQuestIds: entry.prerequisiteQuestIds,
+                activationPolicy: entry.activationPolicy,
+                completionPolicy: entry.completionPolicy,
+                steps: CreateSteps(entry.steps)
+            );
+        }
+
+        private QuestStepDefinition[] CreateSteps(
+            System.Collections.Generic.IReadOnlyList<
+                QuestDatabaseConfig.QuestStepEntry> entries)
+        {
+            if (entries == null)
+            {
+                return Array.Empty<QuestStepDefinition>();
+            }
+
+            QuestStepDefinition[] steps =
+                new QuestStepDefinition[entries.Count];
+
+            for (int i = 0; i < entries.Count; i++)
+            {
+                QuestDatabaseConfig.QuestStepEntry entry = entries[i];
+
+                if (entry == null)
+                {
+                    throw new InvalidOperationException(
+                        $"Quest contains a null step at index {i}.");
+                }
+
+                steps[i] = new QuestStepDefinition(
+                    id: entry.id,
+                    titleKey: entry.titleKey,
+                    descriptionKey: entry.descriptionKey,
+                    completionPolicy: entry.completionPolicy,
+                    objectives: CreateObjectives(entry.objectives)
                 );
             }
 
-            questService.Initialize();
+            return steps;
+        }
 
+        private QuestObjectiveDefinition[] CreateObjectives(
+            System.Collections.Generic.IReadOnlyList<
+                QuestDatabaseConfig.QuestObjectiveEntry> entries)
+        {
+            if (entries == null)
+            {
+                return Array.Empty<QuestObjectiveDefinition>();
+            }
+
+            QuestObjectiveDefinition[] objectives =
+                new QuestObjectiveDefinition[entries.Count];
+
+            for (int i = 0; i < entries.Count; i++)
+            {
+                QuestDatabaseConfig.QuestObjectiveEntry entry = entries[i];
+
+                if (entry == null)
+                {
+                    throw new InvalidOperationException(
+                        $"Step contains a null objective at index {i}.");
+                }
+
+                objectives[i] = new QuestObjectiveDefinition(
+                    id: entry.id,
+                    descriptionKey: entry.descriptionKey,
+                    eventType: entry.eventType,
+                    targetId: entry.targetId,
+                    requiredCount: entry.requiredCount,
+                    pastEventPolicy: entry.pastEventPolicy
+                );
+            }
+
+            return objectives;
+        }
+
+        private void StartInitialQuests()
+        {
             foreach (QuestDatabaseConfig.QuestEntry entry
                      in questDatabaseConfig.Quests)
             {
@@ -91,13 +188,6 @@ namespace ChainSawLeg.Composition
                         $"Current status: {questService.GetStatus(entry.id)}.");
                 }
             }
-
-            Debug.Log(
-                $"[QuestStartupInitializer] Initialized " +
-                $"{questDatabaseConfig.QuestLines.Count} quest lines and " +
-                $"{questDatabaseConfig.Quests.Count} quests.");
-
-            return UniTask.CompletedTask;
         }
 
         public UniTask Dispose()
