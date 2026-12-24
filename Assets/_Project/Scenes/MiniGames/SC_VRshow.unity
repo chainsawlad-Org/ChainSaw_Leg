@@ -420,7 +420,7 @@ Transform:
   m_GameObject: {fileID: 92814243}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 16.09, y: -0.45, z: 0}
+  m_LocalPosition: {x: 14.64, y: -2.14, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -2902,7 +2902,7 @@ Transform:
   m_GameObject: {fileID: 502288002}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 31.88, y: -2.31, z: 0}
+  m_LocalPosition: {x: 37.08, y: -2.94, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -5515,6 +5515,7 @@ MonoBehaviour:
   bodyCollider: {fileID: 0}
   visual: {fileID: 2029261647}
   health: {fileID: 940854595}
+  attack: {fileID: 0}
   sectionCamera: {fileID: 0}
   cameraOffset: {x: 0, y: 0, z: -10}
   cameraSmoothTime: 0.12
@@ -6996,7 +6997,7 @@ Transform:
   m_GameObject: {fileID: 1097145718}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 46.93, y: 2.93, z: 0}
+  m_LocalPosition: {x: 55.26, y: -2.85, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -7732,8 +7733,8 @@ Transform:
   m_GameObject: {fileID: 1146408334}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -10, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 12, z: 1}
+  m_LocalPosition: {x: -10, y: -2.98, z: 0}
+  m_LocalScale: {x: 1, y: 5, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 1072687588}
@@ -9777,8 +9778,8 @@ Transform:
   m_GameObject: {fileID: 1408065346}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 57.2, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 12, z: 1}
+  m_LocalPosition: {x: 57.2, y: -2.9799805, z: 0}
+  m_LocalScale: {x: 1, y: 5, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 1072687588}
@@ -13049,6 +13050,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: ChainSawLeg.Features.Minigames.Runtime::ChainSawLeg.Features.Minigames.PlatformerPlayerHealthUI
   health: {fileID: 0}
   secondaryHealth: {fileID: 333480316}
+  beatEmUpHealth: {fileID: 0}
   maskSprite: {fileID: 0}
   vesselSprite: {fileID: 0}
   maskSize: 48
@@ -13481,7 +13483,7 @@ Transform:
   m_GameObject: {fileID: 2135855434}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 23.5322, y: 6, z: 0}
+  m_LocalPosition: {x: 23.5322, y: 0, z: 0}
   m_LocalScale: {x: 67.063995, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []

@@ -17,6 +17,7 @@ namespace ChainSawLeg.Features.Minigames
         [SerializeField] private Collider2D bodyCollider;
         [SerializeField] private SpriteRenderer visual;
         [SerializeField] private BeatEmUpPlayerHealth health;
+        [SerializeField] private BeatEmUpPlayerAttack attack;
 
         [Header("Camera")]
         [SerializeField] private Camera sectionCamera;
@@ -39,6 +40,7 @@ namespace ChainSawLeg.Features.Minigames
             if (bodyCollider == null) bodyCollider = GetComponent<Collider2D>();
             if (visual == null) visual = GetComponentInChildren<SpriteRenderer>();
             if (health == null) health = GetComponent<BeatEmUpPlayerHealth>();
+            if (attack == null) attack = GetComponent<BeatEmUpPlayerAttack>();
             if (sectionCamera == null) sectionCamera = transform.root.GetComponentInChildren<Camera>(true);
 
             ConfigureDynamicBody();
@@ -90,6 +92,12 @@ namespace ChainSawLeg.Features.Minigames
         private void FixedUpdate()
         {
             if (body == null) return;
+            if (attack != null && attack.IsAttacking)
+            {
+                body.linearVelocity = Vector2.zero;
+                return;
+            }
+
             if (health != null && !health.IsAlive)
             {
                 body.linearVelocity = Vector2.zero;
@@ -132,6 +140,12 @@ namespace ChainSawLeg.Features.Minigames
                 : (input.y >= 0f ? Vector2.up : Vector2.down);
         }
 
+        public void StopMovement()
+        {
+            movementInput = Vector2.zero;
+            if (body != null) body.linearVelocity = Vector2.zero;
+        }
+
         public void ShakeCamera()
         {
             if (sectionCamera == null)
@@ -165,6 +179,16 @@ namespace ChainSawLeg.Features.Minigames
 
         private void FaceNearestEnemy()
         {
+            FaceEnemy(FindNearestLivingEnemy());
+        }
+
+        public void TurnToFaceBehindEnemy()
+        {
+            FaceEnemy(FindNearestLivingEnemy(true));
+        }
+
+        private BeatEmUpEnemyController FindNearestLivingEnemy(bool behindOnly = false)
+        {
             BeatEmUpEnemyController nearest = null;
             float nearestDistance = Mathf.Infinity;
 
@@ -172,19 +196,27 @@ namespace ChainSawLeg.Features.Minigames
             {
                 if (!enemy.IsAlive) continue;
 
-                float distance = ((Vector2)enemy.transform.position - (Vector2)transform.position).sqrMagnitude;
+                Vector2 offset = (Vector2)enemy.transform.position - (Vector2)transform.position;
+                float distance = offset.sqrMagnitude;
+                if (distance < 0.0001f) continue;
+                if (behindOnly && Vector2.Dot(FacingDirection, offset.normalized) >= 0f) continue;
                 if (distance >= nearestDistance) continue;
 
                 nearest = enemy;
                 nearestDistance = distance;
             }
 
-            if (nearest == null) return;
+            return nearest;
+        }
 
-            float horizontalDirection = nearest.transform.position.x - transform.position.x;
-            if (Mathf.Abs(horizontalDirection) < 0.001f) return;
+        private void FaceEnemy(BeatEmUpEnemyController enemy)
+        {
+            if (enemy == null) return;
 
-            FacingDirection = horizontalDirection < 0f ? Vector2.left : Vector2.right;
+            Vector2 direction = GetCardinalDirection((Vector2)enemy.transform.position - (Vector2)transform.position);
+            if (direction == Vector2.zero) return;
+
+            FacingDirection = direction;
             UpdateVisualFacing();
         }
 

@@ -70,12 +70,15 @@ namespace ChainSawLeg.Features.Minigames
         {
             if (controller == null) return;
 
+            controller.TurnToFaceBehindEnemy();
+            controller.StopMovement();
             isAttacking = true;
             nextAttackTime = Time.time + attackCooldown;
             damagedTargets.Clear();
 
             if (attackRoutine != null) StopCoroutine(attackRoutine);
             attackRoutine = StartCoroutine(AttackRoutine());
+            AudioService.Play(AudioId.Swing);
         }
 
         private IEnumerator AttackRoutine()
@@ -109,7 +112,8 @@ namespace ChainSawLeg.Features.Minigames
                 hitCount++;
                 hitCounts[enemy] = hitCount;
 
-                if (hitCount % 3 == 0)
+                bool lethalHit = enemy.CurrentHealth <= damage;
+                if (hitCount % 3 == 0 || lethalHit)
                 {
                     Vector2 knockbackDirection = (Vector2)enemy.transform.position - (Vector2)transform.position;
                     if (knockbackDirection.sqrMagnitude < 0.0001f) knockbackDirection = -facing;
