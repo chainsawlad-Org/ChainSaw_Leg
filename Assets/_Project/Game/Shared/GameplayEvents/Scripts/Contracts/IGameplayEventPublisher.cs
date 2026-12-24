@@ -1,7 +1,10 @@
-namespace ChainSawLeg.Shared
+namespace ChainSawLeg.Game.Shared
 {
     public interface IGameplayEventPublisher
     {
-        void Publish<TData>(GameplayEvent<TData> gameplayEvent);
+        void Publish<TData>(
+            string eventType,
+            string sourceId,
+            TData data);
     }
 }

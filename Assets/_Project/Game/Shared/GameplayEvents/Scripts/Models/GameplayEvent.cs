@@ -1,4 +1,4 @@
-namespace ChainSawLeg.Shared
+namespace ChainSawLeg.Game.Shared
 {
     public sealed class GameplayEvent<TData> : IGameplayEvent
     {
@@ -8,7 +8,7 @@ namespace ChainSawLeg.Shared
         public string SourceId { get; }
         public TData Data { get; }
 
-        public GameplayEvent(
+        internal GameplayEvent(
             string eventId,
             string eventType,
             System.DateTimeOffset timestamp,

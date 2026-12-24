@@ -1,6 +1,6 @@
 using System.Collections.Generic;
 
-namespace ChainSawLeg.Shared
+namespace ChainSawLeg.Game.Shared
 {
     public interface IGameplayEventHistory
     {

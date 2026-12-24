@@ -1,6 +1,6 @@
 using System;
 
-namespace ChainSawLeg.Shared
+namespace ChainSawLeg.Game.Shared
 {
     public interface IGameplayEvent
     {
