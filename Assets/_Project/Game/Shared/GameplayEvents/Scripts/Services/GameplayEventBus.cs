@@ -4,7 +4,9 @@ using System.Collections.Generic;
 
 namespace ChainSawLeg.Game.Shared
 {
-    public sealed class GameplayEventBus : IGameplayEventPublisher, IGameplayEventSubscriber
+    public sealed class GameplayEventBus :
+        IGameplayEventPublisher,
+        IGameplayEventSubscriber
     {
         private readonly GameplayEventHistory history;
         private readonly IGameplayEventDiagnostics diagnostics;
@@ -77,12 +79,45 @@ namespace ChainSawLeg.Game.Shared
             ValidateEventType(eventType);
 
             if (handler == null)
-            {
                 throw new ArgumentNullException(nameof(handler));
-            }
 
             ValidateDataType<TData>(eventType);
 
+            TypedSubscription<TData> subscription =
+                new TypedSubscription<TData>(
+                    eventType,
+                    handler,
+                    RemoveSubscription);
+
+            AddSubscription(eventType, subscription);
+
+            return subscription;
+        }
+
+        public IDisposable Subscribe(
+            string eventType,
+            Action<IGameplayEvent> handler)
+        {
+            ValidateEventType(eventType);
+
+            if (handler == null)
+                throw new ArgumentNullException(nameof(handler));
+
+            UntypedSubscription subscription =
+                new UntypedSubscription(
+                    eventType,
+                    handler,
+                    RemoveSubscription);
+
+            AddSubscription(eventType, subscription);
+
+            return subscription;
+        }
+
+        private void AddSubscription(
+            string eventType,
+            ISubscription subscription)
+        {
             if (!subscriptions.TryGetValue(
                     eventType,
                     out List<ISubscription> eventSubscriptions))
@@ -94,15 +129,7 @@ namespace ChainSawLeg.Game.Shared
                     eventSubscriptions);
             }
 
-            TypedSubscription<TData> subscription =
-                new TypedSubscription<TData>(
-                    eventType,
-                    handler,
-                    RemoveSubscription);
-
             eventSubscriptions.Add(subscription);
-
-            return subscription;
         }
 
         private void ValidateDataType<TData>(string eventType)
@@ -158,7 +185,7 @@ namespace ChainSawLeg.Game.Shared
             }
             catch
             {
-                // Diagnostics errors must not block delivery.
+                // Diagnostic errors must not interrupt event delivery.
             }
         }
 
@@ -189,7 +216,9 @@ namespace ChainSawLeg.Game.Shared
             void Invoke(IGameplayEvent gameplayEvent);
         }
 
-        private sealed class TypedSubscription<TData> : ISubscription, IDisposable
+        private sealed class TypedSubscription<TData> :
+            ISubscription,
+            IDisposable
         {
             private readonly Action<GameplayEvent<TData>> handler;
             private readonly Action<ISubscription> remove;
@@ -216,9 +245,43 @@ namespace ChainSawLeg.Game.Shared
             public void Dispose()
             {
                 if (isDisposed)
-                {
                     return;
-                }
+
+                isDisposed = true;
+                remove(this);
+            }
+        }
+
+        private sealed class UntypedSubscription :
+            ISubscription,
+            IDisposable
+        {
+            private readonly Action<IGameplayEvent> handler;
+            private readonly Action<ISubscription> remove;
+
+            private bool isDisposed;
+
+            public string EventType { get; }
+
+            public UntypedSubscription(
+                string eventType,
+                Action<IGameplayEvent> handler,
+                Action<ISubscription> remove)
+            {
+                EventType = eventType;
+                this.handler = handler;
+                this.remove = remove;
+            }
+
+            public void Invoke(IGameplayEvent gameplayEvent)
+            {
+                handler(gameplayEvent);
+            }
+
+            public void Dispose()
+            {
+                if (isDisposed)
+                    return;
 
                 isDisposed = true;
                 remove(this);

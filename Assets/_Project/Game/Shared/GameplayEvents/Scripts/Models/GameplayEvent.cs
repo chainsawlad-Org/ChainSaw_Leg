@@ -8,6 +8,8 @@ namespace ChainSawLeg.Game.Shared
         public string SourceId { get; }
         public TData Data { get; }
 
+        object IGameplayEvent.Data => Data;
+
         internal GameplayEvent(
             string eventId,
             string eventType,
