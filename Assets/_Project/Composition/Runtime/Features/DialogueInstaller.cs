@@ -44,6 +44,10 @@ namespace ChainSawLeg.Composition
 
             Container.Bind<NPCDialogueCoordinator>()
                 .AsSingle();
+
+            Container.BindInterfacesAndSelfTo<DialogueCompletionEventPublisher>()
+                .AsSingle()
+                .NonLazy();
         }
     }
 }
