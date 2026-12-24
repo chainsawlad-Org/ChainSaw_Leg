@@ -1,3 +1,5 @@
+
+using ChainSawLeg.Coordination.Runtime;
 using ChainSawLeg.Features.Dialogue;
 using Zenject;
 
@@ -29,6 +31,18 @@ namespace ChainSawLeg.Composition
                 .AsSingle();
 
             Container.BindInterfacesAndSelfTo<DialogueManager>()
+                .AsSingle();
+
+            Container.Bind<NPCDialogueRuntimeStateStore>()
+                .AsSingle();
+
+            Container.Bind<NPCDialogueConditionEvaluator>()
+                .AsSingle();
+
+            Container.Bind<NPCDialogueRuleSelector>()
+                .AsSingle();
+
+            Container.Bind<NPCDialogueCoordinator>()
                 .AsSingle();
         }
     }
