@@ -32,6 +32,8 @@ namespace ChainSawLeg.Features.Quest
         public event Action<string, string, string>
             QuestObjectiveCompleted;
 
+        public event Action<QuestObjectiveActivation> ObjectiveActivated;
+
         public bool IsInitialized => isInitialized;
 
         // Registration
@@ -157,7 +159,15 @@ namespace ChainSawLeg.Features.Quest
 
             SetStatus(questId, QuestStatus.InProgress);
 
-            runtimeStates[questId].ActivateFirstStep();
+            QuestRuntimeState runtime = runtimeStates[questId];
+
+            if (runtime.ActivateFirstStep())
+            {
+                NotifyStepObjectivesActivated(
+                    questId,
+                    runtime.CurrentStepId);
+            }
+
 
             TryCompleteQuestByPolicy(questId);
 
@@ -368,7 +378,13 @@ namespace ChainSawLeg.Features.Quest
                 questId,
                 definition.Id);
 
-            runtimeQuest.ActivateNextStep(definition.Id);
+            if (runtimeQuest.ActivateNextStep(definition.Id))
+            {
+                NotifyStepObjectivesActivated(
+                    questId,
+                    runtimeQuest.CurrentStepId);
+            }
+
 
             TryCompleteQuestByPolicy(questId);
         }
@@ -1040,6 +1056,31 @@ namespace ChainSawLeg.Features.Quest
             if (isInitialized)
                 throw new InvalidOperationException(
                     "Cannot register quest definitions after initialization.");
+        }
+
+        private void NotifyStepObjectivesActivated(string questId, string stepId)
+        {
+            QuestDefinition questDefinition = quests[questId];
+
+            QuestStepDefinition stepDefinition =
+                questDefinition.Steps.FirstOrDefault(
+                    step => step.Id == stepId);
+
+            if (stepDefinition == null)
+                return;
+
+            foreach (QuestObjectiveDefinition objective in stepDefinition.Objectives)
+            {
+                ObjectiveActivated?.Invoke(
+                    new QuestObjectiveActivation(
+                        questId,
+                        stepId,
+                        objective.Id,
+                        objective.EventType,
+                        objective.TargetId,
+                        objective.RequiredCount,
+                        objective.PastEventPolicy));
+            }
         }
     }
 }
