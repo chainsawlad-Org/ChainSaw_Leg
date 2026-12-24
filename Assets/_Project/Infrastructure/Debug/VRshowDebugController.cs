@@ -3,7 +3,6 @@ using UnityEngine;
 using UnityDebugSheet;
 using UnityEngine.Audio;
 
-
 namespace ChainSawLeg.Features.Minigames
 {
     public class VRshowDebugController : MonoBehaviour
@@ -22,11 +21,17 @@ namespace ChainSawLeg.Features.Minigames
         [Tooltip("Main platformer player swapped out during the fight. Falls back to the 'player' transform.")]
         [SerializeField] private GameObject mainPlayer;
 
+        [Header("Beat-em-up Section")]
+        [SerializeField] private VRshowBeatEmUpSectionController beatEmUpSection;
+
         private Vector3 mainPlayerRestorePosition;
         private bool flyArenaActive;
 
         private void Start()
         {
+            if (beatEmUpSection == null)
+                beatEmUpSection = GetComponent<VRshowBeatEmUpSectionController>();
+
             var rootPage = DebugSheet.Instance.GetOrCreateInitialPage();
 
             rootPage.ClearItems();
@@ -35,10 +40,31 @@ namespace ChainSawLeg.Features.Minigames
             rootPage.AddButton("Teleport to main", clicked: TeleportToMain);
             rootPage.AddButton("Teleport to FlyEvilMisty", clicked: TeleportToFlyEvilMisty);
             rootPage.AddButton("Return from FlyEvilMisty", clicked: ReturnFromFlyEvilMisty);
+            rootPage.AddButton("Enter Beat-em-up", clicked: EnterBeatEmUp);
+            rootPage.AddButton("Return to Platformer", clicked: ReturnToPlatformer);
+        }
+
+        private void EnterBeatEmUp()
+        {
+            if (beatEmUpSection == null)
+            {
+                Debug.LogWarning("VRshowDebugController: beatEmUpSection is not assigned.", this);
+                return;
+            }
+
+            if (flyArenaActive) ReturnFromFlyEvilMisty();
+            beatEmUpSection.Enter();
+        }
+
+        private void ReturnToPlatformer()
+        {
+            if (beatEmUpSection != null) beatEmUpSection.Exit();
         }
 
         private void TeleportToMain()
         {
+            if (beatEmUpSection != null) beatEmUpSection.Exit();
+
             if (player == null || mainPoint == null)
             {
                 Debug.LogWarning("VRshowDebugController: player or mainPoint is not assigned.");
@@ -65,6 +91,8 @@ namespace ChainSawLeg.Features.Minigames
             }
 
             if (flyArenaActive) return;
+
+            if (beatEmUpSection != null) beatEmUpSection.Exit();
 
             GameObject mainPlayerObject = ResolveMainPlayer();
 

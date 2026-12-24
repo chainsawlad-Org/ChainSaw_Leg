@@ -2,6 +2,7 @@
   "name": "ChainSawLeg.Infrastructure.Debug.Runtime",
   "references": [
     "ChainSawLeg.Features.Exploration.Runtime",
+    "ChainSawLeg.Features.Minigames.Runtime",
     "ChainSawLeg.Infrastructure.Runtime",
     "ChainSawLeg.Game.Shared.Runtime",
     "UnityDebugSheet.Runtime",
