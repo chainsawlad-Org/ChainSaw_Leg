@@ -1,61 +1,54 @@
 using System;
 using System.Collections.Generic;
-using System.Collections.ObjectModel;
 
 namespace ChainSawLeg.Features.Dialogue
 {
     public sealed class DialogueSession
     {
-        private readonly ReadOnlyCollection<string> participants;
-
-        public string Id { get; }
+        public Guid Id { get; }
         public string DialogueId { get; }
+        public string NPCId { get; }
 
         public DialogueFormat Format { get; }
         public DialoguePriority Priority { get; }
 
         public IDialogueRunner Runner { get; }
 
-        public IReadOnlyCollection<string> Participants => participants;
+        public IReadOnlyCollection<string> Participants { get; }
 
-        public DialogueSessionState State { get; private set; } =
-            DialogueSessionState.Created;
+        public DialogueSessionState State { get; private set; }
 
-        public DialogueEndReason EndReason { get; private set; } =
-            DialogueEndReason.None;
+        public DialogueEndReason EndReason { get; private set; }
 
         public InputBlockChannels BlockedInputChannels { get; }
 
         internal DialogueSession(
-            string id,
+            Guid id,
             string dialogueId,
             DialogueFormat format,
             DialoguePriority priority,
             IDialogueRunner runner,
             IReadOnlyCollection<string> participants,
-            InputBlockChannels blockedInputChannels)
+            InputBlockChannels blockedInputChannels,
+            string npcId = null)
         {
-            if (string.IsNullOrWhiteSpace(id))
-                throw new ArgumentException("Session ID cannot be empty.", nameof(id));
-
-            if (string.IsNullOrWhiteSpace(dialogueId))
-                throw new ArgumentException("Dialogue ID cannot be empty.", nameof(dialogueId));
-
             Id = id;
             DialogueId = dialogueId;
+            NPCId = npcId;
+
             Format = format;
             Priority = priority;
 
             Runner = runner
                 ?? throw new ArgumentNullException(nameof(runner));
 
-            if (participants == null)
-                throw new ArgumentNullException(nameof(participants));
-
-            this.participants = new ReadOnlyCollection<string>(
-                new List<string>(participants));
+            Participants = participants
+                ?? throw new ArgumentNullException(nameof(participants));
 
             BlockedInputChannels = blockedInputChannels;
+
+            State = DialogueSessionState.Created;
+            EndReason = DialogueEndReason.None;
         }
 
         internal void MarkRunning()
@@ -63,7 +56,7 @@ namespace ChainSawLeg.Features.Dialogue
             if (State != DialogueSessionState.Created)
             {
                 throw new InvalidOperationException(
-                    $"Cannot mark session as running from state '{State}'.");
+                    $"Cannot mark session as running from state {State}.");
             }
 
             State = DialogueSessionState.Running;
@@ -71,10 +64,11 @@ namespace ChainSawLeg.Features.Dialogue
 
         internal void BeginEnding(DialogueEndReason reason)
         {
-            if (reason == DialogueEndReason.None)
+            if (reason == DialogueEndReason.None ||
+                reason == DialogueEndReason.Completed)
             {
                 throw new ArgumentException(
-                    "End reason cannot be None.",
+                    "Ending reason must be Interrupted or Cancelled.",
                     nameof(reason));
             }
 
@@ -90,11 +84,11 @@ namespace ChainSawLeg.Features.Dialogue
 
         internal void MarkEnded()
         {
-            if (State != DialogueSessionState.Ending)
-            {
-                throw new InvalidOperationException(
-                    $"Cannot mark session as ended from state '{State}'.");
-            }
+            if (State == DialogueSessionState.Ended)
+                return;
+
+            if (EndReason == DialogueEndReason.None)
+                EndReason = DialogueEndReason.Completed;
 
             State = DialogueSessionState.Ended;
         }

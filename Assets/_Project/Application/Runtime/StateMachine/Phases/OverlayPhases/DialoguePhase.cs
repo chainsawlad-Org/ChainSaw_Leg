@@ -1,4 +1,3 @@
-
 using System;
 using ChainSawLeg.Features.Dialogue;
 using Cysharp.Threading.Tasks;
@@ -15,6 +14,8 @@ namespace ChainSawLeg.Application
         private DialogueSession activeSession;
 
         private string dialogueId;
+        private string npcId;
+
         private bool isActive;
 
         public override bool CanStack => false;
@@ -43,6 +44,11 @@ namespace ChainSawLeg.Application
 
         public void Configure(string id)
         {
+            Configure(id, null);
+        }
+
+        public void Configure(string id, string sourceNpcId)
+        {
             if (string.IsNullOrWhiteSpace(id))
             {
                 throw new ArgumentException(
@@ -51,6 +57,7 @@ namespace ChainSawLeg.Application
             }
 
             dialogueId = id;
+            npcId = sourceNpcId;
         }
 
         public override UniTask Enter()
@@ -81,7 +88,8 @@ namespace ChainSawLeg.Application
                         dialogueId,
                         DialogueFormat.UI,
                         DialoguePriority.Story,
-                        InputBlockChannels.None));
+                        InputBlockChannels.None,
+                        npcId));
 
                 if (!result.Success)
                 {
@@ -135,6 +143,7 @@ namespace ChainSawLeg.Application
 
             activeSession = null;
             dialogueId = null;
+            npcId = null;
 
             return UniTask.CompletedTask;
         }

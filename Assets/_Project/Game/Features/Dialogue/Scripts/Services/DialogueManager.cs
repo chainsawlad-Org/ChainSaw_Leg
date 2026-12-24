@@ -300,13 +300,14 @@ namespace ChainSawLeg.Features.Dialogue
                 request.BlockedInputChannels;
 
             DialogueSession session = new DialogueSession(
-                Guid.NewGuid().ToString("N"),
+                Guid.NewGuid(),
                 request.DialogueId,
                 request.Format,
                 request.Priority,
                 runner,
                 participants,
-                blockedChannels);
+                blockedChannels,
+                request.NPCId);
 
             Action<Dialogue> endHandler = dialogue =>
                 OnDialogueEnded(session);
