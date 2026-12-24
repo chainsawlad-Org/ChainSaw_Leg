@@ -4,9 +4,7 @@ using System.Collections.Generic;
 
 namespace ChainSawLeg.Game.Shared
 {
-    public sealed class GameplayEventHistory :
-        IGameplayEventHistory,
-        IGameplayEventHistoryLifecycle
+    public sealed class GameplayEventHistory : IGameplayEventHistory, IGameplayEventHistoryLifecycle
     {
         private readonly List<HistoryEntry> events =
             new List<HistoryEntry>();
@@ -43,6 +41,32 @@ namespace ChainSawLeg.Game.Shared
             ValidateCursor(cursor);
 
             return GetEvents<TData>(
+                eventType,
+                cursor.Position,
+                includeBoundary: false);
+        }
+
+        public IReadOnlyList<IGameplayEvent> GetEventsBefore(
+            string eventType,
+            GameplayEventHistoryCursor cursor)
+        {
+            ValidateEventType(eventType);
+            ValidateCursor(cursor);
+
+            return GetEvents(
+                eventType,
+                cursor.Position,
+                includeBoundary: true);
+        }
+
+        public IReadOnlyList<IGameplayEvent> GetEventsAfter(
+            string eventType,
+            GameplayEventHistoryCursor cursor)
+        {
+            ValidateEventType(eventType);
+            ValidateCursor(cursor);
+
+            return GetEvents(
                 eventType,
                 cursor.Position,
                 includeBoundary: false);
@@ -106,6 +130,32 @@ namespace ChainSawLeg.Game.Shared
                 }
 
                 result.Add(typedEvent);
+            }
+
+            return result.AsReadOnly();
+        }
+
+        private IReadOnlyList<IGameplayEvent> GetEvents(
+            string eventType,
+            long cursorPosition,
+            bool includeBoundary)
+        {
+            List<IGameplayEvent> result =
+                new List<IGameplayEvent>();
+
+            foreach (HistoryEntry entry in events)
+            {
+                bool matchesPosition = includeBoundary
+                    ? entry.Position <= cursorPosition
+                    : entry.Position > cursorPosition;
+
+                if (!matchesPosition)
+                    continue;
+
+                if (entry.GameplayEvent.EventType != eventType)
+                    continue;
+
+                result.Add(entry.GameplayEvent);
             }
 
             return result.AsReadOnly();

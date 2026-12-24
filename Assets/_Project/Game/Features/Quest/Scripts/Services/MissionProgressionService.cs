@@ -839,6 +839,12 @@ namespace ChainSawLeg.Features.Quest
                             $"Objective '{objective.Id}' has no EventType.");
                     }
 
+                    if (string.IsNullOrWhiteSpace(objective.TargetId))
+                    {
+                        throw new InvalidOperationException(
+                            $"Objective '{objective.Id}' has no TargetId.");
+                    }
+
                     if (!Enum.IsDefined(
                             typeof(PastEventPolicy),
                             objective.PastEventPolicy))

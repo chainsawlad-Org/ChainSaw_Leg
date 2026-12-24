@@ -1,3 +1,4 @@
+using ChainSawLeg.Coordination.Runtime;
 using ChainSawLeg.Features.Quest;
 using Zenject;
 
@@ -9,6 +10,10 @@ namespace ChainSawLeg.Composition
         {
             Container.BindInterfacesAndSelfTo<MissionProgressionService>()
                 .AsSingle();
+
+            Container.Bind<QuestEventProcessor>()
+                .AsSingle()
+                .NonLazy();
         }
     }
 }

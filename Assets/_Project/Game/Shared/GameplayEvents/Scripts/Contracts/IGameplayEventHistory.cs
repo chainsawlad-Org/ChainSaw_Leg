@@ -13,5 +13,13 @@ namespace ChainSawLeg.Game.Shared
         IReadOnlyList<GameplayEvent<TData>> GetEventsAfter<TData>(
             string eventType,
             GameplayEventHistoryCursor cursor);
+
+        IReadOnlyList<IGameplayEvent> GetEventsBefore(
+            string eventType,
+            GameplayEventHistoryCursor cursor);
+
+        IReadOnlyList<IGameplayEvent> GetEventsAfter(
+            string eventType,
+            GameplayEventHistoryCursor cursor);
     }
 }
