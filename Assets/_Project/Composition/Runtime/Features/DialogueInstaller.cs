@@ -42,8 +42,9 @@ namespace ChainSawLeg.Composition
             Container.Bind<NPCDialogueRuleSelector>()
                 .AsSingle();
 
-            Container.Bind<NPCDialogueCoordinator>()
-                .AsSingle();
+            Container.BindInterfacesAndSelfTo<NPCDialogueCoordinator>()
+                .AsSingle()
+                .NonLazy();
 
             Container.BindInterfacesAndSelfTo<DialogueCompletionEventPublisher>()
                 .AsSingle()

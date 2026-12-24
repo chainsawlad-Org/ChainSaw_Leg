@@ -2,23 +2,38 @@
 using System;
 using System.Collections.Generic;
 using ChainSawLeg.Features.Dialogue;
+using ChainSawLeg.Game.Shared;
 
 namespace ChainSawLeg.Coordination.Runtime
 {
-    public sealed class NPCDialogueCoordinator
+    public sealed class NPCDialogueCoordinator : IDisposable
     {
         private readonly NPCDialogueRuntimeStateStore stateStore;
         private readonly NPCDialogueRuleSelector ruleSelector;
+        private readonly IDisposable completionSubscription;
+
+        private bool isDisposed;
 
         public NPCDialogueCoordinator(
             NPCDialogueRuntimeStateStore stateStore,
-            NPCDialogueRuleSelector ruleSelector)
+            NPCDialogueRuleSelector ruleSelector,
+            IGameplayEventSubscriber eventSubscriber)
         {
-            this.stateStore = stateStore ??
-                throw new ArgumentNullException(nameof(stateStore));
+            this.stateStore = stateStore
+                ?? throw new ArgumentNullException(nameof(stateStore));
 
-            this.ruleSelector = ruleSelector ??
-                throw new ArgumentNullException(nameof(ruleSelector));
+            this.ruleSelector = ruleSelector
+                ?? throw new ArgumentNullException(nameof(ruleSelector));
+
+            if (eventSubscriber == null)
+            {
+                throw new ArgumentNullException(nameof(eventSubscriber));
+            }
+
+            completionSubscription =
+                eventSubscriber.Subscribe<DialogueCompletedEventData>(
+                    DialogueGameplayEventTypes.Completed,
+                    OnDialogueCompleted);
         }
 
         public NPCDialogueRuleSelectionResult SelectRule(
@@ -26,30 +41,60 @@ namespace ChainSawLeg.Coordination.Runtime
             IReadOnlyList<NPCDialogueRuleDefinition> rules,
             NPCDialogueLaunchMode launchMode)
         {
-            if (string.IsNullOrWhiteSpace(npcId))
-            {
-                throw new ArgumentException(
-                    "NPC ID cannot be null, empty or whitespace.",
-                    nameof(npcId));
-            }
+            ThrowIfDisposed();
 
-            if (rules == null)
-            {
-                throw new ArgumentNullException(nameof(rules));
-            }
-
-            NPCDialogueRuntimeState npcState =
+            NPCDialogueRuntimeState state =
                 stateStore.GetOrCreate(npcId);
 
             return ruleSelector.Select(
                 rules,
                 launchMode,
-                npcState);
+                state);
         }
 
         public NPCDialogueRuntimeState GetRuntimeState(string npcId)
         {
+            ThrowIfDisposed();
+
             return stateStore.GetOrCreate(npcId);
+        }
+
+        private void OnDialogueCompleted(
+            GameplayEvent<DialogueCompletedEventData> gameplayEvent)
+        {
+            if (isDisposed || gameplayEvent == null)
+                return;
+
+            DialogueCompletedEventData data = gameplayEvent.Data;
+
+            if (data == null)
+                return;
+
+            if (string.IsNullOrWhiteSpace(data.NPCId))
+                return;
+
+            NPCDialogueRuntimeState state =
+                stateStore.GetOrCreate(data.NPCId);
+
+            state.MarkDialogueCompleted(data.DialogueId);
+        }
+
+        private void ThrowIfDisposed()
+        {
+            if (isDisposed)
+            {
+                throw new ObjectDisposedException(
+                    nameof(NPCDialogueCoordinator));
+            }
+        }
+
+        public void Dispose()
+        {
+            if (isDisposed)
+                return;
+
+            isDisposed = true;
+            completionSubscription?.Dispose();
         }
     }
 }
