@@ -14,6 +14,8 @@ namespace ChainSawLeg.Features.Minigames
         [SerializeField] private PlatformerPlayerHealth health;
         [Tooltip("Second player (e.g. the FlyEvilMisty arena player) whose death also runs the scene restart. Its health is not shown as masks.")]
         [SerializeField] private PlatformerPlayerHealth secondaryHealth;
+        [Tooltip("Optional beat-em-up health source for the shared mask bar.")]
+        [SerializeField] private BeatEmUpPlayerHealth beatEmUpHealth;
 
         [Header("Masks")]
         [SerializeField] private Sprite maskSprite;
@@ -37,12 +39,13 @@ namespace ChainSawLeg.Features.Minigames
         private static readonly Color VesselOutline = new Color(0.3f, 0.28f, 0.25f, 0.8f);
 
         private readonly List<Image> fills = new List<Image>();
+        private bool beatEmUpBindingActive;
 
         private void Start()
         {
             if (health == null) health = FindFirstObjectByType<PlatformerPlayerHealth>();
 
-            BuildMasks();
+            if (!beatEmUpBindingActive) BuildMasks();
 
             if (blackScreen != null)
             {
@@ -54,7 +57,7 @@ namespace ChainSawLeg.Features.Minigames
 
             health.HealthChanged += OnMainHealthChanged;
             health.Died += OnDied;
-            OnHealthChanged(health);
+            if (!beatEmUpBindingActive) OnHealthChanged(health);
 
             if (secondaryHealth != null)
             {
@@ -76,15 +79,20 @@ namespace ChainSawLeg.Features.Minigames
                 secondaryHealth.HealthChanged -= OnSecondaryHealthChanged;
                 secondaryHealth.Died -= OnSecondaryDied;
             }
+
+            if (beatEmUpHealth != null)
+                beatEmUpHealth.HealthChanged -= OnBeatEmUpHealthChanged;
         }
 
         private void OnMainHealthChanged(int current, int max)
         {
+            if (beatEmUpBindingActive) return;
             OnHealthChanged(health);
         }
 
         private void OnSecondaryHealthChanged(int current, int max)
         {
+            if (beatEmUpBindingActive) return;
             OnHealthChanged(secondaryHealth);
         }
 
@@ -92,12 +100,53 @@ namespace ChainSawLeg.Features.Minigames
         {
             // The two players share one mask row: only the active one drives it.
             if (source == null || !source.gameObject.activeInHierarchy) return;
+            UpdateMasks(source.CurrentHealth, source.MaxHealth);
+        }
 
-            EnsureMaskCount(source.MaxHealth);
+        private void OnBeatEmUpHealthChanged(int current, int max)
+        {
+            if (!beatEmUpBindingActive) return;
+            UpdateMasks(current, max);
+        }
+
+        public void ShowBeatEmUpHealth(BeatEmUpPlayerHealth source)
+        {
+            if (source == null) return;
+
+            if (beatEmUpHealth != null)
+                beatEmUpHealth.HealthChanged -= OnBeatEmUpHealthChanged;
+
+            beatEmUpHealth = source;
+            beatEmUpBindingActive = true;
+            beatEmUpHealth.HealthChanged += OnBeatEmUpHealthChanged;
+            UpdateMasks(source.CurrentHealth, source.MaxHealth);
+        }
+
+        public void ShowPlatformerHealth()
+        {
+            beatEmUpBindingActive = false;
+            if (beatEmUpHealth != null)
+                beatEmUpHealth.HealthChanged -= OnBeatEmUpHealthChanged;
+
+            if (health == null) health = FindFirstObjectByType<PlatformerPlayerHealth>();
+
+            if (health != null && health.gameObject.activeInHierarchy)
+            {
+                UpdateMasks(health.CurrentHealth, health.MaxHealth);
+                return;
+            }
+
+            if (secondaryHealth != null && secondaryHealth.gameObject.activeInHierarchy)
+                UpdateMasks(secondaryHealth.CurrentHealth, secondaryHealth.MaxHealth);
+        }
+
+        private void UpdateMasks(int current, int max)
+        {
+            EnsureMaskCount(max);
 
             for (int i = 0; i < fills.Count; i++)
             {
-                if (i < source.CurrentHealth) ShowMask(fills[i]);
+                if (i < current) ShowMask(fills[i]);
                 else BreakMask(fills[i]);
             }
         }
@@ -124,11 +173,13 @@ namespace ChainSawLeg.Features.Minigames
 
         private void OnDied()
         {
+            if (beatEmUpBindingActive) return;
             StartCoroutine(DeathSequence(health));
         }
 
         private void OnSecondaryDied()
         {
+            if (beatEmUpBindingActive) return;
             StartCoroutine(DeathSequence(secondaryHealth));
         }
 

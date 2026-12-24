@@ -26,9 +26,13 @@ namespace ChainSawLeg.Features.Minigames
 
             if (IsActive) return;
 
+            PlatformerPlayerHealthUI healthUI = FindPlayerHealthUI();
             CaptureAndDisableGameplayRoots();
             beatEmUpSectionRoot.SetActive(true);
             ResetSection();
+
+            BeatEmUpPlayerHealth playerHealth = beatEmUpSectionRoot.GetComponentInChildren<BeatEmUpPlayerHealth>(true);
+            if (healthUI != null && playerHealth != null) healthUI.ShowBeatEmUpHealth(playerHealth);
             IsActive = true;
         }
 
@@ -39,6 +43,9 @@ namespace ChainSawLeg.Features.Minigames
             if (beatEmUpSectionRoot != null) beatEmUpSectionRoot.SetActive(false);
             RestoreGameplayRoots();
             IsActive = false;
+
+            PlatformerPlayerHealthUI healthUI = FindPlayerHealthUI();
+            if (healthUI != null) healthUI.ShowPlatformerHealth();
         }
 
         private void CaptureAndDisableGameplayRoots()
@@ -64,9 +71,21 @@ namespace ChainSawLeg.Features.Minigames
             rootActiveStates.Clear();
         }
 
+        private PlatformerPlayerHealthUI FindPlayerHealthUI()
+        {
+            foreach (GameObject root in gameObject.scene.GetRootGameObjects())
+            {
+                PlatformerPlayerHealthUI ui = root.GetComponentInChildren<PlatformerPlayerHealthUI>(true);
+                if (ui != null) return ui;
+            }
+
+            return null;
+        }
+
         private bool IsPersistentRoot(GameObject root)
         {
             return root.name == "DebugSheetCanvas"
+                   || root.name == "Canvas"
                    || root.name == "EventSystem"
                    || root.name == "Global Light 2D";
         }
