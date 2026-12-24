@@ -141,17 +141,13 @@ public class PlayerMovement : MonoBehaviour
 
         Vector2 velocity = rb.linearVelocity;
 
-        // Вычисляем скорость исключительно от NPC.
         float outwardSpeed = Vector2.Dot(
             velocity,
             outwardDirection);
 
-        // Если игрок стоит, движется к NPC или по касательной —
-        // магнит не вмешивается.
         if (outwardSpeed <= 0f)
             return;
 
-        // Сила сопротивления плавно увеличивается к границе.
         float distanceProgress = Mathf.Clamp01(distance / radius);
 
         float resistance = Mathf.Lerp(
@@ -159,7 +155,6 @@ public class PlayerMovement : MonoBehaviour
             edgeResistance,
             distanceProgress * distanceProgress);
 
-        // Уменьшаем только скорость движения от NPC.
         Vector2 outwardVelocity = outwardDirection * outwardSpeed;
 
         rb.linearVelocity -= outwardVelocity * resistance;
