@@ -43,6 +43,7 @@ namespace ChainSawLeg.Composition
             PhaseInstaller.Install(Container);
             LocalizationInstaller.Install(Container);
             ServiceInstaller.Install(Container);
+            GameplayEventsInstaller.Install(Container);
             DialogueInstaller.Install(Container);
             ExplorationInstaller.Install(Container);
             QuestInstaller.Install(Container);
