@@ -14,6 +14,9 @@ namespace ChainSawLeg.Features.Minigames
         [SerializeField] private Color hitColor = Color.red;
         [SerializeField, Min(0f)] private float hitFlashDuration = 0.1f;
 
+        [Header("Death")]
+        [SerializeField] private Sprite deadSprite;
+
         [Header("References")]
         [SerializeField] private SpriteRenderer visual;
         [SerializeField] private Collider2D bodyCollider;
@@ -23,6 +26,7 @@ namespace ChainSawLeg.Features.Minigames
         [SerializeField] private BeatEmUpPlayerController playerController;
 
         private Color defaultColor;
+        private Sprite defaultSprite;
         private Coroutine flashRoutine;
         private Coroutine deathRoutine;
         private bool isDead;
@@ -30,6 +34,7 @@ namespace ChainSawLeg.Features.Minigames
         public int MaxHealth => maxHealth;
         public int CurrentHealth { get; private set; }
         public bool IsAlive => !isDead && CurrentHealth > 0;
+        public bool IsDead => isDead;
 
         public event Action<int, int> HealthChanged;
         public event Action Died;
@@ -43,7 +48,12 @@ namespace ChainSawLeg.Features.Minigames
             if (attack == null) attack = GetComponent<BeatEmUpEnemyAttack>();
             if (playerController == null) playerController = FindFirstObjectByType<BeatEmUpPlayerController>();
 
-            if (visual != null) defaultColor = visual.color;
+            if (visual != null)
+            {
+                defaultColor = visual.color;
+                defaultSprite = visual.sprite;
+            }
+
             CurrentHealth = maxHealth;
         }
 
@@ -84,6 +94,7 @@ namespace ChainSawLeg.Features.Minigames
             {
                 visual.enabled = true;
                 visual.color = defaultColor;
+                visual.sprite = defaultSprite;
             }
 
             if (bodyCollider != null) bodyCollider.enabled = true;
@@ -137,11 +148,28 @@ namespace ChainSawLeg.Features.Minigames
 
         private void DisableAfterDeath()
         {
+            if (flashRoutine != null)
+            {
+                StopCoroutine(flashRoutine);
+                flashRoutine = null;
+            }
+
             if (controller != null) controller.enabled = false;
             if (attack != null) attack.enabled = false;
             if (bodyCollider != null) bodyCollider.enabled = false;
-            if (body != null) body.simulated = false;
-            if (visual != null) visual.enabled = false;
+            if (body != null)
+            {
+                body.linearVelocity = Vector2.zero;
+                body.simulated = false;
+            }
+
+            // Keep the enemy in the scene and show its dead sprite.
+            if (visual != null)
+            {
+                visual.enabled = true;
+                visual.color = defaultColor;
+                if (deadSprite != null) visual.sprite = deadSprite;
+            }
         }
     }
 }

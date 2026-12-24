@@ -44,7 +44,7 @@ Material:
     - _EnableExternalAlpha: 0
     - _LineThickness: 0.4
     - _Reverse: 0
-    - _Rotation: 90
+    - _Rotation: 60
     - _Speed: 0
     - _StripeCount: 5
     - _ZWrite: 0

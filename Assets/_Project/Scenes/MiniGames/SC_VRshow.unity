@@ -442,11 +442,13 @@ MonoBehaviour:
   maxHealth: 8
   hitColor: {r: 1, g: 0, b: 0, a: 1}
   hitFlashDuration: 0.1
+  deadSprite: {fileID: -8246867874034688877, guid: c889911f002369b4aa0fb997580becb5, type: 3}
   visual: {fileID: 1141317572}
   bodyCollider: {fileID: 92814249}
   body: {fileID: 92814248}
   controller: {fileID: 92814247}
   attack: {fileID: 92814246}
+  playerController: {fileID: 0}
 --- !u!114 &92814246
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2922,11 +2924,13 @@ MonoBehaviour:
   maxHealth: 8
   hitColor: {r: 1, g: 0, b: 0, a: 1}
   hitFlashDuration: 0.1
+  deadSprite: {fileID: -8246867874034688877, guid: c889911f002369b4aa0fb997580becb5, type: 3}
   visual: {fileID: 1655690168}
   bodyCollider: {fileID: 502288008}
   body: {fileID: 502288007}
   controller: {fileID: 502288006}
   attack: {fileID: 502288005}
+  playerController: {fileID: 0}
 --- !u!114 &502288005
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -4769,7 +4773,7 @@ Camera:
   far clip plane: 100
   field of view: 60
   orthographic: 1
-  orthographic size: 6.5
+  orthographic size: 8
   m_Depth: 0
   m_CullingMask:
     serializedVersion: 2
@@ -7014,11 +7018,13 @@ MonoBehaviour:
   maxHealth: 8
   hitColor: {r: 1, g: 0, b: 0, a: 1}
   hitFlashDuration: 0.1
+  deadSprite: {fileID: -8246867874034688877, guid: c889911f002369b4aa0fb997580becb5, type: 3}
   visual: {fileID: 755049626}
   bodyCollider: {fileID: 1097145724}
   body: {fileID: 1097145723}
   controller: {fileID: 1097145722}
   attack: {fileID: 1097145721}
+  playerController: {fileID: 0}
 --- !u!114 &1097145721
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -12797,7 +12803,7 @@ SpriteRenderer:
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: 3
+  m_SortingOrder: 5
   m_MaskInteraction: 0
   m_Sprite: {fileID: -118075199013514713, guid: bf84a4875304c5a4fb094efc44dac0dc, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
