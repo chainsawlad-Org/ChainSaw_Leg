@@ -1,6 +1,6 @@
 using System;
 
-namespace ChainSawLeg.Shared.GameplayEvents
+namespace ChainSawLeg.Shared
 {
     public interface IGameplayEventDiagnostics
     {
