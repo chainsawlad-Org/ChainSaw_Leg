@@ -6,6 +6,7 @@ namespace ChainSawLeg.Features.Minigames
     public class LevelOneController : MonoBehaviour, ILevel
     {
         [SerializeField] private VirusesGameManager gameManager;
+        [SerializeField] private EffectController effectController;
         [SerializeField] private GameObject cursor;
 
         [SerializeField] private GameObject viruses;
@@ -40,6 +41,11 @@ namespace ChainSawLeg.Features.Minigames
             gameManager.NextLevel();
         }
 
+        public void ActivateViruses()
+        {
+            StartCoroutine(SpawnViruses());
+        }
+
         private Vector2 GetPosition()
         {
             Bounds bound = area.bounds;
@@ -67,6 +73,8 @@ namespace ChainSawLeg.Features.Minigames
 
         IEnumerator SpawnViruses()
         {
+            effectController.ActivateGlitch();
+
             while (true)
             {
                 if (CheckVirusesList() <= maxViruses)
@@ -75,7 +83,7 @@ namespace ChainSawLeg.Features.Minigames
                 }
                 else
                 {
-                    CompleteLevel();
+                    //CompleteLevel();
                 }
                     yield return new WaitForSeconds(spawnInterval);
             }

@@ -4838,6 +4838,7 @@ Transform:
   m_Children:
   - {fileID: 381143823}
   - {fileID: 1750828743}
+  - {fileID: 1404465906}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &583220478
@@ -5251,7 +5252,7 @@ GameObject:
   - component: {fileID: 680321906}
   - component: {fileID: 680321905}
   m_Layer: 6
-  m_Name: antivurus_clean_icon_2
+  m_Name: AntivirusButton
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -11716,6 +11717,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: ChainSawLeg.Features.Minigames.Runtime::ChainSawLeg.Features.Minigames.LevelOneController
   gameManager: {fileID: 0}
+  effectController: {fileID: 1404465907}
   cursor: {fileID: 0}
   viruses: {fileID: 4083117689782298306, guid: 40784f63662d2924084f8f771cde9b99, type: 3}
   maxViruses: 10
@@ -12011,6 +12013,57 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d468527d3f4466547a6c53bcd66cc7a9, type: 3}
   m_Name: 
   m_EditorClassIdentifier: ChainSawLeg.Features.Minigames.Runtime::ChainSawLeg.Features.Minigames.CursorDeath
+--- !u!1 &1404465905
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1404465906}
+  - component: {fileID: 1404465907}
+  m_Layer: 0
+  m_Name: EffectController
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1404465906
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1404465905}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 567757966}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1404465907
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1404465905}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f8fb92e8adbbb234c9cedb7b50065e3e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: ChainSawLeg.Features.Minigames.Runtime::ChainSawLeg.Features.Minigames.EffectController
+  cameraMat: {fileID: 2100000, guid: a75b4eb4c98e07e45b628ca40760f56b, type: 2}
+  noiseAmount: 50
+  glitchStrength: 50
+  scanLinesStrength: 0
+  intensityChromatic: 0.003
+  intensityBlendMode: 1.8
+  timer: 1000
 --- !u!1 &1404861319
 GameObject:
   m_ObjectHideFlags: 0
@@ -12578,7 +12631,7 @@ GameObject:
   - component: {fileID: 1487531721}
   - component: {fileID: 1487531722}
   m_Layer: 0
-  m_Name: bar_empty
+  m_Name: BarEmpty
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -17752,8 +17805,9 @@ GameObject:
   - component: {fileID: 2083629770}
   - component: {fileID: 2083629772}
   - component: {fileID: 2083629771}
+  - component: {fileID: 2083629773}
   m_Layer: 0
-  m_Name: bar_fil
+  m_Name: BarFil
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -17855,6 +17909,19 @@ SpriteRenderer:
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 1
+--- !u!114 &2083629773
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2083629769}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 73c9994a3fe9f5c42be4869eaaf2c55e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: ChainSawLeg.Features.Minigames.Runtime::ChainSawLeg.Features.Minigames.ActivateViruses
+  levelOneController: {fileID: 1373062545}
 --- !u!1 &2098438679
 GameObject:
   m_ObjectHideFlags: 0

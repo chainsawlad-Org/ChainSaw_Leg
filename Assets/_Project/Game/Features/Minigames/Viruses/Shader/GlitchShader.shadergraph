@@ -2571,8 +2571,8 @@
     "m_ObjectId": "45d451b3c7f74cdfba1b6204f344e9ff",
     "m_Title": "Chromatic Effect",
     "m_Position": {
-        "x": -3617.999755859375,
-        "y": 1973.9998779296875
+        "x": -3618.0,
+        "y": 1974.0
     }
 }
 
@@ -4762,7 +4762,7 @@
     "m_ObjectId": "aabf5dfc7033461885d5eebb095b1d00",
     "m_Title": "Applying  the glitch to the screen",
     "m_Position": {
-        "x": -1304.0001220703125,
+        "x": -1304.0,
         "y": 430.0
     }
 }
@@ -4814,7 +4814,7 @@
     "m_ObjectId": "ac72b41cfa704243b5089cca70d5d285",
     "m_Title": "Flickering",
     "m_Position": {
-        "x": -3232.00048828125,
+        "x": -3232.0,
         "y": 834.0
     }
 }
@@ -4850,8 +4850,8 @@
     "m_ObjectId": "adb4851a8f11448687a817c4b6eac5eb",
     "m_Title": "Noise",
     "m_Position": {
-        "x": -3218.00048828125,
-        "y": 92.00007629394531
+        "x": -3218.0,
+        "y": 92.0
     }
 }
 

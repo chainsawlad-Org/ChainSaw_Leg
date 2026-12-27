@@ -54,9 +54,11 @@ Material:
     m_Ints: []
     m_Floats:
     - _EnableExternalAlpha: 0
-    - _GlitchStrength: 9.23
+    - _GlitchStrength: 50
     - _Intensity: 0
-    - _NoiseAmount: 20.6
+    - _IntensityBlendMode: 1.8
+    - _IntensityChromatic: 0.003
+    - _NoiseAmount: 50
     - _NoiseStrength: 0
     - _ScanLinesStrength: 0
     - _ZWrite: 0
