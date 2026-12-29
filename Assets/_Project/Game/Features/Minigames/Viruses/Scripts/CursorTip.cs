@@ -35,7 +35,10 @@ namespace ChainSawLeg.Features.Minigames
             GameObject hit = CheckObject();
             if (hit != null)
             {
-                hit.GetComponent<IClick>().Click();
+                if (hit.GetComponent<IClick>() != null)
+                {
+                    hit.GetComponent<IClick>().Click();
+                }
             }
         }
 

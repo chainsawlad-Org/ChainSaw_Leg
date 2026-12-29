@@ -11699,7 +11699,7 @@ GameObject:
   - component: {fileID: 1373062545}
   m_Layer: 0
   m_Name: LevelOneController
-  m_TagString: Untagged
+  m_TagString: LevelOne
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -11719,10 +11719,17 @@ MonoBehaviour:
   gameManager: {fileID: 0}
   effectController: {fileID: 1404465907}
   cursor: {fileID: 0}
-  viruses: {fileID: 4083117689782298306, guid: 40784f63662d2924084f8f771cde9b99, type: 3}
+  virusesClosed: 5
   maxViruses: 10
   virusesList: {fileID: 3533118}
   area: {fileID: 495182421}
+  virusesData:
+  - {fileID: 4083117689782298306, guid: 40784f63662d2924084f8f771cde9b99, type: 3}
+  - {fileID: 4083117689782298306, guid: 9c9b6be84f7fc844c96c278c89d8037e, type: 3}
+  - {fileID: 4083117689782298306, guid: 3169427083b211949bed6501023155d1, type: 3}
+  - {fileID: 4083117689782298306, guid: a4ba3562c8ebbc94fb36d1f67cfeaddb, type: 3}
+  - {fileID: 4083117689782298306, guid: 02f438d88cd1e9e449cd89a30c54cf85, type: 3}
+  - {fileID: 4083117689782298306, guid: 618416e0429835d49b1cdd8751e6b95e, type: 3}
   spawnInterval: 0.3
 --- !u!4 &1373062546
 Transform:

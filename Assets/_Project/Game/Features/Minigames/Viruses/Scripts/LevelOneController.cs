@@ -1,5 +1,6 @@
 using UnityEngine;
 using System.Collections;
+using System.Collections.Generic;
 
 namespace ChainSawLeg.Features.Minigames
 {
@@ -9,14 +10,16 @@ namespace ChainSawLeg.Features.Minigames
         [SerializeField] private EffectController effectController;
         [SerializeField] private GameObject cursor;
 
-        [SerializeField] private GameObject viruses;
+        [SerializeField] private int virusesClosed;
         [SerializeField] private int maxViruses;
         [SerializeField] private GameObject virusesList;
         [SerializeField] private BoxCollider2D area;
+        [SerializeField] private List<GameObject> virusesData = new List<GameObject>();
 
         [SerializeField] private float spawnInterval;
 
         private Coroutine coroutine;
+        private int count;
 
         public void Initialize(GameObject cursor, GameObject mainCamera, VirusesGameManager gameManager)
         {
@@ -38,12 +41,23 @@ namespace ChainSawLeg.Features.Minigames
         {
             StopCoroutine(coroutine);
             DeleteViruses();
+            effectController.CleanEffect();
             gameManager.NextLevel();
+        }
+
+        public void ChangeCount()
+        {
+            count++;
+            
+            if (count >= maxViruses)
+            {
+                CompleteLevel();
+            }
         }
 
         public void ActivateViruses()
         {
-            StartCoroutine(SpawnViruses());
+            coroutine = StartCoroutine(SpawnViruses());
         }
 
         private Vector2 GetPosition()
@@ -71,6 +85,18 @@ namespace ChainSawLeg.Features.Minigames
             }
         }
 
+        private GameObject GetVirus()
+        {
+            if (virusesData != null)
+            {
+                int index = Random.Range(0, virusesData.Count - 1);
+
+                return virusesData[index];
+            }
+            return null;
+            
+        }
+
         IEnumerator SpawnViruses()
         {
             effectController.ActivateGlitch();
@@ -79,7 +105,7 @@ namespace ChainSawLeg.Features.Minigames
             {
                 if (CheckVirusesList() <= maxViruses)
                 {
-                    Instantiate(viruses, GetPosition(), Quaternion.identity, virusesList.transform);
+                    Instantiate(GetVirus(), GetPosition(), Quaternion.identity, virusesList.transform);
                 }
                 else
                 {

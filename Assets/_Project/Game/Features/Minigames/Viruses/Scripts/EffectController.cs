@@ -34,9 +34,10 @@ namespace ChainSawLeg.Features.Minigames
             Debug.Log("Apple Effect");
         }
 
-        private void CleanEffect()
+        public void CleanEffect()
         {
             ApplyEffects(0, 0, 1, 0, 0);
+            StopAllCoroutines();
         }
 
 
