@@ -143,4 +143,4 @@ MonoBehaviour:
   m_EditorClassIdentifier: ChainSawLeg.Features.Minigames.Runtime::ChainSawLeg.Features.Minigames.HittableTarget
   spriteRenderer: {fileID: 5969915298084780752}
   hitColor: {r: 1, g: 1, b: 1, a: 1}
-  hitFlashDuration: 0.1
+  hitFlashDuration: 0.25

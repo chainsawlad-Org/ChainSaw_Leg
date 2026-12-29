@@ -178,7 +178,7 @@ MonoBehaviour:
   spriteRenderer: {fileID: 5102932424296525244}
   bodyCollider: {fileID: 6758677065390710233}
   body: {fileID: 3367798471521809211}
-  hitColor: {r: 1, g: 0.2, b: 0.2, a: 1}
+  hitFlashShader: {fileID: 4800000, guid: b41f7a2c9e3d4f68a0c5e7b2d914f6a8, type: 3}
   hitFlashDuration: 0.25
 --- !u!114 &8255377757622217686
 MonoBehaviour:

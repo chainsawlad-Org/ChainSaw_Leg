@@ -825,7 +825,7 @@ MonoBehaviour:
   spriteRenderer: {fileID: 0}
   bodyCollider: {fileID: 0}
   body: {fileID: 0}
-  hitColor: {r: 1, g: 0, b: 0, a: 1}
+  hitFlashShader: {fileID: 4800000, guid: b41f7a2c9e3d4f68a0c5e7b2d914f6a8, type: 3}
   hitFlashDuration: 0.1
   knockbackForce: 12
   monsterDash: {fileID: 0}
@@ -3985,7 +3985,7 @@ MonoBehaviour:
   spriteRenderer: {fileID: 0}
   bodyCollider: {fileID: 0}
   body: {fileID: 0}
-  hitColor: {r: 1, g: 0, b: 0, a: 1}
+  hitFlashShader: {fileID: 4800000, guid: b41f7a2c9e3d4f68a0c5e7b2d914f6a8, type: 3}
   hitFlashDuration: 0.1
   knockbackForce: 0
   monsterDash: {fileID: 0}
@@ -8058,7 +8058,7 @@ MonoBehaviour:
   spriteRenderer: {fileID: 0}
   bodyCollider: {fileID: 0}
   body: {fileID: 0}
-  hitColor: {r: 1, g: 0, b: 0, a: 1}
+  hitFlashShader: {fileID: 4800000, guid: b41f7a2c9e3d4f68a0c5e7b2d914f6a8, type: 3}
   hitFlashDuration: 0.1
   knockbackForce: 12
   monsterDash: {fileID: 0}

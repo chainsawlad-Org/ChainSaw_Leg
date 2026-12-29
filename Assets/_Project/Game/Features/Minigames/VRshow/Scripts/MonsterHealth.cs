@@ -19,8 +19,8 @@ namespace ChainSawLeg.Features.Minigames
         [SerializeField] private Rigidbody2D body;
 
         [Header("Hit Feedback")]
-        [SerializeField] private Color hitColor = Color.red;
-        [SerializeField] private float hitFlashDuration = 0.1f;
+        [SerializeField] private Shader hitFlashShader;
+        [SerializeField, Min(0f)] private float hitFlashDuration = 0.1f;
 
         [Header("Knockback (regular monsters only)")]
         [Tooltip("Force applied to push the monster away from the player when hit. Bosses (BossRoomProgression) are not affected.")]
@@ -28,7 +28,12 @@ namespace ChainSawLeg.Features.Minigames
 
         [SerializeField] private MonsterDash monsterDash;
 
-        private Color defaultColor;
+        private static readonly int FlashAmountId = Shader.PropertyToID("_FlashAmount");
+
+        private Material hitFlashMaterial;
+        private Material materialBeforeHitFlash;
+        private Tween hitFlashTween;
+        private bool isHitFlashActive;
         private bool isDead;
 
         public int MaxHealth => maxHealth;
@@ -44,8 +49,6 @@ namespace ChainSawLeg.Features.Minigames
             if (bodyCollider == null) bodyCollider = GetComponent<Collider2D>();
             if (body == null) body = GetComponent<Rigidbody2D>();
 
-            if (spriteRenderer != null) defaultColor = spriteRenderer.color;
-
             CurrentHealth = maxHealth;
         }
 
@@ -58,27 +61,61 @@ namespace ChainSawLeg.Features.Minigames
 
             bool isBoss = GetComponent<BossRoomProgression>() != null;
 
+            // Every damaging blow gets the flash, including the lethal one.
+            PlayHitFlash();
+
             if (CurrentHealth == 0)
             {
                 Die();
             }
-            else
+            else if (!isBoss)
             {
-                PlayHitFlash();
-
                 // Regular monsters (not bosses) cancel their attack and get pushed back.
-                if (!isBoss)
-                    CancelAttackAndKnockback();
+                CancelAttackAndKnockback();
             }
         }
 
         private void PlayHitFlash()
         {
-            if (spriteRenderer == null) return;
+            if (spriteRenderer == null || hitFlashShader == null) return;
 
-            spriteRenderer.DOKill();
-            spriteRenderer.color = hitColor;
-            spriteRenderer.DOColor(defaultColor, hitFlashDuration);
+            hitFlashTween?.Kill();
+
+            if (!isHitFlashActive)
+            {
+                materialBeforeHitFlash = spriteRenderer.sharedMaterial;
+                isHitFlashActive = true;
+            }
+
+            if (hitFlashMaterial == null)
+            {
+                hitFlashMaterial = materialBeforeHitFlash != null
+                    ? new Material(materialBeforeHitFlash)
+                    : new Material(hitFlashShader);
+                hitFlashMaterial.shader = hitFlashShader;
+            }
+
+            spriteRenderer.sharedMaterial = hitFlashMaterial;
+            SetHitFlashAmount(1f);
+
+            hitFlashTween = DOVirtual.Float(1f, 0f, hitFlashDuration, SetHitFlashAmount)
+                .OnComplete(RestoreMaterialAfterHitFlash);
+        }
+
+        private void SetHitFlashAmount(float amount)
+        {
+            if (hitFlashMaterial != null) hitFlashMaterial.SetFloat(FlashAmountId, amount);
+        }
+
+        private void RestoreMaterialAfterHitFlash()
+        {
+            hitFlashTween = null;
+
+            if (spriteRenderer != null && isHitFlashActive)
+                spriteRenderer.sharedMaterial = materialBeforeHitFlash;
+
+            materialBeforeHitFlash = null;
+            isHitFlashActive = false;
         }
 
         /// <summary>Cancels the monster's dash attack and pushes it away from the player.</summary>
@@ -103,6 +140,7 @@ namespace ChainSawLeg.Features.Minigames
         {
             isDead = true;
 
+            // Keep the lethal hit flash running during the death animation.
             if (bodyCollider != null) bodyCollider.enabled = false;
             if (body != null)
             {
@@ -119,6 +157,14 @@ namespace ChainSawLeg.Features.Minigames
             transform.DOScale(Vector3.zero, deathDuration)
                 .SetEase(Ease.InBack)
                 .OnComplete(() => Destroy(gameObject));
+        }
+
+        private void OnDestroy()
+        {
+            hitFlashTween?.Kill();
+            RestoreMaterialAfterHitFlash();
+
+            if (hitFlashMaterial != null) Destroy(hitFlashMaterial);
         }
     }
 }
