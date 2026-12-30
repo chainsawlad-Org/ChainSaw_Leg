@@ -821,7 +821,19 @@ MonoBehaviour:
   m_EditorClassIdentifier: ChainSawLeg.Features.Minigames.Runtime::ChainSawLeg.Features.Minigames.MonsterHealth
   maxHealth: 7
   destroyOnDeath: 1
-  deathDuration: 0.25
+  pixelationDuration: 0.25
+  explosionDelay: 0
+  pixelationShader: {fileID: 4800000, guid: 6ae3bed1baedb30df86d2b77d4a365df, type: 3}
+  pixelParticleShader: {fileID: 4800000, guid: 74879e6cd758df5b3ecbede74f419f13, type: 3}
+  pixelGridSize: 32
+  pixelParticleLifetimeMin: 3
+  pixelParticleLifetimeMax: 4
+  pixelExplosionForce: 5
+  pixelGravity: {x: 0, y: -9.81}
+  pixelBounciness: 0.35
+  pixelCollisionMask:
+    serializedVersion: 2
+    m_Bits: 4294967295
   spriteRenderer: {fileID: 0}
   bodyCollider: {fileID: 0}
   body: {fileID: 0}
@@ -3981,7 +3993,19 @@ MonoBehaviour:
   m_EditorClassIdentifier: ChainSawLeg.Features.Minigames.Runtime::ChainSawLeg.Features.Minigames.MonsterHealth
   maxHealth: 15
   destroyOnDeath: 1
-  deathDuration: 0.25
+  pixelationDuration: 0.25
+  explosionDelay: 0
+  pixelationShader: {fileID: 4800000, guid: 6ae3bed1baedb30df86d2b77d4a365df, type: 3}
+  pixelParticleShader: {fileID: 4800000, guid: 74879e6cd758df5b3ecbede74f419f13, type: 3}
+  pixelGridSize: 32
+  pixelParticleLifetimeMin: 3
+  pixelParticleLifetimeMax: 4
+  pixelExplosionForce: 5
+  pixelGravity: {x: 0, y: -9.81}
+  pixelBounciness: 0.35
+  pixelCollisionMask:
+    serializedVersion: 2
+    m_Bits: 4294967295
   spriteRenderer: {fileID: 0}
   bodyCollider: {fileID: 0}
   body: {fileID: 0}
@@ -4900,11 +4924,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 301987157969225532, guid: 6b2851c8cf39b7f40ac7c95494c97fa6, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -0.7
+      value: 6.23
       objectReference: {fileID: 0}
     - target: {fileID: 301987157969225532, guid: 6b2851c8cf39b7f40ac7c95494c97fa6, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 26.9
+      value: 27.2
       objectReference: {fileID: 0}
     - target: {fileID: 301987157969225532, guid: 6b2851c8cf39b7f40ac7c95494c97fa6, type: 3}
       propertyPath: m_LocalPosition.z
@@ -8054,7 +8078,19 @@ MonoBehaviour:
   m_EditorClassIdentifier: ChainSawLeg.Features.Minigames.Runtime::ChainSawLeg.Features.Minigames.MonsterHealth
   maxHealth: 5
   destroyOnDeath: 1
-  deathDuration: 0.25
+  pixelationDuration: 0.25
+  explosionDelay: 0
+  pixelationShader: {fileID: 4800000, guid: 6ae3bed1baedb30df86d2b77d4a365df, type: 3}
+  pixelParticleShader: {fileID: 4800000, guid: 74879e6cd758df5b3ecbede74f419f13, type: 3}
+  pixelGridSize: 32
+  pixelParticleLifetimeMin: 3
+  pixelParticleLifetimeMax: 4
+  pixelExplosionForce: 5
+  pixelGravity: {x: 0, y: -9.81}
+  pixelBounciness: 0.35
+  pixelCollisionMask:
+    serializedVersion: 2
+    m_Bits: 4294967295
   spriteRenderer: {fileID: 0}
   bodyCollider: {fileID: 0}
   body: {fileID: 0}

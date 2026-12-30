@@ -174,12 +174,26 @@ MonoBehaviour:
   m_EditorClassIdentifier: ChainSawLeg.Features.Minigames.Runtime::ChainSawLeg.Features.Minigames.MonsterHealth
   maxHealth: 2
   destroyOnDeath: 1
-  deathDuration: 0.25
+  pixelationDuration: 0.5
+  explosionDelay: 0.5
+  pixelationShader: {fileID: 4800000, guid: 6ae3bed1baedb30df86d2b77d4a365df, type: 3}
+  pixelParticleShader: {fileID: 4800000, guid: 74879e6cd758df5b3ecbede74f419f13, type: 3}
+  pixelGridSize: 20
+  pixelParticleLifetimeMin: 1
+  pixelParticleLifetimeMax: 2
+  pixelExplosionForce: 5
+  pixelGravity: {x: 0, y: -9.81}
+  pixelBounciness: 0.35
+  pixelCollisionMask:
+    serializedVersion: 2
+    m_Bits: 4294967295
   spriteRenderer: {fileID: 5102932424296525244}
   bodyCollider: {fileID: 6758677065390710233}
   body: {fileID: 3367798471521809211}
   hitFlashShader: {fileID: 4800000, guid: b41f7a2c9e3d4f68a0c5e7b2d914f6a8, type: 3}
   hitFlashDuration: 0.25
+  knockbackForce: 12
+  monsterDash: {fileID: 0}
 --- !u!114 &8255377757622217686
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -199,6 +213,7 @@ MonoBehaviour:
     serializedVersion: 2
     m_Bits: 4294967295
   touchPadding: 0.15
+  airborneAttackGate: {fileID: 0}
   monsterHealth: {fileID: 5928348966729218557}
 --- !u!114 &7743908221545921346
 MonoBehaviour:

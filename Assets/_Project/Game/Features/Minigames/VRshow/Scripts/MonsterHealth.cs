@@ -1,6 +1,8 @@
 using System;
+using System.Collections;
 using DG.Tweening;
 using UnityEngine;
+using UnityEngine.Serialization;
 
 namespace ChainSawLeg.Features.Minigames
 {
@@ -11,7 +13,29 @@ namespace ChainSawLeg.Features.Minigames
 
         [Header("Death")]
         [SerializeField] private bool destroyOnDeath = true;
-        [SerializeField] private float deathDuration = 0.25f;
+
+        [Header("Pixel Death")]
+        [InspectorName("Pixelation Duration")]
+        [Tooltip("Time in seconds for the sprite to pixelate.")]
+        [SerializeField, Min(0.05f), FormerlySerializedAs("deathDuration")]
+        private float pixelationDuration = 1f;
+        [InspectorName("Explosion Delay")]
+        [Tooltip("Time in seconds to hold the fully pixelated sprite before the explosion.")]
+        [SerializeField, Min(0f)] private float explosionDelay = 0f;
+        [SerializeField] private Shader pixelationShader;
+        [SerializeField] private Shader pixelParticleShader;
+        [SerializeField, Range(4, 64)] private int pixelGridSize = 32;
+        [InspectorName("Pixel Lifetime Min")]
+        [Tooltip("Minimum lifetime in seconds for each pixel particle.")]
+        [SerializeField, Min(0.1f), FormerlySerializedAs("pixelParticleLifetime")]
+        private float pixelParticleLifetimeMin = 3f;
+        [InspectorName("Pixel Lifetime Max")]
+        [Tooltip("Maximum lifetime in seconds for each pixel particle.")]
+        [SerializeField, Min(0.1f)] private float pixelParticleLifetimeMax = 4f;
+        [SerializeField, Min(0f)] private float pixelExplosionForce = 5f;
+        [SerializeField] private Vector2 pixelGravity = new Vector2(0f, -9.81f);
+        [SerializeField, Range(0f, 1f)] private float pixelBounciness = 0.35f;
+        [SerializeField] private LayerMask pixelCollisionMask = ~0;
 
         [Header("References")]
         [SerializeField] private SpriteRenderer spriteRenderer;
@@ -29,10 +53,19 @@ namespace ChainSawLeg.Features.Minigames
         [SerializeField] private MonsterDash monsterDash;
 
         private static readonly int FlashAmountId = Shader.PropertyToID("_FlashAmount");
+        private static readonly int PixelationAmountId = Shader.PropertyToID("_PixelationAmount");
+        private static readonly int PixelSizeId = Shader.PropertyToID("_PixelSize");
+        private static readonly int PixelOffsetId = Shader.PropertyToID("_PixelOffset");
+        private static readonly int MainTexTexelSizeId = Shader.PropertyToID("_MainTex_TexelSize");
 
         private Material hitFlashMaterial;
         private Material materialBeforeHitFlash;
+        private Material pixelDeathMaterial;
         private Tween hitFlashTween;
+        private Coroutine deathRoutine;
+        private Sprite deathSprite;
+        private bool deathFlipX;
+        private Color deathColor;
         private bool isHitFlashActive;
         private bool isDead;
 
@@ -46,6 +79,7 @@ namespace ChainSawLeg.Features.Minigames
         private void Awake()
         {
             if (spriteRenderer == null) spriteRenderer = GetComponent<SpriteRenderer>();
+            if (spriteRenderer == null) spriteRenderer = GetComponentInChildren<SpriteRenderer>();
             if (bodyCollider == null) bodyCollider = GetComponent<Collider2D>();
             if (body == null) body = GetComponent<Rigidbody2D>();
 
@@ -138,9 +172,11 @@ namespace ChainSawLeg.Features.Minigames
 
         private void Die()
         {
+            if (isDead) return;
             isDead = true;
 
-            // Keep the lethal hit flash running during the death animation.
+            CaptureDeathVisual();
+
             if (bodyCollider != null) bodyCollider.enabled = false;
             if (body != null)
             {
@@ -150,13 +186,121 @@ namespace ChainSawLeg.Features.Minigames
 
             Died?.Invoke();
 
-            if (!destroyOnDeath) return;
+            if (deathRoutine != null)
+            {
+                StopCoroutine(deathRoutine);
+                deathRoutine = null;
+            }
 
-            if (spriteRenderer != null) spriteRenderer.DOKill();
+            if (spriteRenderer == null || deathSprite == null || pixelationShader == null || pixelParticleShader == null)
+            {
+                // Keep a safe fallback for assets that have not been configured yet.
+                if (destroyOnDeath) Destroy(gameObject);
+                else if (spriteRenderer != null) spriteRenderer.enabled = false;
+                return;
+            }
 
-            transform.DOScale(Vector3.zero, deathDuration)
-                .SetEase(Ease.InBack)
-                .OnComplete(() => Destroy(gameObject));
+            deathRoutine = StartCoroutine(PixelateAndExplode());
+        }
+
+        private void CaptureDeathVisual()
+        {
+            if (spriteRenderer == null) return;
+
+            deathSprite = spriteRenderer.sprite;
+            deathFlipX = spriteRenderer.flipX;
+            deathColor = spriteRenderer.color;
+
+            MonsterAnimation animation = GetComponent<MonsterAnimation>();
+            if (animation != null) animation.Pause();
+        }
+
+        private IEnumerator PixelateAndExplode()
+        {
+            // The lethal hit flash must not restore the old material halfway
+            // through the pixelation effect.
+            hitFlashTween?.Kill();
+            RestoreMaterialAfterHitFlash();
+
+            spriteRenderer.enabled = true;
+            spriteRenderer.sprite = deathSprite;
+            spriteRenderer.flipX = deathFlipX;
+            spriteRenderer.color = deathColor;
+
+            Material baseMaterial = spriteRenderer.sharedMaterial;
+            pixelDeathMaterial = baseMaterial != null
+                ? new Material(baseMaterial)
+                : new Material(pixelationShader);
+            pixelDeathMaterial.shader = pixelationShader;
+            if (deathSprite.texture != null && deathSprite.texture.width > 0 && deathSprite.texture.height > 0)
+            {
+                // Unity does not reliably populate this built-in uniform on a
+                // cloned sprite material. Without it, the shader starts with a
+                // single block instead of the sprite's full texel resolution.
+                pixelDeathMaterial.SetVector(MainTexTexelSizeId, new Vector4(
+                    1f / deathSprite.texture.width,
+                    1f / deathSprite.texture.height,
+                    0f,
+                    0f));
+            }
+            spriteRenderer.sharedMaterial = pixelDeathMaterial;
+
+            PixelParticleBurst.GetSpriteUVBounds(deathSprite, out Vector2 uvMin, out Vector2 uvMax);
+            int gridSize = Mathf.Max(1, pixelGridSize);
+            pixelDeathMaterial.SetVector(PixelOffsetId, new Vector4(uvMin.x, uvMin.y, 0f, 0f));
+            pixelDeathMaterial.SetVector(PixelSizeId, new Vector4(
+                (uvMax.x - uvMin.x) / gridSize,
+                (uvMax.y - uvMin.y) / gridSize,
+                0f,
+                0f));
+            pixelDeathMaterial.SetFloat(PixelationAmountId, 0f);
+            pixelDeathMaterial.SetFloat(FlashAmountId, 1f);
+
+            float pixelationTime = Mathf.Max(0.01f, pixelationDuration);
+            float flashDuration = Mathf.Max(0f, hitFlashDuration);
+            float elapsed = 0f;
+            while (elapsed < pixelationTime)
+            {
+                elapsed += Time.deltaTime;
+                float t = Mathf.Clamp01(elapsed / pixelationTime);
+                float eased = t * t * (3f - 2f * t);
+                float flashT = flashDuration > 0f
+                    ? Mathf.Clamp01(elapsed / flashDuration)
+                    : 1f;
+                pixelDeathMaterial.SetFloat(PixelationAmountId, eased);
+                pixelDeathMaterial.SetFloat(FlashAmountId, 1f - flashT);
+                yield return null;
+            }
+
+            pixelDeathMaterial.SetFloat(PixelationAmountId, 1f);
+            pixelDeathMaterial.SetFloat(FlashAmountId, 0f);
+
+            // Hold the completed pixelated sprite before releasing the pixels.
+            if (explosionDelay > 0f)
+            {
+                yield return new WaitForSeconds(explosionDelay);
+            }
+
+            float minimumLifetime = Mathf.Max(0.1f, Mathf.Min(pixelParticleLifetimeMin, pixelParticleLifetimeMax));
+            float maximumLifetime = Mathf.Max(minimumLifetime, Mathf.Max(pixelParticleLifetimeMin, pixelParticleLifetimeMax));
+
+            PixelParticleBurst.Create(
+                spriteRenderer,
+                deathSprite,
+                pixelParticleShader,
+                gridSize,
+                minimumLifetime,
+                maximumLifetime,
+                pixelExplosionForce,
+                pixelGravity,
+                pixelBounciness,
+                pixelCollisionMask,
+                bodyCollider);
+
+            spriteRenderer.enabled = false;
+            deathRoutine = null;
+
+            if (destroyOnDeath) Destroy(gameObject);
         }
 
         private void OnDestroy()
@@ -165,6 +309,7 @@ namespace ChainSawLeg.Features.Minigames
             RestoreMaterialAfterHitFlash();
 
             if (hitFlashMaterial != null) Destroy(hitFlashMaterial);
+            if (pixelDeathMaterial != null) Destroy(pixelDeathMaterial);
         }
     }
 }
