@@ -20,7 +20,7 @@ namespace ChainSawLeg.Features.Minigames
         [SerializeField, Min(0.05f), FormerlySerializedAs("deathDuration")]
         private float pixelationDuration = 1f;
         [InspectorName("Explosion Delay")]
-        [Tooltip("Time in seconds to hold the fully pixelated sprite before the explosion.")]
+        [Tooltip("Time in seconds to hold and shake the fully pixelated sprite before the explosion.")]
         [SerializeField, Min(0f)] private float explosionDelay = 0f;
         [SerializeField] private Shader pixelationShader;
         [SerializeField] private Shader pixelParticleShader;
@@ -33,6 +33,8 @@ namespace ChainSawLeg.Features.Minigames
         [Tooltip("Maximum lifetime in seconds for each pixel particle.")]
         [SerializeField, Min(0.1f)] private float pixelParticleLifetimeMax = 4f;
         [SerializeField, Min(0f)] private float pixelExplosionForce = 5f;
+        [InspectorName("Pixel Gravity")]
+        [Tooltip("Gravity applied to pixel particles in world units per second squared. X and Y control direction and strength; (0, -9.81) is normal downward gravity.")]
         [SerializeField] private Vector2 pixelGravity = new Vector2(0f, -9.81f);
         [SerializeField, Range(0f, 1f)] private float pixelBounciness = 0.35f;
         [SerializeField] private LayerMask pixelCollisionMask = ~0;
@@ -51,6 +53,9 @@ namespace ChainSawLeg.Features.Minigames
         [SerializeField, Min(0f)] private float knockbackForce = 12f;
 
         [SerializeField] private MonsterDash monsterDash;
+
+        private const float ExplosionShakeAmplitude = 0.1f;
+        private const float ExplosionShakeFrequency = 64f;
 
         private static readonly int FlashAmountId = Shader.PropertyToID("_FlashAmount");
         private static readonly int PixelationAmountId = Shader.PropertyToID("_PixelationAmount");
@@ -256,6 +261,8 @@ namespace ChainSawLeg.Features.Minigames
             pixelDeathMaterial.SetFloat(PixelationAmountId, 0f);
             pixelDeathMaterial.SetFloat(FlashAmountId, 1f);
 
+            Vector3 shakeOrigin = spriteRenderer.transform.localPosition;
+            bool shakeApplied = false;
             float pixelationTime = Mathf.Max(0.01f, pixelationDuration);
             float flashDuration = Mathf.Max(0f, hitFlashDuration);
             float elapsed = 0f;
@@ -269,16 +276,43 @@ namespace ChainSawLeg.Features.Minigames
                     : 1f;
                 pixelDeathMaterial.SetFloat(PixelationAmountId, eased);
                 pixelDeathMaterial.SetFloat(FlashAmountId, 1f - flashT);
+
+                // A small ramp-in shake during the last quarter of pixelation.
+                if (t > 0.75f)
+                {
+                    float shakeAmount = ExplosionShakeAmplitude * ((t - 0.75f) / 0.25f);
+                    float shakeTime = elapsed * ExplosionShakeFrequency;
+                    spriteRenderer.transform.localPosition = shakeOrigin + new Vector3(
+                        Mathf.Sin(shakeTime) * shakeAmount,
+                        Mathf.Cos(shakeTime * 1.37f) * shakeAmount * 0.5f,
+                        0f);
+                    shakeApplied = true;
+                }
                 yield return null;
             }
 
             pixelDeathMaterial.SetFloat(PixelationAmountId, 1f);
             pixelDeathMaterial.SetFloat(FlashAmountId, 0f);
 
-            // Hold the completed pixelated sprite before releasing the pixels.
-            if (explosionDelay > 0f)
+            // Hold and gently shake the completed pixelated sprite before
+            // releasing the pixels. This also gives a zero-delay death a shake
+            // during the final part of pixelation.
+            float delayElapsed = 0f;
+            while (delayElapsed < explosionDelay)
             {
-                yield return new WaitForSeconds(explosionDelay);
+                delayElapsed += Time.deltaTime;
+                float shakeTime = (pixelationTime + delayElapsed) * ExplosionShakeFrequency;
+                spriteRenderer.transform.localPosition = shakeOrigin + new Vector3(
+                    Mathf.Sin(shakeTime) * ExplosionShakeAmplitude,
+                    Mathf.Cos(shakeTime * 1.37f) * ExplosionShakeAmplitude * 0.5f,
+                    0f);
+                shakeApplied = true;
+                yield return null;
+            }
+
+            if (shakeApplied)
+            {
+                spriteRenderer.transform.localPosition = shakeOrigin;
             }
 
             float minimumLifetime = Mathf.Max(0.1f, Mathf.Min(pixelParticleLifetimeMin, pixelParticleLifetimeMax));

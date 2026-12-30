@@ -822,7 +822,7 @@ MonoBehaviour:
   maxHealth: 7
   destroyOnDeath: 1
   pixelationDuration: 0.25
-  explosionDelay: 0
+  explosionDelay: 0.5
   pixelationShader: {fileID: 4800000, guid: 6ae3bed1baedb30df86d2b77d4a365df, type: 3}
   pixelParticleShader: {fileID: 4800000, guid: 74879e6cd758df5b3ecbede74f419f13, type: 3}
   pixelGridSize: 32
@@ -3994,7 +3994,7 @@ MonoBehaviour:
   maxHealth: 15
   destroyOnDeath: 1
   pixelationDuration: 0.25
-  explosionDelay: 0
+  explosionDelay: 0.5
   pixelationShader: {fileID: 4800000, guid: 6ae3bed1baedb30df86d2b77d4a365df, type: 3}
   pixelParticleShader: {fileID: 4800000, guid: 74879e6cd758df5b3ecbede74f419f13, type: 3}
   pixelGridSize: 32
